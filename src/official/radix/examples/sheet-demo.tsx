@@ -25,7 +25,7 @@ export default function SheetDemo() {
   const save = () => { if (!draft.name.trim() || !draft.username.trim()) return; setProfile(draft); setSaved(true); setOpen(false) }
 
   return (
-    <Sheet open={open} onOpenChange={changeOpen}>
+    <div className="flex flex-col items-center gap-3"><Sheet open={open} onOpenChange={changeOpen}>
       <SheetTrigger asChild>
         <Button variant="outline">打开</Button>
       </SheetTrigger>
@@ -53,7 +53,7 @@ export default function SheetDemo() {
           </SheetClose>
         </SheetFooter>
       </SheetContent>
-      {saved && <p role="status" className="mt-3 text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}
-    </Sheet>
+      {saved && <p role="status" className="text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}
+    </Sheet></div>
   )
 }

@@ -7,7 +7,7 @@ const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "registry/official-sources.json"), "utf8"))
 
 export function installOfficialSource({ cwd, names, base = "base", overwrite = false }, ensureDependencies) {
-  if (!["base", "radix"].includes(base)) throw new Error('source add --base must be "base" or "radix"')
+  if (!["base", "radix", "aria"].includes(base)) throw new Error('source add --base must be "base", "radix" or "aria"')
   const available = manifest.files.filter((file) => file.startsWith(`${base}/ui/`)).map((file) => path.basename(file, ".tsx"))
   const examples = manifest.files.filter((file) => file.startsWith(`${base}/examples/`)).map((file) => path.basename(file, ".tsx"))
   const requested = names.includes("all") ? available : names

@@ -40,7 +40,7 @@ function resolve(module, base) {
   if (module.startsWith("@/registry/bases/")) return module.slice(2)
   if (module.startsWith("@/components/ui/")) return `registry/bases/${base}/ui/${module.slice("@/components/ui/".length)}`
   if (module === "@/hooks/use-highlighted-code") return `registry/bases/${base}/hooks/use-highlighted-code`
-  if (module.startsWith("@/styles/")) return module.replace(/^@\/styles\/(base|radix)-[^/]+\//, "registry/bases/$1/").replace('/ui-rtl/', '/ui/')
+  if (module.startsWith("@/styles/")) return module.replace(/^@\/styles\/(base|radix|aria)-[^/]+\//, "registry/bases/$1/").replace('/ui-rtl/', '/ui/')
   if (module.startsWith("@/examples/")) return module.slice(2)
   if (/^@\/(?:lib|components|hooks)\//.test(module)) return module.slice(2)
   return null
@@ -51,7 +51,7 @@ async function collect(file) {
   visited.add(file)
   const source = await download(file)
   for (const [, module] of source.matchAll(/from ["']([^"']+)["']/g)) {
-    const base = file.match(/(?:examples|registry\/bases)\/(base|radix)\//)?.[1]
+    const base = file.match(/(?:examples|registry\/bases)\/(base|radix|aria)\//)?.[1]
     let target = resolve(module, base)
     if (module.startsWith(".")) target = path.posix.normalize(path.posix.join(path.posix.dirname(file), module))
     if (!target) continue
@@ -65,7 +65,7 @@ async function collect(file) {
     if (!found) throw new Error(`Unresolved addition import ${file}: ${module}`)
   }
 }
-await Promise.all(["base", "radix"].flatMap(base => components.map(async component => {
+await Promise.all(["base", "radix", "aria"].flatMap(base => components.map(async component => {
   const mdx = await download(`content/docs/components/${base}/${component}.mdx`)
   await collect(`registry/bases/${base}/ui/${component}.tsx`)
   // Syntax highlighting is optional at runtime but part of the installed source.

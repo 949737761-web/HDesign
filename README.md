@@ -50,11 +50,13 @@ npm run build:lib
 
 ## Registry 源码接入
 
-截至 2026-12-01，已接入 66 类组件文档，包含 Base UI / Radix 两个版本、1004 个示例引用、996 个独立示例源文件。原固定快照的 64 类之外，追加 Code Block / Trace 官方源码：`vendor/shadcn-additions/manifest.json` 记录独立提交号与 SHA-256，原上游快照保持不变。覆盖组合框、命令面板、数据表格、导航菜单、问卷、侧边栏、消息滚动、代码高亮、追踪行等；页面可切换对应版本，查看变体、组合结构、API 与源码。Radix 通知保留官方 Sonner 实现；数据表格与日期选择器是组合示例，排版页是工具类示例。覆盖数量不代表所有交互与视觉已完成验收，也不代表官网新增内容已全部覆盖，逐项记录见 `docs/parity-audit.md`。
+截至 2026-12-01，已接入 66 类组件文档，提供 Base UI / React Aria / Radix 三套实现。React Aria 对应 64 类文档；官方没有提供的 Menubar / Navigation Menu 会明确标记，不以其他实现替代。原固定快照之外，Code Block / Trace 官方新增源码由 `vendor/shadcn-additions/manifest.json` 记录独立提交号与 SHA-256。页面可切换对应版本，查看真实示例、组合结构、API 与源码。Aria / Radix 通知保留官方 Sonner 实现；数据表格与日期选择器按组合安装；排版页以工具类示例安装。覆盖数量不代表每个状态和全部像素均已验收，逐项记录见 `docs/parity-audit.md`。
 
 ```bash
 node scripts/hdesign-ui.mjs source add button dialog input --base base --cwd ../your-app
 node scripts/hdesign-ui.mjs source add button dialog input --base radix --cwd ../another-app
+node scripts/hdesign-ui.mjs source add button dialog select --base aria --cwd ../aria-app
+node scripts/hdesign-ui.mjs source add dialog-demo combobox-demo calendar-demo --base aria --cwd ../aria-app
 node scripts/hdesign-ui.mjs source add date-picker-demo drawer-demo --base base --cwd ../your-app
 node scripts/hdesign-ui.mjs source add data-table-demo sidebar-demo questionnaire-validation --base radix --cwd ../another-app
 node scripts/hdesign-ui.mjs source add code-block trace --base base --cwd ../your-app
@@ -70,9 +72,9 @@ import { Button } from "@/components/ui/button"
 // 使用消息类官方 Rhea 示例时，将示例容器设置为 className="style-rhea"。
 ```
 
-这两种实现使用各自的官方 API；Base UI 通常使用 `render`，Radix 通常使用 `asChild`。不要在同一组件目录混装两种实现。已有不同内容时安装器会停止，保留用户修改；检查后再决定是否使用 `--overwrite`。
+三套实现使用各自的官方 API：Base UI 通常使用 `render`，Radix 通常使用 `asChild`；React Aria 使用 `onPress`、`isDisabled`、`isOpen`、`selectedKey` 等对应属性，日期值使用 `@internationalized/date`。不要在同一组件目录混装不同实现。已有不同内容时安装器会停止，保留用户修改；检查后再决定是否使用 `--overwrite`。React Aria 消费应用请在根部使用 `I18nProvider locale="zh-CN"`，需要 RTL 时使用对应语言环境。
 
-`npm run sync:component-docs` 从固定上游快照生成这些文件，行为修正在 `scripts/official-doc-enhancements.mjs`，中文内容位于 `scripts/component-doc-*.json`。`npm run test:official-source` 验证消费端的两种实现、React Router 别名、依赖、TypeScript、Tailwind 与覆盖保护。它是本地验证，不代表公共 npm 发布。
+`npm run sync:component-docs` 从固定上游快照生成这些文件，行为修正在 `scripts/official-doc-enhancements.mjs`，中文内容位于 `scripts/component-doc-*.json`。`npm run test:official-source` 验证消费端的三套实现、React Router 别名、依赖、TypeScript、Tailwind 与覆盖保护。它是本地验证，不代表公共 npm 发布。
 
 以下为既有 HDesign 封装及旧上游源码的安装入口，API 与上述官方 Nova 入口分别维护。
 

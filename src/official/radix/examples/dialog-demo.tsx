@@ -27,7 +27,7 @@ export function DialogDemo() {
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <form onSubmit={(event) => { event.preventDefault(); save() }}>
+      <form className="flex flex-col items-center gap-3" onSubmit={(event) => { event.preventDefault(); save() }}>
         <DialogTrigger asChild>
           <Button variant="outline">打开对话框</Button>
         </DialogTrigger>
@@ -55,7 +55,7 @@ export function DialogDemo() {
             <Button type="button" onClick={save} disabled={!draft.name.trim() || !draft.username.trim()}>保存更改</Button>
           </DialogFooter>
         </DialogContent>
-        {saved && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}
+        {saved && <p role="status" className="text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}
       </form>
     </Dialog>
   )

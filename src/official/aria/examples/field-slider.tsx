@@ -1,0 +1,35 @@
+// Adapted from shadcn/ui MIT, snapshot b4a618b97e35f5dadf3a00d51f410c84a2567d4d.
+"use client"
+
+import * as React from "react"
+
+import {
+  Field,
+  FieldDescription,
+  FieldTitle,
+} from "../ui/field"
+import { Slider } from "../ui/slider"
+
+export default function FieldSlider() {
+  const [value, setValue] = React.useState([200, 800])
+
+  return (
+    <Field className="w-full max-w-xs">
+      <FieldTitle>Price Range</FieldTitle>
+      <FieldDescription>
+        Set your budget range ($
+        <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
+        <span className="font-medium tabular-nums">{value[1]}</span>).
+      </FieldDescription>
+      <Slider
+        value={value}
+        onChange={(value) => setValue(value as [number, number])}
+        maxValue={1000}
+        minValue={0}
+        step={10}
+        className="mt-2 w-full"
+        aria-label="Price Range"
+      />
+    </Field>
+  )
+}

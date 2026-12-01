@@ -5,8 +5,9 @@ import { CopyPageMenu } from "./components/copy-page-menu"
 import { HDesignIcon } from "./icons"
 import { InstallCommand } from "./InstallationPage"
 import { markdownTableCells } from "./doc-markdown"
+import { componentSources, sourceLabels, componentSourceFromPath, type ComponentSource } from "./component-source"
 
-type Source = "base" | "radix"
+type Source = ComponentSource
 type Example = { name: string; title: string; description: string; direction: string; style: string; previewClassName: string; align: string; hideCode: boolean; block: boolean; file: string }
 type DocBlock = { type: "prose"; text: string } | { type: "code"; index: number } | { type: "example"; name: string }
 type Doc = { title: string; description: string; api?: string; apiContent?: string[]; kind: "primitive" | "composition" | "example"; sourceName: string | null; sourceFile: string; installNames: string[]; dependencies: string[]; extraDependencies: string[]; usage: string[]; examples: Example[]; sections: Array<{ id: string; title: string; paragraphs: string[]; code: string[]; examples: string[]; blocks: DocBlock[] }> }
@@ -134,18 +135,34 @@ function ExampleBlock({ source, example, main = false, heading = true }: { sourc
   </section>
 }
 export function OfficialComponentDoc({ name, navigate }: { name: string; navigate: (path: string) => void }) {
-  const source: Source = window.location.pathname.includes("/radix/") ? "radix" : "base"
+  const source = componentSourceFromPath(window.location.pathname)
+  if (!docs[source]?.[name]) return <main className="hd-docs-page hd-docs-article"><article className="hd-doc-article"><h1>{docs.base[name]?.title ?? name}</h1><p className="hd-lead">官方当前没有提供此组件的 {sourceLabels[source]} 实现。请选择下方已有的实现。</p><SourceTabs name={name} source={source} navigate={navigate} /></article></main>
+  return <ComponentDocContent name={name} source={source} navigate={navigate} />
+}
+function SourceTabs({ name, source, navigate }: { name: string; source: Source; navigate: (path: string) => void }) {
+  const available = componentSources.filter(item => !!docs[item]?.[name])
+  const focusable = available.includes(source) ? source : available[0]
+  return <div className="hd-component-source-tabs" role="tablist" aria-label="组件实现">{componentSources.map(item => <button key={item} type="button" role="tab" disabled={!available.includes(item)} title={!available.includes(item) ? "官方未提供此实现" : undefined} tabIndex={focusable === item ? 0 : -1} aria-selected={source === item} className={source === item ? "is-active" : ""} onClick={() => navigate(`/docs/components/${item}/${name}`)} onKeyDown={event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
+    event.preventDefault()
+    const current = available.indexOf(item)
+    const next = event.key === "Home" ? available[0] : event.key === "End" ? available.at(-1)! : available[(current + (event.key === "ArrowLeft" ? -1 : 1) + available.length) % available.length]
+    navigate(`/docs/components/${next}/${name}`)
+    window.requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.hd-component-source-tabs [aria-selected="true"]')?.focus())
+  }}>{sourceLabels[item]}</button>)}</div>
+}
+function ComponentDocContent({ name, source, navigate }: { name: string; source: Source; navigate: (path: string) => void }) {
   const doc = docs[source][name]
   const componentSource = useSource(doc.sourceFile)
   const installNames = doc.installNames.join(" ")
   const sourceFilename = doc.sourceName ? `components/ui/${doc.sourceName}.tsx` : `components/examples/${doc.examples[0]?.name}.tsx`
   const [manual, setManual] = React.useState(false)
-  const index = officialComponentNames.indexOf(name)
-  const previous = officialComponentNames[index - 1], next = officialComponentNames[index + 1]
-  const navigateSource = (base: Source) => navigate(`/docs/components/${base}/${name}`)
+  const sourceComponents = officialComponentNames.filter(item => !!docs[source][item])
+  const index = sourceComponents.indexOf(name)
+  const previous = sourceComponents[index - 1], next = sourceComponents[index + 1]
   return <main className="hd-docs-page hd-docs-article hd-component-doc hd-official-component-doc"><article className="hd-doc-article">
     <div className="hd-doc-title-row"><div><h1>{doc.title}</h1><p className="hd-lead">{doc.description}</p></div><div className="hd-doc-actions"><CopyPageMenu title={doc.title} /><Button variant="outline" size="icon" aria-label="上一个组件" disabled={!previous} onClick={() => navigate(`/docs/components/${source}/${previous}`)}><HDesignIcon name="chevron-left" size={16} /></Button><Button variant="outline" size="icon" aria-label="下一个组件" disabled={!next} onClick={() => navigate(`/docs/components/${source}/${next}`)}><HDesignIcon name="chevron-right" size={16} /></Button></div></div>
-    <div className="hd-component-source-tabs" role="tablist" aria-label="组件实现">{(["base", "radix"] as const).map((base, position) => <button key={base} type="button" role="tab" tabIndex={source === base ? 0 : -1} aria-selected={source === base} className={source === base ? "is-active" : ""} onClick={() => navigateSource(base)} onKeyDown={(event) => { if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) { event.preventDefault(); navigateSource(event.key === "Home" ? "base" : event.key === "End" ? "radix" : position === 0 ? "radix" : "base") } }}>{base === "base" ? "Base UI" : "Radix UI"}</button>)}</div>
+    <SourceTabs name={name} source={source} navigate={navigate} />
     {doc.examples[0] && <ExampleBlock key={`${source}-${doc.examples[0].name}`} source={source} example={doc.examples[0]} main />}
     <section id="installation" className="hd-doc-section"><h2>安装</h2>{doc.kind === "composition" && <p>此组件由 {doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}`}>{primitive}</a></React.Fragment>)} 组合而成。先安装这些基础组件，再复制示例源码。</p>}{doc.kind === "example" && <p>此页面展示工具类的组合用法，没有独立的根组件。安装下方完整示例，或复制源码到项目。</p>}<div className="hd-install-method-tabs" role="tablist" aria-label="安装方式">{[false, true].map((item) => <button type="button" key={String(item)} role="tab" aria-selected={manual === item} tabIndex={manual === item ? 0 : -1} className={manual === item ? "is-active" : ""} onClick={() => setManual(item)} onKeyDown={(event) => { if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); setManual(!manual); (event.currentTarget.parentElement?.children[item ? 0 : 1] as HTMLElement)?.focus() } }}>{item ? "手动" : "命令"}</button>)}</div>{manual ? <><p>安装依赖后，将源码和 Nova 样式添加到项目；下方代码对应当前实现。</p><InstallCommand command={`npm install ${doc.dependencies.join(" ")}`} /><SourceCode code={componentSource} filename={sourceFilename} /></> : <InstallCommand command={`npx hdesign-medical-ui source add ${installNames} --base ${source}`} />}<p className="hd-official-local-install">当前可在本地运行 <code>node scripts/hdesign-ui.mjs source add {installNames} --base {source} --cwd &lt;项目目录&gt;</code>。公共 npm 发布仍待配置。</p></section>
     {!manual && doc.extraDependencies.length > 0 && <div className="hd-doc-section hd-official-extra-dependencies"><p>此组合示例还需要以下依赖：</p><InstallCommand command={`npm install ${doc.extraDependencies.join(" ")}`} /></div>}
@@ -156,7 +173,7 @@ export function OfficialComponentDoc({ name, navigate }: { name: string; navigat
       const example = doc.examples.find((item) => item.name === block.name)
       return example ? <ExampleBlock key={`${source}-${example.name}`} source={source} example={example} heading={false} /> : null
     })}</section>)}
-<section id="api-reference" className="hd-doc-section"><h2>API 参考</h2><p>源码、属性类型与上方安装命令保持一致。当前选择 <strong>{source === "base" ? "Base UI" : "Radix UI"}</strong> 版本，具体依赖以此页面安装说明为准。</p><p>{doc.api && <a href={doc.api} target="_blank" rel="noreferrer">查看官方 API 参考 ↗</a>}{doc.kind === "composition" && <>组合示例使用以下组件的属性：{doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}#api-reference`}>{primitive}</a></React.Fragment>)}。</>}</p>{doc.apiContent?.map((text, index) => <DocParagraph key={index} text={text} />)}<details className="hd-official-component-source"><summary>{doc.sourceName ? "查看完整组件源码与 TypeScript 属性类型" : "查看完整组合示例源码"}</summary><SourceCode code={componentSource} filename={sourceFilename} /></details></section>
+<section id="api-reference" className="hd-doc-section"><h2>API 参考</h2><p>源码、属性类型与上方安装命令保持一致。当前选择 <strong>{sourceLabels[source]}</strong> 版本，具体依赖以此页面安装说明为准。</p><p>{doc.api && <a href={doc.api} target="_blank" rel="noreferrer">查看官方 API 参考 ↗</a>}{doc.kind === "composition" && <>组合示例使用以下组件的属性：{doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}#api-reference`}>{primitive}</a></React.Fragment>)}。</>}</p>{doc.apiContent?.map((text, index) => <DocParagraph key={index} text={text} />)}<details className="hd-official-component-source"><summary>{doc.sourceName ? "查看完整组件源码与 TypeScript 属性类型" : "查看完整组合示例源码"}</summary><SourceCode code={componentSource} filename={sourceFilename} /></details></section>
     <nav className="hd-doc-pagination" aria-label="组件分页"><button onClick={() => navigate(previous ? `/docs/components/${source}/${previous}` : "/docs/components")}><small>上一个组件</small><strong>{previous ? docs[source][previous].title : "全部组件"}</strong></button><button disabled={!next} onClick={() => navigate(`/docs/components/${source}/${next}`)}><small>下一个组件</small><strong>{next ? docs[source][next].title : "没有更多组件"}</strong></button></nav>
   </article><aside className="hd-doc-aside"><div className="hd-on-this-page"><p>本页内容</p><a href="#installation">安装</a><a href="#usage">用法</a>{doc.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}<a href="#api-reference">API 参考</a></div><section className="hd-deploy-card"><h2>构建 HDesign 应用</h2><p>使用可编辑源码组合你的界面。</p><Button variant="outline" size="sm" onClick={() => navigate("/create")}>创建项目</Button></section></aside></main>
 }

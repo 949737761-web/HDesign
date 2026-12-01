@@ -64,6 +64,7 @@
    in their own documentation sections below the examples. */
 .hd-component-source-tabs { gap: 24px; margin: 30px 0 28px; }
 .hd-component-source-tabs button { font-size: 16px; padding-bottom: 8px; }
+.hd-component-source-tabs button:disabled { cursor: not-allowed; opacity: .4; }
 .hd-source-summary { display: none; }
 .hd-component-doc-preview, .hd-button-preview-card { border-radius: 18px; }
 .hd-component-doc-canvas, .hd-button-preview-canvas { min-height: 288px; padding: 32px; }

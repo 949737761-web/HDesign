@@ -1,5 +1,6 @@
 // Local demo state only. Library primitives retain their official contracts.
 export function enhanceOfficialDoc(file, source) {
+  if (file.startsWith('aria/')) return enhanceAriaDoc(file, source)
   if (file.includes('/examples/trace-')) source = source.replace(/(\{sources.length\}) sources/g, '$1 条来源')
   if (file.includes('/examples/navigation-menu-')) source = source.replaceAll('/docs/primitives/', `/docs/components/${file.split('/')[0]}/`)
   if (file.includes('/examples/menubar-')) source = source.replaceAll('<MenubarCheckboxItem checked>', '<MenubarCheckboxItem defaultChecked>')
@@ -33,11 +34,11 @@ export function enhanceOfficialDoc(file, source) {
   const changeOpen = (next: boolean) => { if (next) setDraft(profile); setOpen(next) }
   const save = () => { if (!draft.name.trim() || !draft.username.trim()) return; setProfile(draft); setSaved(true); setOpen(false) }
 `)
-    source = source.replace('<Sheet>', '<Sheet open={open} onOpenChange={changeOpen}>')
+    source = source.replace('<Sheet>', '<div className="flex flex-col items-center gap-3"><Sheet open={open} onOpenChange={changeOpen}>').replace('</Sheet>', '</Sheet></div>')
     source = source.replace('defaultValue="Pedro Duarte"', 'value={draft.name} onChange={(event) => setDraft((value) => ({ ...value, name: event.target.value }))} required')
     source = source.replace('defaultValue="@peduarte"', 'value={draft.username} onChange={(event) => setDraft((value) => ({ ...value, username: event.target.value }))} required')
     source = source.replace('<Button type="submit">保存更改</Button>', '<Button type="button" onClick={save} disabled={!draft.name.trim() || !draft.username.trim()}>保存更改</Button>')
-    source = source.replace('</SheetContent>', '</SheetContent>\n      {saved && <p role="status" className="mt-3 text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}')
+    source = source.replace('</SheetContent>', '</SheetContent>\n      {saved && <p role="status" className="text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}')
   }
   if (file === 'radix/examples/drawer-demo.tsx') {
     source = 'import { toast } from "sonner"\n' + source
@@ -70,11 +71,11 @@ export function enhanceOfficialDoc(file, source) {
   const save = () => { if (!draft.name.trim() || !draft.username.trim()) return; setProfile(draft); setSaved(true); setOpen(false) }
 `)
     source = source.replace('<Dialog>', '<Dialog open={open} onOpenChange={changeOpen}>')
-    source = source.replace('<form>', '<form onSubmit={(event) => { event.preventDefault(); save() }}>')
+    source = source.replace('<form>', '<form className="flex flex-col items-center gap-3" onSubmit={(event) => { event.preventDefault(); save() }}>')
     source = source.replace('defaultValue="Pedro Duarte"', 'value={draft.name} onChange={(event) => setDraft((value) => ({ ...value, name: event.target.value }))} required')
     source = source.replace('defaultValue="@peduarte"', 'value={draft.username} onChange={(event) => setDraft((value) => ({ ...value, username: event.target.value }))} required')
     source = source.replace('<Button type="submit">保存更改</Button>', '<Button type="button" onClick={save} disabled={!draft.name.trim() || !draft.username.trim()}>保存更改</Button>')
-    source = source.replace('</DialogContent>', '</DialogContent>\n        {saved && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}')
+    source = source.replace('</DialogContent>', '</DialogContent>\n        {saved && <p role="status" className="text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}')
   }
   // Menu content unmounts on close. Keep selection state in the example root,
   // so both implementations retain choices without changing primitive APIs.
@@ -94,6 +95,42 @@ export function enhanceOfficialDoc(file, source) {
       const state = (checkIndex ? '\n  const [menuChecks, setMenuChecks] = React.useState<Record<string, boolean>>({})' : '') + (radioIndex ? '\n  const [menuRadios, setMenuRadios] = React.useState<Record<string, string>>({})' : '')
       source = source.replace(/(export (?:default )?function [A-Z]\w*\([^)]*\) \{)/, '$1' + state)
     }
+  }
+  return source
+}
+
+function enhanceAriaDoc(file, source) {
+  if (/\/examples\/date-picker-(?:demo|basic|dob|time|range)\.tsx$/.test(file)) {
+    source = source.replaceAll('toLocaleDateString(undefined', 'toLocaleDateString("zh-CN"').replaceAll('toLocaleDateString()', 'toLocaleDateString("zh-CN")').replaceAll('Intl.DateTimeFormat(undefined', 'Intl.DateTimeFormat("zh-CN"')
+  }
+  if (file.endsWith('/examples/date-picker-natural-language.tsx')) {
+    source = source.replaceAll('toLocaleDateString("en-US"', 'toLocaleDateString("zh-CN"').replace('placeholder="Tomorrow or next week"', 'placeholder="英文日期：Tomorrow 或 next week"').replace('if (date) {\n              setDate(date)\n            }', 'setDate(date || undefined)')
+  }
+  if (file.endsWith('/examples/calendar-hijri.tsx')) source = source.replace('import { Vazirmatn } from "next/font/google"\n', '').replace('const vazirmatn = Vazirmatn({ subsets: ["arabic"] })', 'const vazirmatn = { className: "font-sans" }')
+  if (file.includes('/examples/trace-')) source = source.replace(/(\{sources.length\}) sources/g, '$1 条来源')
+  if (file.endsWith('/examples/command-basic.tsx')) {
+    source = 'import { toast } from "sonner"\n' + source
+    source = source.replace(/<CommandItem>([^<]+)<\/CommandItem>/g, (_, label) => `<CommandItem onAction={() => { setOpen(false); toast(${JSON.stringify('已选择：' + label)}) }}>${label}</CommandItem>`)
+  }
+  const dialog = file.endsWith('/examples/dialog-demo.tsx')
+  const sheet = file.endsWith('/examples/sheet-demo.tsx')
+  if (dialog || sheet) {
+    if (!source.includes('import * as React from "react"')) source = 'import * as React from "react"\n' + source
+    const root = dialog ? 'DialogTrigger' : 'SheetTrigger'
+    source = source.replace(/(export (?:default )?function \w+\(\) \{)/, `$1
+  const [open, setOpen] = React.useState(false)
+  const [profile, setProfile] = React.useState({ name: "Pedro Duarte", username: "@peduarte" })
+  const [draft, setDraft] = React.useState(profile)
+  const [saved, setSaved] = React.useState(false)
+  const changeOpen = (next: boolean) => { if (next) setDraft(profile); setOpen(next) }
+  const save = () => { if (!draft.name.trim() || !draft.username.trim()) return; setProfile(draft); setSaved(true); setOpen(false) }
+`)
+    source = source.replace(`<${root}>`, `<div className="flex flex-col items-center gap-3"><${root} isOpen={open} onOpenChange={changeOpen}>`)
+    source = source.replace(`</${root}>`, `</${root}>{saved && <p role="status" className="text-center text-sm text-muted-foreground">已保存 {profile.name} 的演示资料，仅用于当前示例。</p>}</div>`)
+    source = source.replace('<form>', '<form onSubmit={(event) => { event.preventDefault(); save() }}>')
+    source = source.replace('defaultValue="Pedro Duarte"', 'value={draft.name} onChange={(event) => setDraft((value) => ({ ...value, name: event.target.value }))} required')
+    source = source.replace('defaultValue="@peduarte"', 'value={draft.username} onChange={(event) => setDraft((value) => ({ ...value, username: event.target.value }))} required')
+    source = source.replace('<Button type="submit">保存更改</Button>', '<Button type="button" onPress={save} isDisabled={!draft.name.trim() || !draft.username.trim()}>保存更改</Button>')
   }
   return source
 }

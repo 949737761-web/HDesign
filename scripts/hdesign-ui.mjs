@@ -24,7 +24,7 @@ const choices = (items, key) => Object.fromEntries(items.map(item => [item[key],
 const optionValues = { style: choices(catalog.styles, "name"), base: Object.fromEntries(catalog.baseColors.map(name => [name, true])), theme: { hdesign: true, ...choices(catalog.themes, "name") }, chart: choices(catalog.themes, "name"), heading: fontFamilies, font: fontFamilies, radius: choices(catalog.radii, "value"), menu: choices(catalog.menus, "value"), accent: choices(catalog.accents, "value") }
 
 function usage() {
-  console.log('Official Nova sources: hdesign source add <component-or-example...|all> --base base|radix [--cwd <dir>] [--overwrite]\n')
+  console.log('Official sources: hdesign source add <component-or-example...|all> --base base|aria|radix [--cwd <dir>] [--overwrite]\n')
   console.log(`HDesign Medical UI CLI\n\nCommands:\n  hdesign init [--cwd <dir>] [--preset b0|b1|b2] [--theme <name>] [--base <name>] [--radius <name>] [--overwrite]\n  hdesign list\n  hdesign add <component...> [--cwd <dir>] [--overwrite]\n  hdesign upstream list\n  hdesign upstream add <component...|all> [--cwd <dir>] [--overwrite]\n\nThe init command creates source-owned tokens and configuration.\nThe add command copies editable HDesign source.\nThe upstream command copies official shadcn/ui source into src/components/ui.`)
 }
 

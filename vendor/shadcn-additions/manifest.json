@@ -7,6 +7,14 @@
   ],
   "files": [
     {
+      "file": "content/docs/components/aria/code-block.mdx",
+      "sha256": "4a0040eb90715d1b40fd179b6ca6974fd5eb22c9c76aee84f26907c011186193"
+    },
+    {
+      "file": "content/docs/components/aria/trace.mdx",
+      "sha256": "76b63a11848b72dec0864f2fd02f90fa33ec4738dca0a0fb8b72475590f18fd8"
+    },
+    {
       "file": "content/docs/components/base/code-block.mdx",
       "sha256": "04be53ab7d0a34e71a91e9f9fb87d32ead27ca7c108107c0249e1c0ea40e1712"
     },
@@ -21,6 +29,170 @@
     {
       "file": "content/docs/components/radix/trace.mdx",
       "sha256": "8978f0ecf65cae1a15a0e82a0509c9467baf323533a917e5c16a50e72da85a19"
+    },
+    {
+      "file": "examples/aria/code-block-actions.tsx",
+      "sha256": "86b6582db688197e8111b21fb989a559ce275af2507f5e1253843ad9c4b1730e"
+    },
+    {
+      "file": "examples/aria/code-block-ansi.tsx",
+      "sha256": "758f1c91d1e7c2524441a50e6d752c56737274da2234cdce802a236955b9fd76"
+    },
+    {
+      "file": "examples/aria/code-block-basic.tsx",
+      "sha256": "dd7359157c72ac46345d56bdf2e6f02255948d1d2d10d7da0ae66ad69391ae60"
+    },
+    {
+      "file": "examples/aria/code-block-chat.tsx",
+      "sha256": "114f187e5e94f36f1be2cce880dedaa8dc854789b652366fadc053071181f7da"
+    },
+    {
+      "file": "examples/aria/code-block-demo.tsx",
+      "sha256": "8ab631bba3b2dc0fcc47f5e00b64892553a2f1099a03ffffab2834d3836ccba5"
+    },
+    {
+      "file": "examples/aria/code-block-destructive.tsx",
+      "sha256": "37ebd908365286235a095bb83afb1a4784eaaba7d19085a2f17295ebf0ecf396"
+    },
+    {
+      "file": "examples/aria/code-block-diff.tsx",
+      "sha256": "3b7637e2312a3b2fd8b06f0feca4888769cc73e088f50218ea57627698732427"
+    },
+    {
+      "file": "examples/aria/code-block-floating-actions.tsx",
+      "sha256": "29ec6c1495198daa908ccc81da7631ad8484746fca28a123ecab7a8683abc582"
+    },
+    {
+      "file": "examples/aria/code-block-header.tsx",
+      "sha256": "30f170f272db05b3f2e1e480e668da3ef5821f08272273b829667c83042a74e4"
+    },
+    {
+      "file": "examples/aria/code-block-height.tsx",
+      "sha256": "72fdecea6f556769ebe8b7938a066e424d00f52e50e7a2d39a60e55e40589aae"
+    },
+    {
+      "file": "examples/aria/code-block-highlighted-lines.tsx",
+      "sha256": "f181850344791cc31a4a28a757f6124be9cc93c87cc038dbb64f542e3634e0a3"
+    },
+    {
+      "file": "examples/aria/code-block-highlighting.tsx",
+      "sha256": "8a6bf55a6a80729412c1b97ab69ccbb61bec102f0abe2016940a71c466885e47"
+    },
+    {
+      "file": "examples/aria/code-block-languages.tsx",
+      "sha256": "c3d887278fb118f23e509c386506b9123979cca98503d15697de9f96db6ebcd8"
+    },
+    {
+      "file": "examples/aria/code-block-line-numbers.tsx",
+      "sha256": "32f0ccb5cd8910b61b27bfa2d37abba372586b0adba480989ca99ba9e02fad48"
+    },
+    {
+      "file": "examples/aria/code-block-markdown.tsx",
+      "sha256": "37a41679529294b080ead0c20c5c72ef0af4d3c90417abc8f392569871921c60"
+    },
+    {
+      "file": "examples/aria/code-block-rtl.tsx",
+      "sha256": "367841533706079f39c2add43aef274b2f8e55e5c2a9fec963406d69ff040c84"
+    },
+    {
+      "file": "examples/aria/code-block-show-more-scroll.tsx",
+      "sha256": "d8c7b45a1bee3a67488342f42f1c1b16904a16f409e964964e2972c4af94119e"
+    },
+    {
+      "file": "examples/aria/code-block-show-more.tsx",
+      "sha256": "990b8c77d3614bf083f91a5d7a90a0b0e18913c0ab4292549dbb2f25d2fa85b1"
+    },
+    {
+      "file": "examples/aria/code-block-size.tsx",
+      "sha256": "e4610aef3ca5c0a97b56b11c445a0eed0fca7091ec11272697b4cf65e15cd6df"
+    },
+    {
+      "file": "examples/aria/code-block-start-line.tsx",
+      "sha256": "02c2fb2920e492e87a9c1ddf1c073ed3bd1904bb75e3162b457832b6eaa3d695"
+    },
+    {
+      "file": "examples/aria/code-block-streaming.tsx",
+      "sha256": "0ff2becebf5c56cba2c0cdd21f7fe5f66bd62782fcbc51e0859a7a2d905078a8"
+    },
+    {
+      "file": "examples/aria/code-block-tabs.tsx",
+      "sha256": "f6122519c2788feba758eb3a1fefcecc99cf7e4cec7bf7d1cbff1472d7791c57"
+    },
+    {
+      "file": "examples/aria/code-block-trace.tsx",
+      "sha256": "7a9dbd0b01c9c45ccf935aa7e711c977f2cf4ed1c5c0b07ce8e1b3b153cfa3d9"
+    },
+    {
+      "file": "examples/aria/code-block-typeset.tsx",
+      "sha256": "f7fb4506749216c7bba3d8a1537bcc6d1fa46b6da1765a080d6aaf63db323ce3"
+    },
+    {
+      "file": "examples/aria/code-block-wrap.tsx",
+      "sha256": "d7b57993c80f50752977462c083793e1bedd66351a84aa304629d85dd98b4a0c"
+    },
+    {
+      "file": "examples/aria/trace-collapsible.tsx",
+      "sha256": "99960fb42ad77911b1547a9ea723d935da7bd543c715aed9ef40d79375eff3f6"
+    },
+    {
+      "file": "examples/aria/trace-commit.tsx",
+      "sha256": "c57fa8a1fe492d0f77b7bbd68561f3865599938175c2b18286f1ef7091241647"
+    },
+    {
+      "file": "examples/aria/trace-demo.tsx",
+      "sha256": "2a63fb379834f8b0c682edaf275928cbc5b817912df7e44f187eac8cd587ace6"
+    },
+    {
+      "file": "examples/aria/trace-description.tsx",
+      "sha256": "96e6774af52c413ecc31a6ba288c6992fb4946bc2fc108ba6c124991c521f765"
+    },
+    {
+      "file": "examples/aria/trace-dialog.tsx",
+      "sha256": "1a897cd822450f48d91d2469ada65571206396a4e4de342ad25c88b3d5e9b47c"
+    },
+    {
+      "file": "examples/aria/trace-group.tsx",
+      "sha256": "af94812d92055cca74931be04c8839c04835438d877a7b20de30e9daf6d7e0e8"
+    },
+    {
+      "file": "examples/aria/trace-link.tsx",
+      "sha256": "2978cc6170dc010bfe4875096e8779975d5e1dfcf750fca1419fed80e1350ce6"
+    },
+    {
+      "file": "examples/aria/trace-open.tsx",
+      "sha256": "71463fbaf9c1cc85d77c00a48331b5711f3dd5e71edbcbd07f517f49dbf39ef1"
+    },
+    {
+      "file": "examples/aria/trace-sheet.tsx",
+      "sha256": "8270b7f15c4312f735b2d9e05c442769788d59c13f8fa00293003fd3ebac63ce"
+    },
+    {
+      "file": "examples/aria/trace-sources.tsx",
+      "sha256": "7fc2842c6f69eda7112865b3c48fe40e5d3c8617cc689c041a08f4b990d89814"
+    },
+    {
+      "file": "examples/aria/trace-static.tsx",
+      "sha256": "b852c5ac2594854dc7cd7e4a35b97c16a82b609ead2afef574a9d7b919d8635f"
+    },
+    {
+      "file": "examples/aria/trace-status.tsx",
+      "sha256": "15dcb11f8b56cc12aa4d83fc2a95e93f9df687848d0c6661b91797152bdbaad8"
+    },
+    {
+      "file": "examples/aria/trace-steps.tsx",
+      "sha256": "6201f9489ac4627208729a4f28753df6f112fd6d5738861e0adf76ac89597d25"
+    },
+    {
+      "file": "examples/aria/trace-thinking.tsx",
+      "sha256": "63f3a142928e653e06734e697520434d4206047c233979c1686b248c2048b418"
+    },
+    {
+      "file": "examples/aria/trace-tool-calls.tsx",
+      "sha256": "619d89928ab145024a59d56cb95ae9089bbac374b7d63bb95abef9138125a122"
+    },
+    {
+      "file": "examples/aria/trace-turn.tsx",
+      "sha256": "2c5457c73022d679794fa2986a2489281e139a3520f41938c4e0a07d1f1e24e5"
     },
     {
       "file": "examples/base/code-block-actions.tsx",
@@ -349,6 +521,22 @@
     {
       "file": "examples/radix/trace-turn.tsx",
       "sha256": "6cb6eafb0dd5169702507f49712b83db4472692cf387d393719a4f6ce60f090e"
+    },
+    {
+      "file": "registry/bases/aria/hooks/use-highlighted-code.ts",
+      "sha256": "8ac5099a793a066d19ea0b22cb6c34257cfd69cb350463d5d3c2b5dd5e390eb0"
+    },
+    {
+      "file": "registry/bases/aria/lib/highlighter.tsx",
+      "sha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+    },
+    {
+      "file": "registry/bases/aria/ui/code-block.tsx",
+      "sha256": "672dda0606156f3107f50dd9f6f02b1e825c975bd8b54b7ed630232cfd099538"
+    },
+    {
+      "file": "registry/bases/aria/ui/trace.tsx",
+      "sha256": "4a66026355b76fa9aefeabb49fa6bf4a815481dadfd01c70da12108b945ba4bb"
     },
     {
       "file": "registry/bases/base/hooks/use-highlighted-code.ts",

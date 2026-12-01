@@ -1,0 +1,6 @@
+await page.setViewportSize({ width: 1920, height: 1080 })
+await page.getByRole('button', { name: 'Open Dialog', exact: true }).click()
+const dialog = page.getByRole('dialog').first()
+await dialog.waitFor()
+await page.screenshot({ path: 'output/playwright/reference-aria-dialog-1920-1201.png' })
+return await dialog.evaluate(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height, padding: getComputedStyle(element).padding, font: getComputedStyle(element).fontSize, modal: (()=>{const modal=element.closest('[data-slot="dialog-content"]');return {width:modal.getBoundingClientRect().width,radius:getComputedStyle(modal).borderRadius,padding:getComputedStyle(modal).padding}})() }))

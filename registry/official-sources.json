@@ -1218,7 +1218,568 @@
     "radix/examples/typography-large.tsx",
     "radix/examples/typography-small.tsx",
     "radix/examples/typography-muted.tsx",
-    "radix/examples/typography-rtl.tsx"
+    "radix/examples/typography-rtl.tsx",
+    "aria/examples/accordion-demo.tsx",
+    "aria/ui/accordion.tsx",
+    "aria/lib/utils.ts",
+    "aria/examples/accordion-basic.tsx",
+    "aria/examples/accordion-multiple.tsx",
+    "aria/examples/accordion-disabled.tsx",
+    "aria/examples/accordion-borders.tsx",
+    "aria/examples/accordion-card.tsx",
+    "aria/ui/card.tsx",
+    "aria/examples/accordion-rtl.tsx",
+    "aria/examples/alert-demo.tsx",
+    "aria/ui/alert.tsx",
+    "aria/examples/alert-basic.tsx",
+    "aria/examples/alert-destructive.tsx",
+    "aria/examples/alert-action.tsx",
+    "aria/ui/button.tsx",
+    "aria/examples/alert-colors.tsx",
+    "aria/examples/alert-rtl.tsx",
+    "aria/examples/alert-dialog-demo.tsx",
+    "aria/ui/alert-dialog.tsx",
+    "aria/examples/alert-dialog-basic.tsx",
+    "aria/examples/alert-dialog-small.tsx",
+    "aria/examples/alert-dialog-media.tsx",
+    "aria/examples/alert-dialog-small-media.tsx",
+    "aria/examples/alert-dialog-destructive.tsx",
+    "aria/examples/alert-dialog-rtl.tsx",
+    "aria/examples/aspect-ratio-demo.tsx",
+    "aria/ui/aspect-ratio.tsx",
+    "aria/examples/aspect-ratio-square.tsx",
+    "aria/examples/aspect-ratio-portrait.tsx",
+    "aria/examples/aspect-ratio-rtl.tsx",
+    "aria/examples/attachment-demo.tsx",
+    "aria/ui/attachment.tsx",
+    "aria/ui/spinner.tsx",
+    "aria/examples/attachment-image.tsx",
+    "aria/examples/attachment-states.tsx",
+    "aria/examples/attachment-sizes.tsx",
+    "aria/examples/attachment-group.tsx",
+    "aria/examples/attachment-trigger.tsx",
+    "aria/ui/dialog.tsx",
+    "aria/examples/avatar-demo.tsx",
+    "aria/ui/avatar.tsx",
+    "aria/examples/avatar-basic.tsx",
+    "aria/examples/avatar-badge.tsx",
+    "aria/examples/avatar-badge-icon.tsx",
+    "aria/examples/avatar-group.tsx",
+    "aria/examples/avatar-group-count.tsx",
+    "aria/examples/avatar-group-count-icon.tsx",
+    "aria/examples/avatar-size.tsx",
+    "aria/examples/avatar-dropdown.tsx",
+    "aria/ui/dropdown-menu.tsx",
+    "aria/examples/avatar-rtl.tsx",
+    "aria/examples/badge-demo.tsx",
+    "aria/ui/badge.tsx",
+    "aria/examples/badge-variants.tsx",
+    "aria/examples/badge-icon.tsx",
+    "aria/examples/badge-spinner.tsx",
+    "aria/examples/badge-link.tsx",
+    "aria/examples/badge-colors.tsx",
+    "aria/examples/badge-rtl.tsx",
+    "aria/examples/breadcrumb-demo.tsx",
+    "aria/ui/breadcrumb.tsx",
+    "aria/examples/breadcrumb-basic.tsx",
+    "aria/examples/breadcrumb-separator.tsx",
+    "aria/examples/breadcrumb-dropdown.tsx",
+    "aria/examples/breadcrumb-ellipsis.tsx",
+    "aria/examples/breadcrumb-link.tsx",
+    "aria/examples/breadcrumb-rtl.tsx",
+    "aria/examples/bubble-demo.tsx",
+    "aria/ui/bubble.tsx",
+    "aria/examples/bubble-variants.tsx",
+    "aria/app-components/markdown.tsx",
+    "aria/examples/bubble-alignment.tsx",
+    "aria/examples/bubble-group-demo.tsx",
+    "aria/examples/bubble-link-button.tsx",
+    "aria/examples/bubble-reactions.tsx",
+    "aria/examples/bubble-collapsible.tsx",
+    "aria/ui/collapsible.tsx",
+    "aria/examples/bubble-tooltip.tsx",
+    "aria/ui/tooltip.tsx",
+    "aria/examples/bubble-popover.tsx",
+    "aria/ui/popover.tsx",
+    "aria/examples/button-demo.tsx",
+    "aria/examples/button-size.tsx",
+    "aria/examples/button-default.tsx",
+    "aria/examples/button-outline.tsx",
+    "aria/examples/button-secondary.tsx",
+    "aria/examples/button-ghost.tsx",
+    "aria/examples/button-destructive.tsx",
+    "aria/examples/button-link.tsx",
+    "aria/examples/button-icon.tsx",
+    "aria/examples/button-with-icon.tsx",
+    "aria/examples/button-rounded.tsx",
+    "aria/examples/button-spinner.tsx",
+    "aria/examples/button-group-demo.tsx",
+    "aria/ui/button-group.tsx",
+    "aria/ui/separator.tsx",
+    "aria/examples/button-render.tsx",
+    "aria/examples/button-rtl.tsx",
+    "aria/examples/button-group-orientation.tsx",
+    "aria/examples/button-group-size.tsx",
+    "aria/examples/button-group-nested.tsx",
+    "aria/ui/input.tsx",
+    "aria/ui/input-group.tsx",
+    "aria/ui/textarea.tsx",
+    "aria/examples/button-group-separator.tsx",
+    "aria/examples/button-group-split.tsx",
+    "aria/examples/button-group-input.tsx",
+    "aria/examples/button-group-input-group.tsx",
+    "aria/examples/button-group-dropdown.tsx",
+    "aria/examples/button-group-select.tsx",
+    "aria/ui/select.tsx",
+    "aria/examples/button-group-popover.tsx",
+    "aria/ui/field.tsx",
+    "aria/ui/label.tsx",
+    "aria/examples/button-group-rtl.tsx",
+    "aria/examples/calendar-demo.tsx",
+    "aria/ui/calendar.tsx",
+    "aria/examples/calendar-hijri.tsx",
+    "aria/examples/calendar-basic.tsx",
+    "aria/examples/calendar-range.tsx",
+    "aria/examples/calendar-caption.tsx",
+    "aria/examples/calendar-presets.tsx",
+    "aria/examples/calendar-time.tsx",
+    "aria/examples/calendar-booked-dates.tsx",
+    "aria/examples/calendar-custom-days.tsx",
+    "aria/examples/calendar-rtl.tsx",
+    "aria/examples/card-demo.tsx",
+    "aria/examples/card-small.tsx",
+    "aria/examples/card-spacing.tsx",
+    "aria/ui/toggle-group.tsx",
+    "aria/ui/toggle.tsx",
+    "aria/examples/card-edge-to-edge.tsx",
+    "aria/examples/card-image.tsx",
+    "aria/examples/card-rtl.tsx",
+    "aria/examples/carousel-demo.tsx",
+    "aria/ui/carousel.tsx",
+    "aria/examples/carousel-size.tsx",
+    "aria/examples/carousel-spacing.tsx",
+    "aria/examples/carousel-orientation.tsx",
+    "aria/examples/carousel-api.tsx",
+    "aria/examples/carousel-plugin.tsx",
+    "aria/examples/carousel-rtl.tsx",
+    "aria/examples/chart-demo.tsx",
+    "aria/ui/chart.tsx",
+    "aria/examples/chart-example.tsx",
+    "aria/examples/chart-example-grid.tsx",
+    "aria/examples/chart-example-axis.tsx",
+    "aria/examples/chart-example-tooltip.tsx",
+    "aria/examples/chart-example-legend.tsx",
+    "aria/examples/chart-tooltip.tsx",
+    "aria/examples/chart-rtl.tsx",
+    "aria/examples/checkbox-demo.tsx",
+    "aria/ui/checkbox.tsx",
+    "aria/examples/checkbox-invalid.tsx",
+    "aria/examples/checkbox-basic.tsx",
+    "aria/examples/checkbox-description.tsx",
+    "aria/examples/checkbox-disabled.tsx",
+    "aria/examples/checkbox-group.tsx",
+    "aria/examples/checkbox-table.tsx",
+    "aria/ui/table.tsx",
+    "aria/examples/checkbox-rtl.tsx",
+    "aria/examples/code-block-demo.tsx",
+    "aria/hooks/use-highlighted-code.ts",
+    "aria/lib/highlighter.tsx",
+    "aria/ui/code-block.tsx",
+    "aria/examples/code-block-basic.tsx",
+    "aria/examples/code-block-header.tsx",
+    "aria/examples/code-block-actions.tsx",
+    "aria/examples/code-block-floating-actions.tsx",
+    "aria/examples/code-block-line-numbers.tsx",
+    "aria/examples/code-block-start-line.tsx",
+    "aria/examples/code-block-wrap.tsx",
+    "aria/examples/code-block-highlighted-lines.tsx",
+    "aria/examples/code-block-diff.tsx",
+    "aria/examples/code-block-height.tsx",
+    "aria/examples/code-block-show-more.tsx",
+    "aria/examples/code-block-show-more-scroll.tsx",
+    "aria/examples/code-block-size.tsx",
+    "aria/examples/code-block-destructive.tsx",
+    "aria/examples/code-block-trace.tsx",
+    "aria/ui/trace.tsx",
+    "aria/examples/code-block-tabs.tsx",
+    "aria/ui/tabs.tsx",
+    "aria/examples/code-block-chat.tsx",
+    "aria/ui/message.tsx",
+    "aria/examples/code-block-typeset.tsx",
+    "aria/examples/code-block-rtl.tsx",
+    "aria/examples/code-block-highlighting.tsx",
+    "aria/examples/code-block-languages.tsx",
+    "aria/examples/code-block-ansi.tsx",
+    "aria/examples/code-block-streaming.tsx",
+    "aria/examples/code-block-markdown.tsx",
+    "aria/lib/ai.ts",
+    "aria/examples/collapsible-demo.tsx",
+    "aria/examples/collapsible-basic.tsx",
+    "aria/examples/collapsible-settings.tsx",
+    "aria/examples/collapsible-file-tree.tsx",
+    "aria/examples/collapsible-rtl.tsx",
+    "aria/examples/combobox-demo.tsx",
+    "aria/ui/combobox.tsx",
+    "aria/examples/combobox-basic.tsx",
+    "aria/examples/combobox-multiple.tsx",
+    "aria/examples/combobox-clear.tsx",
+    "aria/examples/combobox-groups.tsx",
+    "aria/examples/combobox-custom.tsx",
+    "aria/ui/item.tsx",
+    "aria/examples/combobox-invalid.tsx",
+    "aria/examples/combobox-disabled.tsx",
+    "aria/examples/combobox-input-group.tsx",
+    "aria/examples/combobox-rtl.tsx",
+    "aria/examples/command-demo.tsx",
+    "aria/ui/command.tsx",
+    "aria/examples/command-basic.tsx",
+    "aria/examples/command-shortcuts.tsx",
+    "aria/examples/command-groups.tsx",
+    "aria/examples/command-scrollable.tsx",
+    "aria/examples/command-rtl.tsx",
+    "aria/examples/context-menu-demo.tsx",
+    "aria/ui/context-menu.tsx",
+    "aria/examples/context-menu-basic.tsx",
+    "aria/examples/context-menu-submenu.tsx",
+    "aria/examples/context-menu-shortcuts.tsx",
+    "aria/examples/context-menu-groups.tsx",
+    "aria/examples/context-menu-icons.tsx",
+    "aria/examples/context-menu-checkboxes.tsx",
+    "aria/examples/context-menu-radio.tsx",
+    "aria/examples/context-menu-destructive.tsx",
+    "aria/examples/context-menu-sides.tsx",
+    "aria/examples/context-menu-rtl.tsx",
+    "aria/examples/data-table-demo.tsx",
+    "aria/examples/data-table-rtl.tsx",
+    "aria/examples/date-picker-demo.tsx",
+    "aria/examples/date-picker-basic.tsx",
+    "aria/examples/date-picker-range.tsx",
+    "aria/examples/date-picker-dob.tsx",
+    "aria/examples/date-picker-input.tsx",
+    "aria/examples/date-picker-time.tsx",
+    "aria/examples/date-picker-natural-language.tsx",
+    "aria/examples/date-picker-rtl.tsx",
+    "aria/examples/dialog-demo.tsx",
+    "aria/examples/dialog-close-button.tsx",
+    "aria/examples/dialog-no-close-button.tsx",
+    "aria/examples/dialog-sticky-footer.tsx",
+    "aria/examples/dialog-scrollable-content.tsx",
+    "aria/examples/dialog-rtl.tsx",
+    "aria/ui/direction.tsx",
+    "aria/examples/drawer-demo.tsx",
+    "aria/app-hooks/use-mobile.ts",
+    "aria/ui/drawer.tsx",
+    "aria/ui/radio-group.tsx",
+    "aria/examples/drawer-sides.tsx",
+    "aria/examples/drawer-swipe-handle.tsx",
+    "aria/examples/drawer-nested.tsx",
+    "aria/examples/drawer-non-modal.tsx",
+    "aria/examples/drawer-snap-points.tsx",
+    "aria/examples/drawer-dialog.tsx",
+    "aria/app-hooks/use-media-query.tsx",
+    "aria/examples/dropdown-menu-demo.tsx",
+    "aria/examples/dropdown-menu-basic.tsx",
+    "aria/examples/dropdown-menu-submenu.tsx",
+    "aria/examples/dropdown-menu-shortcuts.tsx",
+    "aria/examples/dropdown-menu-icons.tsx",
+    "aria/examples/dropdown-menu-checkboxes.tsx",
+    "aria/examples/dropdown-menu-checkboxes-icons.tsx",
+    "aria/examples/dropdown-menu-radio-group.tsx",
+    "aria/examples/dropdown-menu-radio-icons.tsx",
+    "aria/examples/dropdown-menu-destructive.tsx",
+    "aria/examples/dropdown-menu-avatar.tsx",
+    "aria/examples/dropdown-menu-complex.tsx",
+    "aria/examples/dropdown-menu-rtl.tsx",
+    "aria/examples/empty-demo.tsx",
+    "aria/ui/empty.tsx",
+    "aria/examples/empty-outline.tsx",
+    "aria/examples/empty-background.tsx",
+    "aria/examples/empty-avatar.tsx",
+    "aria/examples/empty-avatar-group.tsx",
+    "aria/examples/empty-input-group.tsx",
+    "aria/ui/kbd.tsx",
+    "aria/examples/empty-rtl.tsx",
+    "aria/examples/field-demo.tsx",
+    "aria/examples/field-input.tsx",
+    "aria/examples/field-textarea.tsx",
+    "aria/examples/field-select.tsx",
+    "aria/examples/field-slider.tsx",
+    "aria/ui/slider.tsx",
+    "aria/examples/field-fieldset.tsx",
+    "aria/examples/field-checkbox.tsx",
+    "aria/examples/field-radio.tsx",
+    "aria/examples/field-switch.tsx",
+    "aria/ui/switch.tsx",
+    "aria/examples/field-choice-card.tsx",
+    "aria/examples/field-group.tsx",
+    "aria/examples/field-rtl.tsx",
+    "aria/examples/field-responsive.tsx",
+    "aria/examples/hover-card-demo.tsx",
+    "aria/ui/hover-card.tsx",
+    "aria/examples/hover-card-sides.tsx",
+    "aria/examples/hover-card-rtl.tsx",
+    "aria/examples/input-demo.tsx",
+    "aria/examples/input-basic.tsx",
+    "aria/examples/input-field.tsx",
+    "aria/examples/input-fieldgroup.tsx",
+    "aria/examples/input-disabled.tsx",
+    "aria/examples/input-invalid.tsx",
+    "aria/examples/input-file.tsx",
+    "aria/examples/input-inline.tsx",
+    "aria/examples/input-grid.tsx",
+    "aria/examples/input-required.tsx",
+    "aria/examples/input-badge.tsx",
+    "aria/examples/input-input-group.tsx",
+    "aria/examples/input-button-group.tsx",
+    "aria/examples/input-form.tsx",
+    "aria/examples/input-rtl.tsx",
+    "aria/examples/input-group-demo.tsx",
+    "aria/examples/input-group-inline-start.tsx",
+    "aria/examples/input-group-inline-end.tsx",
+    "aria/examples/input-group-block-start.tsx",
+    "aria/examples/input-group-block-end.tsx",
+    "aria/examples/input-group-icon.tsx",
+    "aria/examples/input-group-text.tsx",
+    "aria/examples/input-group-button.tsx",
+    "aria/app-hooks/use-copy-to-clipboard.ts",
+    "aria/examples/input-group-kbd.tsx",
+    "aria/examples/input-group-dropdown.tsx",
+    "aria/examples/input-group-spinner.tsx",
+    "aria/examples/input-group-textarea.tsx",
+    "aria/examples/input-group-custom.tsx",
+    "aria/examples/input-group-rtl.tsx",
+    "aria/examples/input-otp-demo.tsx",
+    "aria/ui/input-otp.tsx",
+    "aria/examples/input-otp-pattern.tsx",
+    "aria/examples/input-otp-separator.tsx",
+    "aria/examples/input-otp-disabled.tsx",
+    "aria/examples/input-otp-controlled.tsx",
+    "aria/examples/input-otp-invalid.tsx",
+    "aria/examples/input-otp-four-digits.tsx",
+    "aria/examples/input-otp-alphanumeric.tsx",
+    "aria/examples/input-otp-form.tsx",
+    "aria/examples/input-otp-rtl.tsx",
+    "aria/examples/item-demo.tsx",
+    "aria/examples/item-variant.tsx",
+    "aria/examples/item-size.tsx",
+    "aria/examples/item-icon.tsx",
+    "aria/examples/item-avatar.tsx",
+    "aria/examples/item-image.tsx",
+    "aria/examples/item-group.tsx",
+    "aria/examples/item-header.tsx",
+    "aria/examples/item-link.tsx",
+    "aria/examples/item-dropdown.tsx",
+    "aria/examples/item-rtl.tsx",
+    "aria/examples/kbd-demo.tsx",
+    "aria/examples/kbd-group.tsx",
+    "aria/examples/kbd-button.tsx",
+    "aria/examples/kbd-tooltip.tsx",
+    "aria/examples/kbd-input-group.tsx",
+    "aria/examples/kbd-rtl.tsx",
+    "aria/examples/label-demo.tsx",
+    "aria/examples/label-rtl.tsx",
+    "aria/examples/marker-demo.tsx",
+    "aria/ui/marker.tsx",
+    "aria/examples/marker-variants.tsx",
+    "aria/examples/marker-status.tsx",
+    "aria/examples/marker-shimmer.tsx",
+    "aria/examples/marker-separator.tsx",
+    "aria/examples/marker-border.tsx",
+    "aria/examples/marker-icon.tsx",
+    "aria/examples/marker-link-button.tsx",
+    "aria/examples/message-demo.tsx",
+    "aria/examples/message-avatar.tsx",
+    "aria/examples/message-group.tsx",
+    "aria/examples/message-header-footer.tsx",
+    "aria/examples/message-actions.tsx",
+    "aria/examples/message-attachment.tsx",
+    "aria/examples/message-scroller-demo.tsx",
+    "aria/app-components/message-animated.tsx",
+    "aria/lib/message-animations.ts",
+    "aria/ui/message-scroller.tsx",
+    "aria/examples/message-scroller-anchoring.tsx",
+    "aria/examples/message-scroller-group-chat.tsx",
+    "aria/examples/message-scroller-previous-context.tsx",
+    "aria/examples/message-scroller-streaming.tsx",
+    "aria/examples/message-scroller-opening-position.tsx",
+    "aria/examples/message-scroller-load-history.tsx",
+    "aria/examples/message-scroller-animation.tsx",
+    "aria/examples/message-scroller-commands.tsx",
+    "aria/examples/message-scroller-visibility.tsx",
+    "aria/examples/message-scroller-scrollable.tsx",
+    "aria/examples/native-select-demo.tsx",
+    "aria/ui/native-select.tsx",
+    "aria/examples/native-select-groups.tsx",
+    "aria/examples/native-select-disabled.tsx",
+    "aria/examples/native-select-invalid.tsx",
+    "aria/examples/native-select-rtl.tsx",
+    "aria/examples/pagination-demo.tsx",
+    "aria/ui/pagination.tsx",
+    "aria/examples/pagination-simple.tsx",
+    "aria/examples/pagination-icons-only.tsx",
+    "aria/examples/pagination-rtl.tsx",
+    "aria/examples/popover-demo.tsx",
+    "aria/examples/popover-basic.tsx",
+    "aria/examples/popover-alignments.tsx",
+    "aria/examples/popover-form.tsx",
+    "aria/examples/popover-rtl.tsx",
+    "aria/examples/progress-demo.tsx",
+    "aria/ui/progress.tsx",
+    "aria/examples/progress-label.tsx",
+    "aria/examples/progress-controlled.tsx",
+    "aria/examples/progress-rtl.tsx",
+    "aria/examples/questionnaire-demo.tsx",
+    "aria/ui/questionnaire.tsx",
+    "aria/examples/questionnaire-multiple.tsx",
+    "aria/examples/questionnaire-freeform.tsx",
+    "aria/examples/questionnaire-skip.tsx",
+    "aria/examples/questionnaire-shortcuts.tsx",
+    "aria/examples/questionnaire-validation.tsx",
+    "aria/examples/questionnaire-controlled.tsx",
+    "aria/examples/questionnaire-resume.tsx",
+    "aria/examples/questionnaire-conditional.tsx",
+    "aria/examples/questionnaire-navigation-state.tsx",
+    "aria/examples/questionnaire-progress.tsx",
+    "aria/examples/questionnaire-animated.tsx",
+    "aria/examples/questionnaire-card.tsx",
+    "aria/examples/questionnaire-dialog.tsx",
+    "aria/examples/radio-group-demo.tsx",
+    "aria/examples/radio-group-description.tsx",
+    "aria/examples/radio-group-choice-card.tsx",
+    "aria/examples/radio-group-fieldset.tsx",
+    "aria/examples/radio-group-disabled.tsx",
+    "aria/examples/radio-group-invalid.tsx",
+    "aria/examples/radio-group-rtl.tsx",
+    "aria/examples/resizable-demo.tsx",
+    "aria/ui/resizable.tsx",
+    "aria/examples/resizable-vertical.tsx",
+    "aria/examples/resizable-handle.tsx",
+    "aria/examples/resizable-rtl.tsx",
+    "aria/examples/scroll-area-demo.tsx",
+    "aria/ui/scroll-area.tsx",
+    "aria/examples/scroll-area-horizontal-demo.tsx",
+    "aria/examples/scroll-area-rtl.tsx",
+    "aria/examples/select-demo.tsx",
+    "aria/examples/select-groups.tsx",
+    "aria/examples/select-scrollable.tsx",
+    "aria/examples/select-disabled.tsx",
+    "aria/examples/select-invalid.tsx",
+    "aria/examples/select-autocomplete.tsx",
+    "aria/examples/select-rtl.tsx",
+    "aria/examples/separator-demo.tsx",
+    "aria/examples/separator-vertical.tsx",
+    "aria/examples/separator-menu.tsx",
+    "aria/examples/separator-list.tsx",
+    "aria/examples/separator-rtl.tsx",
+    "aria/examples/sheet-demo.tsx",
+    "aria/ui/sheet.tsx",
+    "aria/examples/sheet-side.tsx",
+    "aria/examples/sheet-no-close-button.tsx",
+    "aria/examples/sheet-rtl.tsx",
+    "aria/examples/sidebar-demo.tsx",
+    "aria/ui/sidebar.tsx",
+    "aria/hooks/use-mobile.ts",
+    "aria/ui/skeleton.tsx",
+    "aria/examples/skeleton-demo.tsx",
+    "aria/examples/skeleton-avatar.tsx",
+    "aria/examples/skeleton-card.tsx",
+    "aria/examples/skeleton-text.tsx",
+    "aria/examples/skeleton-form.tsx",
+    "aria/examples/skeleton-table.tsx",
+    "aria/examples/skeleton-rtl.tsx",
+    "aria/examples/slider-demo.tsx",
+    "aria/examples/slider-range.tsx",
+    "aria/examples/slider-multiple.tsx",
+    "aria/examples/slider-vertical.tsx",
+    "aria/examples/slider-controlled.tsx",
+    "aria/examples/slider-disabled.tsx",
+    "aria/examples/slider-rtl.tsx",
+    "aria/examples/spinner-demo.tsx",
+    "aria/examples/spinner-custom.tsx",
+    "aria/examples/spinner-size.tsx",
+    "aria/examples/spinner-button.tsx",
+    "aria/examples/spinner-badge.tsx",
+    "aria/examples/spinner-input-group.tsx",
+    "aria/examples/spinner-empty.tsx",
+    "aria/examples/spinner-rtl.tsx",
+    "aria/examples/switch-demo.tsx",
+    "aria/examples/switch-description.tsx",
+    "aria/examples/switch-choice-card.tsx",
+    "aria/examples/switch-disabled.tsx",
+    "aria/examples/switch-invalid.tsx",
+    "aria/examples/switch-sizes.tsx",
+    "aria/examples/switch-rtl.tsx",
+    "aria/examples/table-demo.tsx",
+    "aria/examples/table-footer.tsx",
+    "aria/examples/table-actions.tsx",
+    "aria/examples/table-rtl.tsx",
+    "aria/examples/tabs-demo.tsx",
+    "aria/examples/tabs-line.tsx",
+    "aria/examples/tabs-vertical.tsx",
+    "aria/examples/tabs-disabled.tsx",
+    "aria/examples/tabs-icons.tsx",
+    "aria/examples/tabs-rtl.tsx",
+    "aria/examples/textarea-demo.tsx",
+    "aria/examples/textarea-field.tsx",
+    "aria/examples/textarea-disabled.tsx",
+    "aria/examples/textarea-invalid.tsx",
+    "aria/examples/textarea-button.tsx",
+    "aria/examples/textarea-rtl.tsx",
+    "aria/examples/sonner-demo.tsx",
+    "aria/examples/sonner-types.tsx",
+    "aria/examples/sonner-description.tsx",
+    "aria/examples/sonner-position.tsx",
+    "aria/ui/sonner.tsx",
+    "aria/examples/toggle-demo.tsx",
+    "aria/examples/toggle-outline.tsx",
+    "aria/examples/toggle-text.tsx",
+    "aria/examples/toggle-sizes.tsx",
+    "aria/examples/toggle-disabled.tsx",
+    "aria/examples/toggle-rtl.tsx",
+    "aria/examples/toggle-group-demo.tsx",
+    "aria/examples/toggle-group-outline.tsx",
+    "aria/examples/toggle-group-sizes.tsx",
+    "aria/examples/toggle-group-spacing.tsx",
+    "aria/examples/toggle-group-vertical.tsx",
+    "aria/examples/toggle-group-disabled.tsx",
+    "aria/examples/toggle-group-font-weight-selector.tsx",
+    "aria/examples/toggle-group-rtl.tsx",
+    "aria/examples/tooltip-demo.tsx",
+    "aria/examples/tooltip-sides.tsx",
+    "aria/examples/tooltip-keyboard.tsx",
+    "aria/examples/tooltip-disabled.tsx",
+    "aria/examples/tooltip-rtl.tsx",
+    "aria/examples/trace-demo.tsx",
+    "aria/examples/trace-static.tsx",
+    "aria/examples/trace-status.tsx",
+    "aria/examples/trace-description.tsx",
+    "aria/examples/trace-collapsible.tsx",
+    "aria/examples/trace-open.tsx",
+    "aria/examples/trace-link.tsx",
+    "aria/examples/trace-dialog.tsx",
+    "aria/examples/trace-sheet.tsx",
+    "aria/examples/trace-group.tsx",
+    "aria/examples/trace-sources.tsx",
+    "aria/examples/trace-steps.tsx",
+    "aria/examples/trace-commit.tsx",
+    "aria/examples/trace-turn.tsx",
+    "aria/examples/trace-thinking.tsx",
+    "aria/examples/trace-tool-calls.tsx",
+    "aria/examples/typography-demo.tsx",
+    "aria/examples/typography-h1.tsx",
+    "aria/examples/typography-h2.tsx",
+    "aria/examples/typography-h3.tsx",
+    "aria/examples/typography-h4.tsx",
+    "aria/examples/typography-p.tsx",
+    "aria/examples/typography-blockquote.tsx",
+    "aria/examples/typography-table.tsx",
+    "aria/examples/typography-list.tsx",
+    "aria/examples/typography-inline-code.tsx",
+    "aria/examples/typography-lead.tsx",
+    "aria/examples/typography-large.tsx",
+    "aria/examples/typography-small.tsx",
+    "aria/examples/typography-muted.tsx",
+    "aria/examples/typography-rtl.tsx"
   ],
   "items": {
     "base/ui/accordion.tsx": {
@@ -2187,6 +2748,470 @@
       ]
     },
     "radix/ui/sonner.tsx": {
+      "imports": [
+        "next-themes",
+        "sonner",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/accordion.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/card.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/alert.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/button.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/alert-dialog.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "aria/ui/aspect-ratio.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/attachment.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "aria/ui/spinner.tsx": {
+      "imports": [
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/dialog.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/avatar.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/dropdown-menu.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/badge.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/breadcrumb.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/bubble.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/collapsible.tsx": {
+      "imports": [
+        "react-aria-components"
+      ]
+    },
+    "aria/ui/tooltip.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/popover.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/button-group.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "aria/ui/separator.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/input.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/input-group.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./textarea"
+      ]
+    },
+    "aria/ui/textarea.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/select.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/field.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./label",
+        "./separator"
+      ]
+    },
+    "aria/ui/label.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/calendar.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "./button",
+        "./select",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/toggle-group.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "./toggle"
+      ]
+    },
+    "aria/ui/toggle.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/carousel.tsx": {
+      "imports": [
+        "react",
+        "embla-carousel-react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/chart.tsx": {
+      "imports": [
+        "react",
+        "recharts",
+        "recharts",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/checkbox.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/table.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/code-block.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/trace.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "react-aria-components",
+        "./collapsible",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/tabs.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/message.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/combobox.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./button",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/item.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "aria/ui/command.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./dialog",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/context-menu.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/direction.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components"
+      ]
+    },
+    "aria/ui/drawer.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/drawer",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/radio-group.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/empty.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/kbd.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/slider.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/switch.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/hover-card.tsx": {
+      "imports": [
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/input-otp.tsx": {
+      "imports": [
+        "react",
+        "input-otp",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/marker.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/message-scroller.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/message-scroller",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/native-select.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/pagination.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/progress.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/questionnaire.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/questionnaire",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/resizable.tsx": {
+      "imports": [
+        "react-resizable-panels",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/scroll-area.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/sheet.tsx": {
+      "imports": [
+        "react",
+        "react-aria-components",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/sidebar.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "react-aria-components",
+        "../hooks/use-mobile",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./separator",
+        "./sheet",
+        "./skeleton",
+        "./tooltip",
+        "../../shared/icons"
+      ]
+    },
+    "aria/ui/skeleton.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "aria/ui/sonner.tsx": {
       "imports": [
         "next-themes",
         "sonner",

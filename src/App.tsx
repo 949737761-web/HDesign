@@ -5,6 +5,7 @@ import hdesignRegistry from "../registry/registry.json"
 import upstreamRegistry from "../registry/shadcn-upstream.json"
 import { buildCreateCommand, createConfig, createOptionValues } from "./create-command"
 import { createVariables } from "../registry/create-theme.mjs"
+import { componentSourceFromPath } from "./component-source"
 import { parseCreateQuery, serializeCreateState, randomizeCreateOptions, readPresetInput, normalizeCreateOptions, type CreateState } from "./create-state"
 import { HomeLanding } from "./HomeLanding"
 import { CreateOfficialPreview } from "./CreateOfficialPreview"
@@ -1169,7 +1170,7 @@ function DocsSidebar({ navigate, page }: { navigate: (next: string) => void; pag
   const getTitle = (name: string) => pendingUpstreamComponents.find((item) => item.name === name)?.title ?? componentAliases[name]?.title ?? localTitles[name] ?? name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ")
   const sections = [
     { title: "章节", links: [{ label: "介绍", path: "/docs" }, { label: "组件", path: "/docs/components" }, { label: "安装", path: "/docs/installation" }, { label: "主题", path: "/docs/theming" }, { label: "CLI", path: "/docs/cli" }, { label: "字样", path: "/typeset" }, { label: "技能", path: "/docs/skills" }, { label: "注册表", path: "/docs/registry" }, { label: "更新日志", path: "/docs/changelog" }] },
-    { title: "组件", links: componentNames.map((name) => ({ label: getTitle(name), path: `${pendingUpstreamComponents.some((item) => item.name === name) ? "https://ui.shadcn.com" : ""}/docs/components/base/${name}` })) },
+    { title: "组件", links: componentNames.map((name) => ({ label: getTitle(name), path: `${pendingUpstreamComponents.some((item) => item.name === name) ? "https://ui.shadcn.com" : ""}/docs/components/${componentSourceFromPath(window.location.pathname)}/${name}` })) },
     { title: "HDesign 扩展", links: hdesignExtensionOrder.map((name) => ({ label: getTitle(name), path: `/docs/components/base/${name}` })) },
     { title: "开始使用", links: [{ label: "安装", path: "/docs/installation" }, { label: "components.json", path: "/docs/components-json" }, { label: "包导入", path: "/docs/package-imports" }, { label: "主题", path: "/docs/theming" }, { label: "字样", path: "/typeset" }, { label: "深色模式", path: "/docs/dark-mode" }, { label: "CLI", path: "/docs/cli" }, { label: "单体仓库", path: "/docs/monorepo" }, { label: "技能", path: "/docs/skills" }, { label: "JavaScript", path: "/docs/javascript" }, { label: "Figma", path: "/docs/figma" }, { label: "llms.txt", path: "/llms.txt" }, { label: "旧版文档", path: "/docs/legacy" }] },
     { title: "@shadcn/react", links: [{ label: "消息滚动器", path: "/docs/components/message-scroller" }, { label: "问卷", path: "/docs/components/questionnaire" }] },

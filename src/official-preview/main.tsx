@@ -6,6 +6,7 @@ import { TooltipProvider as RadixTooltipProvider } from "../official/radix/ui/to
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { DirectionProvider as RadixDirectionProvider } from "../official/radix/ui/direction"
 import { Toaster } from "sonner"
+import { I18nProvider } from "react-aria-components"
 import "./style.css"
 
 const modules = import.meta.glob<Record<string, React.ComponentType>>("../official/*/examples/*.tsx")
@@ -36,6 +37,7 @@ function report() {
   window.parent.postMessage({ type: "hdesign:example-state", height: Math.ceil(main.scrollHeight), modal, floating: floating.length > 0 && (!pointerPressed || document.documentElement.dataset.expanded === "true") }, window.location.origin)
 }
 function ReadingDirectionProvider({ children }: { children: React.ReactNode }) {
+  if (source === "aria") return <I18nProvider locale={direction === "rtl" ? "ar-AE" : "zh-CN"}>{children}</I18nProvider>
   return source === "base" ? <DirectionProvider direction={direction}>{children}</DirectionProvider> : <RadixDirectionProvider dir={direction}>{children}</RadixDirectionProvider>
 }
 function App() {
@@ -51,7 +53,7 @@ function App() {
       setAnchor(event.data.anchor ?? null)
     }
     const mutation = new MutationObserver(report)
-    mutation.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state", "data-open", "data-closed", "data-ending-style"] })
+    mutation.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state", "data-open", "data-closed", "data-ending-style", "data-entering", "data-exiting"] })
     const resize = new ResizeObserver(report)
     resize.observe(document.querySelector(".hd-live-example")!)
     window.addEventListener("message", receive)
@@ -64,7 +66,7 @@ function App() {
     window.parent.postMessage({ type: "hdesign:example-ready" }, window.location.origin)
     return () => { mutation.disconnect(); resize.disconnect(); window.removeEventListener("message", receive); window.removeEventListener("resize", report); window.removeEventListener("pointerdown", press, true); window.removeEventListener("pointerup", release, true); window.removeEventListener("pointercancel", release, true) }
   }, [])
-  const Provider = source === "base" ? BaseTooltipProvider : RadixTooltipProvider
+  const Provider = source === "base" ? BaseTooltipProvider : source === "radix" ? RadixTooltipProvider : React.Fragment
   const ToastProvider = source === "base" ? BaseToaster : React.Fragment
   return <Provider><ReadingDirectionProvider><ToastProvider>
     <main className={`hd-live-example ${params.get("class") ?? ""}`} data-align={params.get("align") ?? "center"} data-block={params.get("block")} data-example={name} dir={direction} style={anchor ? { left: anchor.x, top: anchor.y, width: anchor.width } : undefined}>

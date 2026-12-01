@@ -11,7 +11,7 @@ function run(args, success = true) {
   if ((result.status === 0) !== success) throw new Error(result.stderr || result.stdout)
   return result
 }
-for (const base of ["base", "radix"]) {
+for (const base of ["base", "radix", "aria"]) {
   const directory = base === "base" ? "app" : "src", alias = base === "base" ? "~" : "@"
   fs.mkdirSync(path.join(root, ".tmp"), { recursive: true })
   const fixture = fs.mkdtempSync(path.join(root, `.tmp/official-${base}-`))
@@ -23,13 +23,13 @@ for (const base of ["base", "radix"]) {
   run(["source", "add", "all", "--base", base, "--cwd", fixture])
   run(["source", "add", "date-picker-demo", "date-picker-natural-language", "drawer-demo", "input-group-custom", "avatar-dropdown", "breadcrumb-link", "item-image", "combobox-demo", "command-basic", "data-table-demo", "message-scroller-demo", "bubble-variants", "questionnaire-validation", "typography-demo", "sidebar-demo", "code-block-demo", "code-block-markdown", "code-block-streaming", "trace-demo", "trace-dialog", "trace-commit", "trace-tool-calls", "--base", base, "--cwd", fixture])
   const installed = JSON.parse(fs.readFileSync(path.join(fixture, "package.json"), "utf8"))
-  const expected = base === "base" ? "@base-ui/react" : "radix-ui"
-  for (const dependency of [expected, "@tabler/icons-react", "tailwindcss", "@tailwindcss/postcss", "react-day-picker", "input-otp", "date-fns", "chrono-node", "react-textarea-autosize", "@tanstack/react-table", "@shadcn/helpers", "ai", "@ai-sdk/react", "streamdown", "motion", "zod", "shiki"]) if (!installed.dependencies[dependency]) throw new Error(`Dependency missing: ${base}/${dependency}`)
+  const expected = base === "base" ? "@base-ui/react" : base === "aria" ? "react-aria-components" : "radix-ui"
+  for (const dependency of [expected, "@tabler/icons-react", "tailwindcss", "@tailwindcss/postcss", ...(base === "aria" ? ["@internationalized/date"] : ["react-day-picker", "date-fns"]), "input-otp", "chrono-node", "react-textarea-autosize", "@tanstack/react-table", "@shadcn/helpers", "ai", "@ai-sdk/react", "streamdown", "motion", "zod", "shiki"]) if (!installed.dependencies[dependency]) throw new Error(`Dependency missing: ${base}/${dependency}`)
   const buttonPath = path.join(fixture, directory, "components/ui/button.tsx")
   const button = fs.readFileSync(buttonPath, "utf8")
   const tooltip = fs.readFileSync(path.join(fixture, directory, 'components/ui/tooltip.tsx'), 'utf8')
   if (tooltip.indexOf('"use client"') < 0 || tooltip.indexOf('"use client"') > tooltip.indexOf('import ')) throw new Error('Client directive was placed after imports')
-  if (!button.includes(`${alias}/lib/hdesign-utils`) || !button.includes(base === "base" ? "@base-ui/react/button" : "radix-ui")) throw new Error("Source adapter/alias mismatch")
+  if (!button.includes(`${alias}/lib/hdesign-utils`) || !button.includes(base === "base" ? "@base-ui/react/button" : base === "aria" ? "react-aria-components" : "radix-ui")) throw new Error("Source adapter/alias mismatch")
   const check = spawnSync(process.execPath, [path.join(root, "node_modules/typescript/bin/tsc"), "-p", path.join(fixture, "tsconfig.json")], { encoding: "utf8" })
   if (check.status !== 0) throw new Error(check.stdout || check.stderr)
   const cssPath = path.join(fixture, directory, "styles/hdesign-official.css")
@@ -45,5 +45,5 @@ for (const base of ["base", "radix"]) {
   if (fs.readFileSync(cssPath, "utf8") !== before || !fs.readFileSync(buttonPath, "utf8").includes("Consumer edit")) throw new Error("Collision changed consumer files")
   run(["source", "add", "button", "--base", "unknown", "--cwd", fixture], false)
 }
-console.log("Official source validation passed: Base UI + Radix, React Router app/~ aliases, component and example dependency graphs, shared adapters, idempotent install, protected edits, TypeScript and Tailwind consumer builds including example utilities.")
+console.log("Official source validation passed: Base UI + React Aria + Radix, React Router app/~ aliases, component and example dependency graphs, shared adapters, idempotent install, protected edits, TypeScript and Tailwind consumer builds including example utilities.")
 // Fixture paths are retained under .tmp for review; no user files are removed.

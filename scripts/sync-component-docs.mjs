@@ -1,4 +1,4 @@
-// Adapt official documentation examples and both primitive implementations.
+// Adapt official documentation examples and all three primitive implementations.
 // Upstream files remain untouched. Re-run this script to reproduce the output.
 import fs from "node:fs"
 import path from "node:path"
@@ -108,11 +108,13 @@ function collect(relative) {
   }
 }
 const docs = {}
-for (const base of ["base", "radix"]) {
+for (const base of ["base", "radix", "aria"]) {
   docs[base] = {}
   for (const name of components) {
-    const mdxName = base === "radix" && name === "toast" ? "sonner" : name
-    const mdx = fs.readFileSync(vendorFile(`content/docs/components/${base}/${mdxName}.mdx`), "utf8")
+    const mdxName = base !== "base" && name === "toast" ? "sonner" : name
+    const mdxPath = vendorFile(`content/docs/components/${base}/${mdxName}.mdx`)
+    if (!fs.existsSync(mdxPath)) continue
+    const mdx = fs.readFileSync(mdxPath, "utf8")
     const sections = []
     let heading = "", description = "", cursor = 0
     const expression = /^## (.+)$|<ComponentPreview\b([\s\S]*?)\/>/gm
@@ -301,4 +303,4 @@ for (const style of ["nova", "rhea"]) {
 additionStyles += `@media (prefers-reduced-motion: reduce) {\n:where(.style-nova, .style-rhea) [data-slot="trace-title"] { animation: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; }\n:where(.style-nova, .style-rhea) [data-slot="trace-icon"] .animate-spin { animation: none !important; }\n}\n`
 fs.writeFileSync(path.join(output, "style-additions.css"), additionStyles)
 fs.writeFileSync(path.join(root, "registry/official-sources.json"), JSON.stringify({ snapshot, additions: { snapshot: additionManifest.snapshot, components: additionManifest.components }, components, files: [...records.keys()], items: sourceCatalog }, null, 2) + "\n")
-console.log(`Adapted ${records.size} files, ${components.length} docs in Base UI and Radix, ${Object.values(docs).flatMap((base) => Object.values(base).flatMap((doc) => doc.examples)).length} example references.`)
+console.log(`Adapted ${records.size} files, ${components.length} component names across Base UI, React Aria and Radix, ${Object.values(docs).flatMap((base) => Object.values(base).flatMap((doc) => doc.examples)).length} example references.`)
