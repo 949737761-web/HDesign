@@ -87,11 +87,11 @@ const tabler = await import("@tabler/icons-react")
 for (const name of icons) if (!tabler[name]) throw new Error(`Missing official Tabler glyph ${name}`)
 const iconNames = [...icons].sort()
 fs.writeFileSync(path.join(target, "icon-placeholder.tsx"), `// Generated explicit Tabler imports: no generic replacement icons.\nimport * as React from "react"\nimport { ${iconNames.join(", ")} } from "@tabler/icons-react"\nconst icons = { ${iconNames.join(", ")} }\nexport type IconLibraryName = "lucide" | "tabler" | "hugeicons" | "phosphor" | "remixicon"\ntype Props = Omit<React.SVGProps<SVGSVGElement>, "stroke"> & { tabler: string; lucide?: string; hugeicons?: string; phosphor?: string; remixicon?: string; size?: number; stroke?: number | string }\nexport const IconPlaceholder = React.forwardRef<SVGSVGElement, Props>(function IconPlaceholder({ tabler, lucide: _l, hugeicons: _h, phosphor: _p, remixicon: _r, ...props }, ref) {\n const Icon = icons[tabler as keyof typeof icons]\n if (!Icon) throw new Error("Unmapped Tabler icon: " + tabler)\n return <Icon ref={ref} size={16} stroke={1.5} aria-hidden="true" {...props} />\n})\n`)
-for (const name of ["nova", "vega", "maia"]) {
+for (const name of ["nova", "vega", "maia", "lyra", "mira", "luma", "sera", "rhea"]) {
   const source = fs.readFileSync(path.join(root, `vendor/shadcn-ui/apps/v4/registry/styles/style-${name}.css`), "utf8")
   fs.writeFileSync(path.join(target, `style-${name}.css`), `/* shadcn/ui MIT, snapshot ${snapshot}. */\n` + source)
 }
 fs.copyFileSync(path.join(root, "vendor/shadcn-ui/packages/shadcn/src/tailwind.css"), path.join(target, "tailwind.css"))
 fs.mkdirSync(path.join(root, "docs"), { recursive: true })
 fs.writeFileSync(path.join(root, "docs/create-source-manifest.json"), JSON.stringify({ snapshot, files: [...files].sort(), icons: iconNames, renderedCards: { "01": 33, "02": 31 } }, null, 2) + "\n")
-console.log(`Adapted ${files.size} source files, ${icons.size} official Tabler icons and 3 original style sheets.`)
+console.log(`Adapted ${files.size} source files, ${icons.size} official Tabler icons and 8 original style sheets.`)

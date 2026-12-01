@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
+import { catalog, createVariables } from "../registry/create-theme.mjs"
 
 const root = process.cwd()
 const tempRoot = path.join(root, ".tmp")
@@ -58,9 +59,14 @@ try {
     const themedConfig = JSON.parse(fs.readFileSync(path.join(themedFixture, "components.json"), "utf8"))
     const themedCss = fs.readFileSync(path.join(themedFixture, "src/styles/tokens.css"), "utf8")
     if (themedConfig.hdesign.theme !== "blue" || themedConfig.hdesign.chart !== "orange") throw new Error("Create options were not stored")
-    for (const value of ["--hd-color-brand: #2563eb", "--hd-color-chart: #f97316", "--hd-radius-lg: 18px", "--hd-font-family: Inter"]) {
+    const expectedTokens = createVariables(themedConfig.hdesign)
+    for (const value of [`--hd-color-brand: ${expectedTokens.primary}`, `--hd-color-chart: ${expectedTokens["chart-2"]}`, "--hd-radius-lg: 0.875rem", "--hd-font-family: Inter"]) {
       if (!themedCss.includes(value)) throw new Error(`Create theme CSS is missing ${value}`)
     }
+    const officialCss = fs.readFileSync(path.join(themedFixture, "src/styles/hdesign-official.css"), "utf8")
+    for (const { name } of catalog.styles) if (!officialCss.includes(`@import "./hdesign-${name}.css"`)) throw new Error(`Create style not installable: ${name}`)
+    if (!officialCss.includes(`--primary: ${expectedTokens.primary}`)) throw new Error("Official component theme differs from Create")
+    if (!fs.existsSync(path.join(themedFixture, "src/lib/hdesign-menu-appearance.ts"))) throw new Error("Menu appearance runtime missing")
   } finally {
     fs.rmSync(themedFixture, { recursive: true, force: true })
   }

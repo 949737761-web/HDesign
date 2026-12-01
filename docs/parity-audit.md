@@ -2,6 +2,25 @@
 
 更新日期：2026-12-01。npm 配置与发布按用户要求暂停。
 
+## 2026-12-01 第四批：Create 官方配置与品牌素材
+
+- 网站 Logo 替换为用户提供的 `1280X1280.PNG`，实际图片为 1280×259。公开资源与原图 SHA-256 一致；导航中使用原始比例，地址带版本参数避免旧缓存。保留原图白色背景，在深色导航中保证黑色字标可读。
+- Create 补齐官方 Vega、Nova、Maia、Lyra、Mira、Luma、Sera、Rhea 共 8 种样式。官网现场样式选择器确认了 8 项；对应 CSS 来自既有固定官方快照，未手写近似样式。
+- `registry/create-catalog.json` 通过 AST 读取官方静态数据，包含 7 套基础色、24 套官方主题 / 图表色、5 档圆角、4 种菜单外观、2 种菜单强调。HDesign 主色额外保留 `#1c8da0`；字体保留 Noto Sans SC / Inter / Geist，图标固定 Tabler。
+- 画布、配置控件、分享链接和 CLI 共用配置与 Token 计算。修复预览仅更改页面底色、不完整使用 card / popover / secondary / sidebar / foreground 的问题，浅深色使用官方各自的色值。
+- 弹出菜单按官方方式处理反色类、半透明类与后挂载 Portal；半透明使用官方伪元素的 40px 背景模糊与 150% 饱和度。实色强调使用主色与对应反白文字；半透明菜单强制使用柔和强调。
+- 旧 URL / CLI 的 gray、compact、rounded、soft、solid 等配置迁移为现行配置。随机功能保留锁定的强调值，同时避开不兼容的半透明组合；配色选择器增加可滚动高度，避免长列表挤出视口。
+- CLI `init` 输出当前 Token 和官方组件 CSS，源码安装保留 8 套样式与菜单外观 helper。`components.json` 的配置和浏览器使用相同的 `registry/create-theme.mjs`，消费项目可以直接调用安装后的组件与样式。
+
+### 第四批验证
+
+- 19 项单元测试、官方源码消费端 TypeScript / Tailwind 构建、HDesign / 区块安装验证、网站构建、库构建通过。包体积警告仍在。
+- `qa-create-expansion-browser.js`：8 套样式 × 2 个画布在浅色 / 深色均加载；4 套菜单实际弹出并选择成功；CLI 复制、完整分享预设、刷新恢复、锁定随机、25 项主题选项通过。1920 / 615 / 390px 根页面不横向溢出，预览高度均大于 400px。
+- Logo 实测天然尺寸 1280×259、桌面显示 102×20.625px，无拉伸。1920×1080 的各样式截图保存为 `output/playwright/create-{style}-light-1920-1201.png`。
+- 原 Create 的 18 项表单 / 订单演示 / 目标 / 滑块交互、6 个既有画布组合继续通过；共享样式影响到的 Base UI / Radix 12 组基础组件交互及安装页三档布局回归通过，深色主按钮实测为品牌色背景与白字。
+
+仍待完成的配置范围：官网更多字体、React Aria 实现切换、模板 / 框架创建方式和所有具体示例的逐状态验收；目前没有据此宣称 Create 全量验收或全站像素完全相同。
+
 ## 2026-12-01 第三批：Code Block / Trace 官方新增组件
 
 - 保留原始 `b4a618b97e35f5dadf3a00d51f410c84a2567d4d` 快照，在 `vendor/shadcn-additions` 中追加官方提交 `c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7` 的 96 个源文件与样式。清单包含逐文件 SHA-256；`npm run sync:upstream-additions` 可重新校验与拉取，不会静默覆盖已修改的补充源码。

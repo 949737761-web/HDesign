@@ -3,8 +3,9 @@ import { sitePath, siteUrl } from "./site-url"
 import type { DateRange } from "react-day-picker"
 import hdesignRegistry from "../registry/registry.json"
 import upstreamRegistry from "../registry/shadcn-upstream.json"
-import { buildCreateCommand } from "./create-command"
-import { parseCreateQuery, serializeCreateState, randomizeCreateOptions, readPresetInput, type CreateState } from "./create-state"
+import { buildCreateCommand, createConfig, createOptionValues } from "./create-command"
+import { createVariables } from "../registry/create-theme.mjs"
+import { parseCreateQuery, serializeCreateState, randomizeCreateOptions, readPresetInput, normalizeCreateOptions, type CreateState } from "./create-state"
 import { HomeLanding } from "./HomeLanding"
 import { CreateOfficialPreview } from "./CreateOfficialPreview"
 import { InstallationPage, FrameworkGuide, InstallCommand, installationFrameworks } from "./InstallationPage"
@@ -1198,7 +1199,7 @@ function Shell({ page, navigate, children, theme, onToggleTheme, onOpenSearch }:
   return <div className={`hd-site${page === "create" ? " hd-site-create" : ""}${withDocsNavigation ? " hd-site-docs" : ""}`}>
     <header className="hd-header">
       <Popover open={menuOpen} onOpenChange={setMenuOpen}><PopoverTrigger asChild><button className="hd-mobile-menu-trigger" aria-label="打开导航菜单"><HDesignIcon name={menuOpen ? "close" : "menu"} size={18} /><span>菜单</span></button></PopoverTrigger><PopoverContent className="hd-mobile-navigation" aria-label="网站导航" align="start" sideOffset={14}><nav aria-label="主导航">{pageLinks.map((link) => <a key={link.id} href={pathFor(link.id)} onClick={(event) => { event.preventDefault(); mobileNavigate(pathFor(link.id)) }}>{link.label}</a>)}</nav><DocsSidebar navigate={mobileNavigate} page={page} /></PopoverContent></Popover>
-      <a className="hd-logo" href="/" onClick={(event) => { event.preventDefault(); navigate("/") }} aria-label="返回 HDesign 首页"><img className="hd-logo-image" src="/assets/hdesign-logo.png" alt="HDesign" /></a>
+      <a className="hd-logo" href="/" onClick={(event) => { event.preventDefault(); navigate("/") }} aria-label="返回 HDesign 首页"><img className="hd-logo-image" src="/assets/hdesign-logo.png?v=20261201" alt="HDesign" /></a>
       <nav className="hd-top-nav" aria-label="主导航">{pageLinks.map((link) => <a key={link.id} className={page === link.id ? "is-active" : ""} aria-current={page === link.id ? "page" : undefined} href={pathFor(link.id)} onClick={(event) => { event.preventDefault(); navigate(pathFor(link.id)) }}>{link.label}</a>)}</nav>
       <div className="hd-header-tools">
         <button className="hd-search-trigger" onClick={onOpenSearch}><HDesignIcon name="search" size={16} /><span>搜索文档...</span><kbd>⌘ K</kbd></button>
@@ -1511,7 +1512,6 @@ function ButtonComponentDoc({ navigate }: { navigate: (next: string) => void }) 
 
 function CreateShowcase() {
   const [initialConfig] = React.useState(() => parseCreateQuery(window.location.search))
-  const [brand] = React.useState("#1c8da0")
   const [radius, setRadius] = React.useState(initialConfig.options.radius)
   const [openControl, setOpenControl] = React.useState<string | null>(null)
   const [preset, setPreset] = React.useState(initialConfig.options.preset)
@@ -1551,10 +1551,11 @@ function CreateShowcase() {
     // Prevent browser-restored nested scroll from hiding the first sample row.
     document.querySelector<HTMLElement>(".hd-create-canvas-shell")?.scrollTo({ top: 0, left: 0, behavior: "auto" })
   }, [])
-  const controlOptions: Record<string, string[]> = { style: ["Nova", "Vega", "Maia"], base: ["Neutral", "Stone", "Gray", "Zinc"], theme: ["HDesign", "Neutral", "Blue", "Green", "Rose"], chart: ["Neutral", "Blue", "Green", "Orange"], heading: ["Noto Sans SC", "Inter", "Geist"], font: ["Noto Sans SC", "Inter", "Geist"], icon: ["Tabler"], radius: ["默认", "紧凑", "圆润"], menu: ["默认 / 实色", "默认 / 柔和", "紧凑 / 实色"], accent: ["Subtle", "Solid", "Muted"] }
+  const controlOptions: Record<string, string[]> = { ...Object.fromEntries(Object.entries(createOptionValues).map(([key, values]) => [key, Object.keys(values)])), icon: ["Tabler"] }
   const controlLabels: Record<string, string> = { style: "样式", base: "基础色", theme: "主题", chart: "图表色", heading: "标题", font: "字体", icon: "图标库", radius: "圆角", menu: "菜单", accent: "菜单强调" }
   function updateControl(id: string, value: string) {
-    setControlValues((current) => ({ ...current, [id]: value })); setOpenControl(null)
+    const next = normalizeCreateOptions({ ...currentOptions, [id]: value })
+    setControlValues({ ...next, icon: "Tabler" }); setRadius(next.radius); setOpenControl(null)
     if (id === "radius") setRadius(value)
     document.querySelector<HTMLElement>(`[data-create-control="${id}"] .hd-create-control`)?.focus()
   }
@@ -1605,7 +1606,7 @@ function CreateShowcase() {
   function renderControl(id: string) {
     const value = id === "radius" ? radius : controlValues[id]
     const menuId = `hd-create-menu-${id}`
-    const options = controlOptions[id] ?? []
+    const options = id === "accent" && controlValues.menu.includes("半透明") ? ["柔和"] : controlOptions[id] ?? []
     const moveOption = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
       if (event.key === "Home" || event.key === "End") {
         event.preventDefault()
@@ -1625,15 +1626,8 @@ function CreateShowcase() {
     }
     return <div className="hd-create-control-wrap" data-create-control={id} key={id}><button type="button" className={`hd-create-control${openControl === id ? " is-open" : ""}`} aria-haspopup="menu" aria-expanded={openControl === id} aria-controls={openControl === id ? menuId : undefined} onClick={() => setOpenControl(openControl === id ? null : id)}><span><small>{controlLabels[id]}</small><strong>{value}</strong></span>{id === "heading" || id === "font" ? <b className="hd-create-aa">Aa</b> : id === "icon" ? <HDesignIcon name="activity" size={17} /> : <i className={`hd-create-swatch hd-create-swatch-${id}`} />}</button><button type="button" className={`hd-create-lock${locked[id] ? " is-locked" : ""}`} aria-label={`${locked[id] ? "解锁" : "锁定"}${controlLabels[id]}`} aria-pressed={locked[id] || undefined} onClick={() => { setLocked((current) => ({ ...current, [id]: !current[id] })); setOpenControl(null) }}><HDesignIcon name={locked[id] ? "lock-on" : "lock-open"} size={14} /></button>{openControl === id ? <div id={menuId} className="hd-create-popover" role="menu" aria-label={`${controlLabels[id]}选项`}>{options.map((option, index) => <button type="button" role="menuitemradio" aria-checked={option === value} tabIndex={option === value ? 0 : -1} key={option} className={option === value ? "is-selected" : ""} onKeyDown={(event) => moveOption(event, index)} onClick={() => updateControl(id, option)}>{option}{option === value ? <HDesignIcon name="check" size={14} /> : null}</button>)}</div> : null}</div>
   }
-  const themeColors: Record<string, string> = { HDesign: "#1c8da0", Neutral: "#18181b", Blue: "#2563eb", Green: "#15803d", Rose: "#e11d48" }
-  const themeForeground: Record<string, string> = { HDesign: "#ffffff", Neutral: "#ffffff", Blue: "#ffffff", Green: "#ffffff", Rose: "#ffffff" }
-  const chartColors: Record<string, string> = { Neutral: "#71717a", Blue: "#3b82f6", Green: "#22c55e", Orange: "#f97316" }
-  const baseColors: Record<string, string> = { Neutral: "#f4f4f5", Stone: "#f5f5f4", Gray: "#f3f4f6", Zinc: "#f4f4f5" }
-  const fontFamilies: Record<string, string> = { "Noto Sans SC": '"Noto Sans SC", sans-serif', Inter: 'Inter, "Noto Sans SC", sans-serif', Geist: 'Geist, "Noto Sans SC", sans-serif' }
-  const styleShadows: Record<string, string> = { Nova: "0 1px 2px rgb(24 24 27 / 6%)", Vega: "0 8px 24px rgb(24 24 27 / 9%)", Maia: "0 14px 34px rgb(24 24 27 / 12%)" }
-  const menuColors: Record<string, string> = { "默认 / 实色": "#2d2d30", "默认 / 柔和": "#343438", "紧凑 / 实色": "#242427" }
-  const accentColors: Record<string, string> = { Subtle: "#3f3f46", Solid: themeColors[controlValues.theme] ?? brand, Muted: "#35353a" }
-  const cardStyle = { "--create-radius": radius === "紧凑" ? "8px" : radius === "圆润" ? "18px" : "12px", "--create-brand": themeColors[controlValues.theme] ?? brand, "--create-brand-foreground": themeForeground[controlValues.theme] ?? "#052d33", "--create-chart": chartColors[controlValues.chart] ?? "#71717a", "--create-canvas-bg": baseColors[controlValues.base] ?? "#f4f4f5", "--create-font": fontFamilies[controlValues.font] ?? fontFamilies["Noto Sans SC"], "--create-heading-font": fontFamilies[controlValues.heading] ?? fontFamilies["Noto Sans SC"], "--create-shadow": styleShadows[controlValues.style] ?? styleShadows.Nova, "--create-menu-control": menuColors[controlValues.menu] ?? menuColors["默认 / 实色"], "--create-menu-accent": accentColors[controlValues.accent] ?? accentColors.Subtle } as React.CSSProperties
+  const previewVariables = createVariables(createConfig(currentOptions))
+  const cardStyle = { "--create-radius": previewVariables.radius, "--create-brand": previewVariables.primary, "--create-brand-foreground": previewVariables["primary-foreground"], "--create-chart": previewVariables["chart-2"], "--create-canvas-bg": previewVariables.canvas, "--create-font": previewVariables["font-sans"], "--create-heading-font": previewVariables["font-heading"], "--create-menu-control": controlValues.menu.startsWith("反色") ? "#262626" : "#fafafa", "--create-menu-accent": previewVariables.accent } as React.CSSProperties
 return <div className="hd-create-workbench" style={cardStyle}><aside className={`hd-create-panel${panelOpen ? "" : " is-collapsed"}`}><button type="button" className="hd-create-menu-button" aria-expanded={panelOpen} aria-controls="hd-create-controls hd-create-presets" onClick={() => { setPanelOpen((open) => !open); setOpenControl(null) }}><span>菜单</span><HDesignIcon name="menu" size={18} /></button><div id="hd-create-controls" className="hd-create-panel-scroll" hidden={!panelOpen}><div className="hd-create-control-list">{["style", "base", "theme", "chart"].map(renderControl)}</div><div className="hd-create-separator" />{["heading", "font"].map(renderControl)}<div className="hd-create-separator" />{["icon", "radius"].map(renderControl)}<div className="hd-create-separator" />{["menu", "accent"].map(renderControl)}</div><div id="hd-create-presets" className="hd-create-preset" hidden={!panelOpen}><button type="button" className="hd-create-preset-button" onClick={() => copyText(`${window.location.origin}${siteUrl(`/create?${currentQuery}`)}`, "预设分享链接已复制")}>--preset {preset}</button><button type="button" className="hd-create-secondary-button" onClick={() => { setPresetInput(""); setPresetError(""); setPresetDialogOpen(true) }}>打开预设</button><button type="button" className="hd-create-secondary-button" onClick={applyRandomPreset}><HDesignIcon name="refresh" size={14} />随机</button><Button className="hd-create-get-code" onClick={() => copyText(installCommand, "当前配置命令已复制")}>获取代码</Button></div></aside><section className="hd-create-canvas-shell hd-create-official-shell"><CreateOfficialPreview query={currentQuery} mode={canvasMode} /><div className="hd-create-canvas-mode"><button type="button" aria-pressed={canvasMode === "01"} className={canvasMode === "01" ? "is-active" : ""} onClick={() => setCanvasMode("01")}>01</button><button type="button" aria-pressed={canvasMode === "02"} className={canvasMode === "02" ? "is-active" : ""} onClick={() => setCanvasMode("02")}>02</button></div></section><Dialog open={presetDialogOpen} onOpenChange={setPresetDialogOpen}><DialogContent><DialogHeader><DialogTitle>打开预设</DialogTitle><DialogDescription>输入 HDesign 预设名称 b0、b1、b2，或之前复制的分享链接。</DialogDescription></DialogHeader><form onSubmit={openPreset}><label className="hd-create-dialog-field" htmlFor="hd-preset-input">预设名称或链接<Input id="hd-preset-input" value={presetInput} onChange={(event) => { setPresetInput(event.target.value); setPresetError("") }} placeholder="b0 或 https://…/create?preset=…" aria-invalid={!!presetError} aria-describedby={presetError ? "hd-preset-error" : undefined} required /></label>{presetError ? <p id="hd-preset-error" role="alert" className="hd-create-preset-error">{presetError}</p> : null}<DialogFooter><Button variant="outline" type="button" onClick={() => setPresetDialogOpen(false)}>取消</Button><Button type="submit">应用预设</Button></DialogFooter></form></DialogContent></Dialog>{toast ? <div className="hd-create-toast" role="status">{toast}</div> : null}</div>
 }
 

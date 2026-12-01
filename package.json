@@ -39,6 +39,7 @@
     "sync:reference-assets": "node scripts/sync-reference-assets.mjs",
     "sync:preview-fonts": "node scripts/sync-preview-fonts.mjs",
     "sync:create-preview": "node scripts/sync-create-preview.mjs",
+    "sync:create-catalog": "node scripts/sync-create-catalog.mjs",
     "sync:component-docs": "node scripts/sync-component-docs.mjs",
     "sync:upstream-additions": "node scripts/sync-upstream-additions.mjs",
     "sync:blocks": "node scripts/sync-auth-blocks.mjs && node scripts/sync-workspace-blocks.mjs",

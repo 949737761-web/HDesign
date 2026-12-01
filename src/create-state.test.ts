@@ -27,4 +27,16 @@ describe("Create preset state", () => {
     expect(() => readPresetInput("javascript:alert(1)")).toThrow()
     expect(parseCreateQuery("?preset=unknown&theme=unsupported").options).toEqual(createPresets.b0)
   })
+  it("migrates old links and keeps translucent menus compatible with accent", () => {
+    const old = parseCreateQuery("?preset=b0&base=gray&radius=rounded&menu=soft&accent=solid", true)
+    expect(old.options).toMatchObject({ base: "Mist", radius: "大", menu: "默认 / 半透明", accent: "柔和" })
+    expect(serializeCreateState(old)).toContain("menu=default-translucent")
+    expect(serializeCreateState(old)).toContain("accent=subtle")
+    const locked = { ...createPresets.b0, accent: "强调" }
+    for (const random of [() => 0, () => 0.6, () => 0.99]) {
+      const next = randomizeCreateOptions(locked, { accent: true }, random)
+      expect(next.accent).toBe("强调")
+      expect(next.menu).not.toContain("半透明")
+    }
+  })
 })

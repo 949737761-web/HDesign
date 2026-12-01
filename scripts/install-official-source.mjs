@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { catalog, createThemeCss, normalizeCreateConfig } from "../registry/create-theme.mjs"
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "registry/official-sources.json"), "utf8"))
@@ -59,17 +60,20 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
   }
   const styles = fs.readFileSync(path.join(packageRoot, "src/create-preview/preview.css"), "utf8")
     .replace('@import "./tailwind.css";', '@import "./hdesign-state.css";')
-    .replace('@import "./style-nova.css" layer(components);', '@import "./hdesign-nova.css" layer(components);\n@import "./hdesign-rhea.css" layer(components);\n@import "./hdesign-additions.css" layer(components);')
-    .replace(/^@import "\.\/style-(?:vega|maia)\.css" layer\(components\);\r?\n/gm, "")
+    .replace('@import "./style-nova.css" layer(components);', catalog.styles.map(({ name }) => `@import "./hdesign-${name}.css" layer(components);`).join("\n") + '\n@import "./hdesign-additions.css" layer(components);')
+    .replace(/^@import "\.\/style-(?:vega|maia|lyra|mira|luma|sera|rhea)\.css" layer\(components\);\r?\n/gm, "")
     .replace('@source "./**/*.{ts,tsx}";', '@source "../components/**/*.{ts,tsx}";')
     .replace(/@font-face[^\n]+\r?\n/g, "")
     .replace(/\/\* The official seven-column specimen[\s\S]*$/, "")
-  writes.push([`${directory}/styles/hdesign-official.css`, styles])
-  writes.push([`${directory}/styles/hdesign-nova.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/style-nova.css"), "utf8")])
-  writes.push([`${directory}/styles/hdesign-rhea.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-rhea.css"), "utf8")])
+  const projectConfig = path.join(cwd, "components.json")
+  const selected = fs.existsSync(projectConfig) ? JSON.parse(fs.readFileSync(projectConfig, "utf8")).hdesign : null
+  const selectedConfig = selected ? normalizeCreateConfig(selected) : null
+  writes.push([`${directory}/styles/hdesign-official.css`, styles + (selectedConfig ? '\n' + createThemeCss(selectedConfig) : "")])
+  for (const { name } of catalog.styles) writes.push([`${directory}/styles/hdesign-${name}.css`, fs.readFileSync(path.join(packageRoot, `src/create-preview/style-${name}.css`), "utf8")])
   writes.push([`${directory}/styles/hdesign-additions.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-additions.css"), "utf8")])
   writes.push([`${directory}/styles/hdesign-state.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/tailwind.css"), "utf8")])
   writes.push([`${directory}/components/ui/HDesign-LICENSE.md`, fs.readFileSync(path.join(packageRoot, "vendor/shadcn-ui/LICENSE.md"), "utf8")])
+  writes.push([`${directory}/lib/hdesign-menu-appearance.ts`, fs.readFileSync(path.join(packageRoot, "src/create-preview/menu-appearance.ts"), "utf8")])
   if (!fs.existsSync(path.join(cwd, "postcss.config.mjs")) && !fs.existsSync(path.join(cwd, "postcss.config.js")) && !fs.existsSync(path.join(cwd, "postcss.config.cjs"))) writes.push(["postcss.config.mjs", 'export default { plugins: { "@tailwindcss/postcss": {} } }\n'])
   // Inspect every target before writing. An overlap never partially installs.
   for (const [relative, source] of writes) {
@@ -84,6 +88,7 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
     console.log(`copied ${relative}`)
   }
   console.log(`Installed ${requested.length} ${base} component/example entry(s), including ${files.size} source files.`)
-  console.log(`Import "${alias}/styles/hdesign-official.css" once in your application entry; add className="style-nova" to the root html element.`)
+  console.log(`Import "${alias}/styles/hdesign-official.css" once in your application entry; add className="style-${selectedConfig?.style ?? "nova"}" to the root html element.`)
+  console.log(`For menu appearance, call observeMenuAppearance(document, "${selectedConfig?.menu ?? "default"}") from ${alias}/lib/hdesign-menu-appearance in your root effect and return its cleanup.`)
   console.log(`Use ${alias}/components/ui/<component> imports. Existing Tailwind/PostCSS configuration must enable @tailwindcss/postcss.`)
 }

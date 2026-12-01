@@ -61,7 +61,7 @@ node scripts/hdesign-ui.mjs source add code-block trace --base base --cwd ../you
 node scripts/hdesign-ui.mjs source add code-block-demo trace-demo --base radix --cwd ../another-app
 ```
 
-默认使用 `src/components/ui` 与 `@/*`；检测到 React Router 配置时使用 `app/components/ui`，并保留已有的 `~/*` 别名。完整示例写入 `components/examples`，所需 UI、hooks、Markdown / 消息动画、图片 / 链接适配器、Tabler 图标、Nova / Rhea 样式与 MIT 许可证一起递归复制，并补充 package.json 依赖清单。完成后运行包管理器安装依赖。`all` 只安装基础组件；完整示例按名称显式安装。
+默认使用 `src/components/ui` 与 `@/*`；检测到 React Router 配置时使用 `app/components/ui`，并保留已有的 `~/*` 别名。完整示例写入 `components/examples`，所需 UI、hooks、Markdown / 消息动画、图片 / 链接适配器、Tabler 图标、8 种官方样式与 MIT 许可证一起递归复制，并补充 package.json 依赖清单。完成后运行包管理器安装依赖。`all` 只安装基础组件；完整示例按名称显式安装。
 
 ```tsx
 import "@/styles/hdesign-official.css"
@@ -86,10 +86,12 @@ npx hdesign-medical-ui add button input select
 Create 配置也可以直接在命令行传入，例如：
 
 ```bash
-npx hdesign-medical-ui init --preset b1 --style vega --base gray --theme blue --chart blue --heading noto-sans-sc --font inter --radius rounded --menu soft --accent solid
+npx hdesign-medical-ui init --preset b1 --style sera --base olive --theme violet --chart amber --heading noto-sans-sc --font inter --radius large --menu inverted --accent bold
 ```
 
-可用参数：`--style nova|vega|maia`、`--base neutral|stone|gray|zinc`、`--theme hdesign|neutral|blue|green|rose`、`--chart neutral|blue|green|orange`、`--heading` / `--font noto-sans-sc|inter|geist`、`--radius default|compact|rounded`、`--menu solid|soft|compact-solid`、`--accent subtle|solid|muted`。
+可用参数：`--style vega|nova|maia|lyra|mira|luma|sera|rhea`；基础色为 `neutral|stone|zinc|mauve|olive|mist|taupe`；主题包含 HDesign 品牌色和 24 种官方配色，图表色支持同一套 24 种官方配色；`--heading` / `--font noto-sans-sc|inter|geist`；`--radius default|none|small|medium|large`；`--menu default|inverted|default-translucent|inverted-translucent`；`--accent subtle|bold`。半透明菜单自动使用 `subtle`，与官方约束一致。旧链接中的 gray / compact / rounded / soft / solid 等值会迁移到当前配置。
+
+`init` 同时生成官方组件样式和当前主题，在使用源码组件的应用入口导入 `@/styles/hdesign-official.css`，根元素使用命令指定的 `style-*` 类。菜单外观可在应用根组件的 effect 中调用安装生成的 `observeMenuAppearance(document, "inverted")`，并返回清理函数；实际参数使用 `components.json` 的 `hdesign.menu`。浅深色 Token、菜单强调和 CLI 输出共用 `registry/create-theme.mjs`。字体仍由消费项目加载，公共 npm 发布尚未恢复。
 
 本地仓库调试也可以直接运行：
 

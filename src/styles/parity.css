@@ -303,7 +303,7 @@
 .hd-create-separator { margin: 14px -11px; background: #404040; }
 .hd-create-swatch-theme { background: var(--create-brand); }
 .hd-create-swatch-chart { background: var(--create-chart); }
-.hd-create-popover { width: 202px; }
+.hd-create-popover { width: 202px; max-height: min(360px, 50svh); overflow-y: auto; overscroll-behavior: contain; }
 .hd-create-popover button { font-size: 14px; min-height: 32px; }
 .hd-create-preset { padding-top: 12px; gap: 8px; }
 .hd-create-preset-button, .hd-create-secondary-button { font-size: 14px; font-weight: 500; }

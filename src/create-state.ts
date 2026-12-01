@@ -1,13 +1,14 @@
-import { createOptionValues, type CreateOptions } from "./create-command"
+import { createConfig, createOptionValues, type CreateOptions } from "./create-command"
+import { normalizeCreateConfig } from "../registry/create-theme.mjs"
 
 export type CreateKey = keyof typeof createOptionValues
 export type CreateLocks = Partial<Record<CreateKey, boolean>>
 export type CreateState = { options: CreateOptions; locks: CreateLocks }
 
 export const createPresets: Record<string, CreateOptions> = {
-  b0: { preset: "b0", style: "Nova", base: "Neutral", theme: "HDesign", chart: "Neutral", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "默认", menu: "默认 / 实色", accent: "Subtle" },
-  b1: { preset: "b1", style: "Vega", base: "Gray", theme: "Blue", chart: "Blue", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "圆润", menu: "默认 / 柔和", accent: "Solid" },
-  b2: { preset: "b2", style: "Maia", base: "Stone", theme: "Green", chart: "Green", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "紧凑", menu: "紧凑 / 实色", accent: "Muted" },
+  b0: { preset: "b0", style: "Nova", base: "Neutral", theme: "HDesign", chart: "Neutral", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "默认", menu: "默认 / 实色", accent: "柔和" },
+  b1: { preset: "b1", style: "Vega", base: "Mist", theme: "Blue", chart: "Blue", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "大", menu: "默认 / 半透明", accent: "柔和" },
+  b2: { preset: "b2", style: "Maia", base: "Stone", theme: "Green", chart: "Green", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "小", menu: "反色 / 实色", accent: "柔和" },
 }
 
 const keys = Object.keys(createOptionValues) as CreateKey[]
@@ -20,7 +21,8 @@ export function parseCreateQuery(query: string, strict = false): CreateState {
   for (const key of keys) {
     const value = params.get(key)
     if (!value) continue
-    const label = Object.keys(createOptionValues[key]).find((name) => createOptionValues[key][name] === value)
+    const normalized = normalizeCreateConfig({ [key]: value })[key]
+    const label = Object.keys(createOptionValues[key]).find((name) => createOptionValues[key][name] === normalized)
     if (label) options[key] = label
     else if (strict) throw new Error(`预设中的 ${key} 配置不受支持。`)
   }
@@ -28,12 +30,20 @@ export function parseCreateQuery(query: string, strict = false): CreateState {
   for (const key of (params.get("locks") ?? "").split(",")) {
     if (keys.includes(key as CreateKey)) locks[key as CreateKey] = true
   }
-  return { options, locks }
+  return { options: normalizeCreateOptions(options), locks }
+}
+
+export function normalizeCreateOptions(options: CreateOptions): CreateOptions {
+  const config = createConfig(options)
+  const next = { ...options }
+  for (const key of keys) next[key] = Object.keys(createOptionValues[key]).find(label => createOptionValues[key][label] === config[key]) ?? options[key]
+  return next
 }
 
 export function serializeCreateState({ options, locks }: CreateState) {
   const params = new URLSearchParams({ preset: options.preset })
-  for (const key of keys) params.set(key, createOptionValues[key][options[key]])
+  const config = createConfig(options)
+  for (const key of keys) params.set(key, config[key])
   const locked = keys.filter((key) => locks[key])
   if (locked.length) params.set("locks", locked.join(","))
   return params.toString()
@@ -46,7 +56,9 @@ export function randomizeCreateOptions(current: CreateOptions, locks: CreateLock
     const choices = Object.keys(createOptionValues[key]).filter((option) => option !== current[key])
     if (choices.length) next[key] = choices[Math.floor(random() * choices.length)] ?? current[key]
   }
-  return next
+  // When an emphasized accent is locked, randomize only to solid menus.
+  if (locks.accent && current.accent === "强调" && next.menu.includes("半透明")) next.menu = current.menu
+  return normalizeCreateOptions(next)
 }
 
 export function readPresetInput(input: string): CreateState {
