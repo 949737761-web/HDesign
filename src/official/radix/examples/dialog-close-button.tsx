@@ -29,7 +29,7 @@ export function DialogCloseButton() {
         <div className="flex items-center gap-2">
           <div className="grid flex-1 gap-2">
             <Label htmlFor="link" className="sr-only">
-              链接
+              链接行
             </Label>
             <Input
               id="link"

@@ -16,7 +16,7 @@ const translations: Translations = {
     values: {
       badge: "徽标",
       secondary: "次要",
-      destructive: "危险",
+      destructive: "错误输出",
       outline: "描边",
       verified: "Verified",
       bookmark: "收藏",

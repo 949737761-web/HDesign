@@ -25,7 +25,7 @@ export function TableActions() {
         <TableRow>
           <TableHead>Product</TableHead>
           <TableHead>价格</TableHead>
-          <TableHead className="text-right">操作</TableHead>
+          <TableHead className="text-right">操作栏</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

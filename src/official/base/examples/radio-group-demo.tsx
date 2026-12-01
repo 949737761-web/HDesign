@@ -7,7 +7,7 @@ export function RadioGroupDemo() {
     <RadioGroup defaultValue="comfortable" className="w-fit">
       <div className="flex items-center gap-3">
         <RadioGroupItem value="default" id="r1" />
-        <Label htmlFor="r1">默认</Label>
+        <Label htmlFor="r1">默认值</Label>
       </div>
       <div className="flex items-center gap-3">
         <RadioGroupItem value="comfortable" id="r2" />

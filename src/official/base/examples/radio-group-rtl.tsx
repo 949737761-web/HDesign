@@ -22,7 +22,7 @@ const translations: Translations = {
   en: {
     dir: "ltr",
     values: {
-      default: "默认",
+      default: "默认值",
       defaultDescription: "Standard spacing for most use cases.",
       comfortable: "舒适",
       comfortableDescription: "More space between elements.",

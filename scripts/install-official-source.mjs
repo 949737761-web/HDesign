@@ -30,6 +30,7 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
     }
   }
   requested.forEach((name) => visit(`${base}/${available.includes(name) ? "ui" : "examples"}/${name}.tsx`))
+  if (files.has(`${base}/ui/code-block.tsx`)) visit(`${base}/hooks/use-highlighted-code.ts`)
   function destination(relative) {
     if (relative.startsWith(`${base}/ui/`)) return `${directory}/components/ui/${path.posix.basename(relative)}`
     if (relative.startsWith(`${base}/examples/`)) return `${directory}/components/examples/${path.posix.basename(relative)}`
@@ -58,7 +59,7 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
   }
   const styles = fs.readFileSync(path.join(packageRoot, "src/create-preview/preview.css"), "utf8")
     .replace('@import "./tailwind.css";', '@import "./hdesign-state.css";')
-    .replace('@import "./style-nova.css" layer(components);', '@import "./hdesign-nova.css" layer(components);\n@import "./hdesign-rhea.css" layer(components);')
+    .replace('@import "./style-nova.css" layer(components);', '@import "./hdesign-nova.css" layer(components);\n@import "./hdesign-rhea.css" layer(components);\n@import "./hdesign-additions.css" layer(components);')
     .replace(/^@import "\.\/style-(?:vega|maia)\.css" layer\(components\);\r?\n/gm, "")
     .replace('@source "./**/*.{ts,tsx}";', '@source "../components/**/*.{ts,tsx}";')
     .replace(/@font-face[^\n]+\r?\n/g, "")
@@ -66,6 +67,7 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
   writes.push([`${directory}/styles/hdesign-official.css`, styles])
   writes.push([`${directory}/styles/hdesign-nova.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/style-nova.css"), "utf8")])
   writes.push([`${directory}/styles/hdesign-rhea.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-rhea.css"), "utf8")])
+  writes.push([`${directory}/styles/hdesign-additions.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-additions.css"), "utf8")])
   writes.push([`${directory}/styles/hdesign-state.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/tailwind.css"), "utf8")])
   writes.push([`${directory}/components/ui/HDesign-LICENSE.md`, fs.readFileSync(path.join(packageRoot, "vendor/shadcn-ui/LICENSE.md"), "utf8")])
   if (!fs.existsSync(path.join(cwd, "postcss.config.mjs")) && !fs.existsSync(path.join(cwd, "postcss.config.js")) && !fs.existsSync(path.join(cwd, "postcss.config.cjs"))) writes.push(["postcss.config.mjs", 'export default { plugins: { "@tailwindcss/postcss": {} } }\n'])

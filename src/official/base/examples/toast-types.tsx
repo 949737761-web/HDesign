@@ -11,7 +11,7 @@ export function ToastTypes() {
         variant="outline"
         onClick={() => toast.add({ description: "Event has been created." })}
       >
-        默认
+        默认值
       </Button>
       <Button
         variant="outline"

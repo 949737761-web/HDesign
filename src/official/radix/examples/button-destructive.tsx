@@ -2,5 +2,5 @@
 import { Button } from "../ui/button"
 
 export default function ButtonDestructive() {
-  return <Button variant="destructive">危险</Button>
+  return <Button variant="destructive">错误输出</Button>
 }

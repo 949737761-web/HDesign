@@ -1,0 +1,37 @@
+// Adapted from shadcn/ui MIT, snapshot c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7.
+"use client"
+
+import { useHighlightedCode } from "../hooks/use-highlighted-code"
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "../ui/code-block"
+
+const code = `{
+  "location": "San Francisco",
+  "temperature": 18,
+  "unit": "celsius",
+  "conditions": ["fog", "wind"]
+}`
+
+export function CodeBlockHighlighting() {
+  const lines = useHighlightedCode(code, "json")
+
+  return (
+    <div className="w-full max-w-md">
+      <CodeBlock>
+        <CodeBlockHeader>
+          <CodeBlockTitle>getWeather output</CodeBlockTitle>
+        </CodeBlockHeader>
+        <CodeBlockContent>
+          {lines.map((line, index) => (
+            <CodeBlockLine key={index}>{line}</CodeBlockLine>
+          ))}
+        </CodeBlockContent>
+      </CodeBlock>
+    </div>
+  )
+}

@@ -12,7 +12,7 @@ export function PopoverAlignments() {
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm">
-            Start
+            开始
           </Button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-40">

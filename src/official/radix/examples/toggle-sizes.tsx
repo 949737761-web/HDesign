@@ -8,7 +8,7 @@ export function ToggleSizes() {
         小号
       </Toggle>
       <Toggle variant="outline" aria-label="Toggle default" size="default">
-        默认
+        默认值
       </Toggle>
       <Toggle variant="outline" aria-label="Toggle large" size="lg">
         大号

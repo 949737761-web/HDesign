@@ -2,5 +2,5 @@
 import { Button } from "../ui/button"
 
 export default function ButtonLink() {
-  return <Button variant="link">链接</Button>
+  return <Button variant="link">链接行</Button>
 }

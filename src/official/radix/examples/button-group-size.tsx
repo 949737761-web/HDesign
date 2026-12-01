@@ -22,7 +22,7 @@ export default function ButtonGroupSize() {
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">默认</Button>
+        <Button variant="outline">默认值</Button>
         <Button variant="outline">按钮</Button>
         <Button variant="outline">分组</Button>
         <Button variant="outline" size="icon">

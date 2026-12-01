@@ -2,6 +2,27 @@
 
 更新日期：2026-12-01。npm 配置与发布按用户要求暂停。
 
+## 2026-12-01 第三批：Code Block / Trace 官方新增组件
+
+- 保留原始 `b4a618b97e35f5dadf3a00d51f410c84a2567d4d` 快照，在 `vendor/shadcn-additions` 中追加官方提交 `c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7` 的 96 个源文件与样式。清单包含逐文件 SHA-256；`npm run sync:upstream-additions` 可重新校验与拉取，不会静默覆盖已修改的补充源码。
+- 两套实现各接入 25 个代码块、16 个追踪面板示例，共新增 82 个示例。组件文档累计 66 类、1004 个示例引用、996 个独立示例文件、126 个 UI 源文件、1143 个源依赖文件。目录中的两项从待同步跳转改为本地真实页面。
+- Code Block 保留标题与悬浮操作、行号与起始行号、换行、差异 / 高亮行、高度 / 展开、尺寸 / 错误、终端 ANSI、按需语言、流式、Markdown 和消息组合。Trace 保留静态行、完成 / 运行中 / 错误 / 待执行、受控与默认展开、来源、嵌套步骤、变更记录、Dialog / Sheet 和模拟工具流。
+- 所有新增 Lucide 图标映射到 Tabler，保留中文操作文案、HDesign 变量与品牌。新增 Rhea / Nova 样式仅抽取 Trace / Code Block 选择器；没有整体更新旧组件样式。
+- 文档 API 参考现在呈现官方实际属性说明和表格；修复类型联合中的转义 `\|` 被拆成额外列、段内锚点被显示为原始 Markdown 的问题。高亮 hook `.ts` 也能正确展示与复制。
+- CLI 安装 `code-block` 会一并带入可选语法高亮 hook、Shiki 工具、依赖和补充样式。新增完整示例加入 Base UI / Radix 的独立消费端 TypeScript / Tailwind 验证；已有编辑保护保持生效。
+- 现场官网测量：主代码块宽 512px、圆角 18px、文字 14px、操作按钮 24px；Trace 图标 16px、行间距 8px。1920×1080 官网图保存在 `output/playwright/reference-code-block-1920-1201.png` 与 `reference-trace-1920-1201.png`。
+- 实测发现新追踪标题的 `motion-reduce:shimmer-none` 只隐藏渐变，仍保留背景动画。补充减少动态效果的显式动画停止规则，连同旋转图标停止运动；行为修正保存在生成器中。
+
+### 第三批验证
+
+- `npm test`：16 项通过；`npm run validate:registry`、网站生产构建、库构建通过。构建仍有大 chunk 与 Zod 注释提示，没有据此宣称性能验收完成。
+- `npm run test:official-source`：两套实现、React Router 别名、22 类完整示例、Shiki 直接依赖与高亮 hook / 工具、补充样式、编辑保护和消费端 TypeScript / Tailwind 构建通过。
+- `qa-official-additions-render-browser.js`：最终生产构建的 82 个新增示例全部非空渲染，没有捕获页面异常或根页面横向溢出。
+- `qa-official-additions-browser.js`：两套实现共 12 组交互通过，覆盖高亮、换行、复制内容不含行号、实际文件下载、展开 / 收起、流式增量及复制禁用、键盘折叠、状态与减少动态效果、Dialog 与 Escape；RTL 代码保持 LTR。2 类文档 × 2 套实现 × 1920 / 615 / 390px 共 12 次页面布局和 API 表格列数检查通过。
+- 高清图：`official-code-block-base-1920-1201.png`、`official-code-block-radix-1920-1201.png`、`official-trace-doc-dark-1920-1201.png`，均位于 `output/playwright/`。
+
+原第二批中的“Code Block / Trace 待接入”条目已由本节替代；React Aria、Create 其余样式、剩余长正文中文化以及全站逐状态视觉验收继续保留。新增追踪流沿用官方本地模拟，没有接通真实 AI 服务。
+
 ## 2026-12-01 第二批：固定快照内文档接入
 
 - 新增剩余 19 类文档：Attachment、Bubble、Carousel、Chart、Combobox、Command、Data Table、Direction、Field、Marker、Menubar、Message Scroller、Message、Navigation Menu、Questionnaire、Resizable、Sidebar、Toast、Typography。

@@ -1,0 +1,394 @@
+{
+  "repository": "https://github.com/shadcn-ui/ui",
+  "snapshot": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+  "components": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "file": "content/docs/components/base/code-block.mdx",
+      "sha256": "04be53ab7d0a34e71a91e9f9fb87d32ead27ca7c108107c0249e1c0ea40e1712"
+    },
+    {
+      "file": "content/docs/components/base/trace.mdx",
+      "sha256": "6adacdc8fc42d563040f9bc57b023d6ffd533108f877d50f5de19df85aa52fe4"
+    },
+    {
+      "file": "content/docs/components/radix/code-block.mdx",
+      "sha256": "d56a4fc9820d25b763017f1f6dfd519759f9d6f2c3fe8b9b8991c3ba23ecf01e"
+    },
+    {
+      "file": "content/docs/components/radix/trace.mdx",
+      "sha256": "8978f0ecf65cae1a15a0e82a0509c9467baf323533a917e5c16a50e72da85a19"
+    },
+    {
+      "file": "examples/base/code-block-actions.tsx",
+      "sha256": "a37e82f97c562790d363b0af1d4a243bb7b5404cb93be8db911a21df6c9cb288"
+    },
+    {
+      "file": "examples/base/code-block-ansi.tsx",
+      "sha256": "e2de1206a3d382fa0be8483a0d1acf986e5e6261b2aa53e918817b09157756e2"
+    },
+    {
+      "file": "examples/base/code-block-basic.tsx",
+      "sha256": "fd74fc0cc06b032494f36490c757ffa0a9490d15da259ee4564ea8c7c870206a"
+    },
+    {
+      "file": "examples/base/code-block-chat.tsx",
+      "sha256": "dd08ba4b8baa455b6d28d9e7ce3efbd19efc4c3c8820579e429864e3d2d3c34d"
+    },
+    {
+      "file": "examples/base/code-block-demo.tsx",
+      "sha256": "d9eafd0a6fdfb18064d80873dd7d86b8d2f5ecc6e2fcd276d06d0e886a7bb49e"
+    },
+    {
+      "file": "examples/base/code-block-destructive.tsx",
+      "sha256": "a334142991f020f6e291f68692a87d6667e885ff363e8ef02392fe4a31cf7dce"
+    },
+    {
+      "file": "examples/base/code-block-diff.tsx",
+      "sha256": "a9bc9de8784c03152d460a66ac8667884c0c11193cbddaaac44a72772d00e753"
+    },
+    {
+      "file": "examples/base/code-block-floating-actions.tsx",
+      "sha256": "93205c2b04ea6ce91a12d385ee1f9bf3ffbb4f37bd672dfbfa5e16b4de9b28c8"
+    },
+    {
+      "file": "examples/base/code-block-header.tsx",
+      "sha256": "88e1f0468c8661df1f3fe8ad2171baf1e0c2db4550c6f6920d720ba06b3ffc94"
+    },
+    {
+      "file": "examples/base/code-block-height.tsx",
+      "sha256": "4c7a871a0d746644b6c77cb2c9035d4dde9d38a6f37723cbce69958e063ec8c3"
+    },
+    {
+      "file": "examples/base/code-block-highlighted-lines.tsx",
+      "sha256": "088502382869fa7131b1dda77702e0da3eb2bd2d48e83105487c22ca6e245841"
+    },
+    {
+      "file": "examples/base/code-block-highlighting.tsx",
+      "sha256": "fa42ea041c4641e2429687ed002722e8611b11e583e5db9ebf2782bb82c044a5"
+    },
+    {
+      "file": "examples/base/code-block-languages.tsx",
+      "sha256": "ad34f1713ba01c919b2149683ec7c3031cd828262bc05c9aac4314e08a5cec66"
+    },
+    {
+      "file": "examples/base/code-block-line-numbers.tsx",
+      "sha256": "96baec4d57ed8ddfb7607b05f3a73ec180610de69d7932575091c07bee4626de"
+    },
+    {
+      "file": "examples/base/code-block-markdown.tsx",
+      "sha256": "788d62d338488fc81345039432dba823aa2c31e7d1b9ae0545cc6df270067bc3"
+    },
+    {
+      "file": "examples/base/code-block-rtl.tsx",
+      "sha256": "e18a7dd62abbf888fc98352aa39f5f8e407cb527aef42b0e6d405b539a53600e"
+    },
+    {
+      "file": "examples/base/code-block-show-more-scroll.tsx",
+      "sha256": "fea79accc3ecd9f0926f7b7d57c10dcb7492bb22a485a7f9a2f5ebc0f69fb552"
+    },
+    {
+      "file": "examples/base/code-block-show-more.tsx",
+      "sha256": "578d6cae8231291a73d5dcae438a5c4b1ee6b4104d2bc4afd6a998b1e296975f"
+    },
+    {
+      "file": "examples/base/code-block-size.tsx",
+      "sha256": "22f3eeb38fe445f0de045e239739767174e3947b2efd0298cec3526605612ced"
+    },
+    {
+      "file": "examples/base/code-block-start-line.tsx",
+      "sha256": "23dc6a6d8ab6b4aef92f5b1e2cf26bf589b336c126497452d59f11656502f713"
+    },
+    {
+      "file": "examples/base/code-block-streaming.tsx",
+      "sha256": "53bfe5aaa2a23b107b133eec674a4a3eea3a6e0a38d680bf973001984b80e9a9"
+    },
+    {
+      "file": "examples/base/code-block-tabs.tsx",
+      "sha256": "b978a75bfe4d0904a9b63a876ce86a23d309babddfb8947ad6964839ae17a73b"
+    },
+    {
+      "file": "examples/base/code-block-trace.tsx",
+      "sha256": "8530e58c4ec718e23990704fb6e76a0b66477c66f94441c6874ddd68b1d42474"
+    },
+    {
+      "file": "examples/base/code-block-typeset.tsx",
+      "sha256": "860edb5efda8d5d422d7d1c41a842a1c192561f97e88157da230c7ba8178ea91"
+    },
+    {
+      "file": "examples/base/code-block-wrap.tsx",
+      "sha256": "eea3f558425c349b6df94cfb0110617ccaaab4aadeec04fa2ef5d98f24fb6cc2"
+    },
+    {
+      "file": "examples/base/trace-collapsible.tsx",
+      "sha256": "4ae81af0b7ada1cf0bded62bcd5c62e54ce7541fae55750ae4829875bcd1a592"
+    },
+    {
+      "file": "examples/base/trace-commit.tsx",
+      "sha256": "60dca1f554aaf8c5e65a619995b535785d7bc86276c4baa0f1778d63266b4121"
+    },
+    {
+      "file": "examples/base/trace-demo.tsx",
+      "sha256": "8fc4af502b008ccac12605c31dd3ee03a8babcd010e26b86e19f9dbcfa7b8d00"
+    },
+    {
+      "file": "examples/base/trace-description.tsx",
+      "sha256": "d9ada22d05fdbaa9c7bc060ffb53b053286fdf5e58c50910255d6fc95f65a5ae"
+    },
+    {
+      "file": "examples/base/trace-dialog.tsx",
+      "sha256": "63c8e55eb3a259924065e752d16a07eb1853f21642c4fe0997b7b2da47836adb"
+    },
+    {
+      "file": "examples/base/trace-group.tsx",
+      "sha256": "f5ade9d9320778cd0595854ce16dc60615a15dd71690304d5fd4f45674baf5d8"
+    },
+    {
+      "file": "examples/base/trace-link.tsx",
+      "sha256": "eec64a1a7beadbc67cbf0298381ef7688553620d690e84b8e5ed20b3c2abdb98"
+    },
+    {
+      "file": "examples/base/trace-open.tsx",
+      "sha256": "f9f5e8d07cf92c898dc7297642d68011a2c3b1a0ff4f18f3cebb8870d4a7ff09"
+    },
+    {
+      "file": "examples/base/trace-sheet.tsx",
+      "sha256": "91d14c624681ac4d50bd45a9228ffe375de2f61388d39c155647e235d7e27d73"
+    },
+    {
+      "file": "examples/base/trace-sources.tsx",
+      "sha256": "25cab1a3a6850784a09849f3a69cfd3b3bd964e7be562c7b3c8299d71df3aa99"
+    },
+    {
+      "file": "examples/base/trace-static.tsx",
+      "sha256": "2b7872a05adc4e74427ff8fb982864d670762fb700f3213f3f46d8831a5e58fd"
+    },
+    {
+      "file": "examples/base/trace-status.tsx",
+      "sha256": "d7158295221dbd1535730fe5e80beca5823d93ba65d3d868507dd3f7d751b9a5"
+    },
+    {
+      "file": "examples/base/trace-steps.tsx",
+      "sha256": "3c26358ef6e0bc612a12d5153dc2575cc4f439d6ca4ac32087bc578335376c01"
+    },
+    {
+      "file": "examples/base/trace-thinking.tsx",
+      "sha256": "05ddda1887a1745a23fa38e62eb105406495f84cbc3c9496f2b7615e3965b604"
+    },
+    {
+      "file": "examples/base/trace-tool-calls.tsx",
+      "sha256": "5d97e5a4185e64e1afb8c0bf74ae0b7f89eeb38e9524138f73679dabffea1e9d"
+    },
+    {
+      "file": "examples/base/trace-turn.tsx",
+      "sha256": "73b666f8735d9d8787af734f9e8377f24ee6876af03ba577b29bc4ddc6e35c3d"
+    },
+    {
+      "file": "examples/radix/code-block-actions.tsx",
+      "sha256": "a43753c466520c9c8ff9b53b472feefeacfe084a9b804ce0114c14f5e101219e"
+    },
+    {
+      "file": "examples/radix/code-block-ansi.tsx",
+      "sha256": "148aacffd8eccdfbe9a3777b513bd04c05a83e62db25f88ff1b13cf25c67cd35"
+    },
+    {
+      "file": "examples/radix/code-block-basic.tsx",
+      "sha256": "6f2ad2ec061b177cd9922a9ade68708c4dd3fc6d0ad6424d482b2a8a774c5a20"
+    },
+    {
+      "file": "examples/radix/code-block-chat.tsx",
+      "sha256": "e14a7d3821ba40df86b782665a8b6a0347a3641ce0bccef232d9482556366796"
+    },
+    {
+      "file": "examples/radix/code-block-demo.tsx",
+      "sha256": "94b62aa4fb4c4841225ad93055310a1bacb7a14145075688e125db3ec05ba806"
+    },
+    {
+      "file": "examples/radix/code-block-destructive.tsx",
+      "sha256": "89fb0ebed0dd4a1c7dac631e449e18b0dfd5cc2bcd0acdb94b25d3180bfba06e"
+    },
+    {
+      "file": "examples/radix/code-block-diff.tsx",
+      "sha256": "e76345408e84d01382f114f458186bee7781a9a884752c257b98b4f7dbebb309"
+    },
+    {
+      "file": "examples/radix/code-block-floating-actions.tsx",
+      "sha256": "c6624334986efd5d0b6215776363921ccdedbae68bc3084ccec902c35fcaec66"
+    },
+    {
+      "file": "examples/radix/code-block-header.tsx",
+      "sha256": "8029f763b53a9e3998f22c9f5fb35bd6d756dfbdb68bcb9a39873164c2b08c4e"
+    },
+    {
+      "file": "examples/radix/code-block-height.tsx",
+      "sha256": "3575b9b904354aaef76a62075a8089aacb411cecd7f1014e71be85c94d08e14b"
+    },
+    {
+      "file": "examples/radix/code-block-highlighted-lines.tsx",
+      "sha256": "9ea560b76cfd15f92c2fd37eb43504b060d1d1959d9eaec3dde37f1b64f8e76e"
+    },
+    {
+      "file": "examples/radix/code-block-highlighting.tsx",
+      "sha256": "b3ae6b5d1e04b6687bd6029ff6fa5bc6bb84d28af5ec9fe000c3b8d47ee3d3f2"
+    },
+    {
+      "file": "examples/radix/code-block-languages.tsx",
+      "sha256": "e89f44c9b1bfe354cefd934b597856d68a82fc35c5f01eb384d2f75d2793a4cd"
+    },
+    {
+      "file": "examples/radix/code-block-line-numbers.tsx",
+      "sha256": "fdebf791d4114e4cda0c3d733a4ab0f7da1d6b7ab2a17c6e65a50ec22eeae8c9"
+    },
+    {
+      "file": "examples/radix/code-block-markdown.tsx",
+      "sha256": "1b12484533d66ac0030e65e5e93b966775878d210afbf8e86d429b779c36295f"
+    },
+    {
+      "file": "examples/radix/code-block-rtl.tsx",
+      "sha256": "b27470a9494c6cf17d8b0281f35ee538291c3b874c74f25557a0084050713333"
+    },
+    {
+      "file": "examples/radix/code-block-show-more-scroll.tsx",
+      "sha256": "985cd8b9e74f3bea05a2508af2aa9aad3b21971b10b147267404888d8cd78dca"
+    },
+    {
+      "file": "examples/radix/code-block-show-more.tsx",
+      "sha256": "29ce3ad3184940ab01c04782949990a75bd72b4ddaa77943a2f86870e2775595"
+    },
+    {
+      "file": "examples/radix/code-block-size.tsx",
+      "sha256": "69bc4f1a226d182ecaba2f2f40d8e7250fa83d41603b939963a5bc95cfb95f6f"
+    },
+    {
+      "file": "examples/radix/code-block-start-line.tsx",
+      "sha256": "3f63a755bfba255d3c0abc96efda9da375fa2ca383d1db17d160d281026b005a"
+    },
+    {
+      "file": "examples/radix/code-block-streaming.tsx",
+      "sha256": "715cb4be3c74078dde77aac263e81c20ad90d03bd96dccd9244c9ddfac503630"
+    },
+    {
+      "file": "examples/radix/code-block-tabs.tsx",
+      "sha256": "40a173ad264c087f8be9f18d77f5b3459d897e09df919a862fddb06d78dd0af6"
+    },
+    {
+      "file": "examples/radix/code-block-trace.tsx",
+      "sha256": "967ba7118949cd1bb24799e03451022610374e9669bf6b9d074e39e36a5a96f7"
+    },
+    {
+      "file": "examples/radix/code-block-typeset.tsx",
+      "sha256": "8e0790e7f365c40082a2bc5346a53bce91a42c64deacfbb082e00b733f22b8a8"
+    },
+    {
+      "file": "examples/radix/code-block-wrap.tsx",
+      "sha256": "606c296fed97e0e67b1d4da355ddf86e88e258f875336f10858ee53e01f9afdc"
+    },
+    {
+      "file": "examples/radix/trace-collapsible.tsx",
+      "sha256": "82d300c1199b40605f8ec703474bc2d343169288cb5ac6d166f1672ff9260669"
+    },
+    {
+      "file": "examples/radix/trace-commit.tsx",
+      "sha256": "859c37b51a542731d041f0fe483251f8a4ce2613003fe2f15e094d1c4ac3596a"
+    },
+    {
+      "file": "examples/radix/trace-demo.tsx",
+      "sha256": "2f686fd2a0e43cb14352a06c5f68b146e3261da4733dba67c956b6ad687e0d07"
+    },
+    {
+      "file": "examples/radix/trace-description.tsx",
+      "sha256": "aba9f3915ed46877ed6f1c445911e3c1a17d6fbe31c691fa6b530ac39105377f"
+    },
+    {
+      "file": "examples/radix/trace-dialog.tsx",
+      "sha256": "2c361953b577267f2070d02f7e636a0d3586bb6b1823ec2fe71f73f6a6cd783c"
+    },
+    {
+      "file": "examples/radix/trace-group.tsx",
+      "sha256": "0dff3ce581c2293e4c5cb2ff7864a066eb2285be472d8f672e0696a63fca3b62"
+    },
+    {
+      "file": "examples/radix/trace-link.tsx",
+      "sha256": "e824b5925cdee2111f0831c61c7940c5f74c21d6b8bfe408340ce2f0413c3833"
+    },
+    {
+      "file": "examples/radix/trace-open.tsx",
+      "sha256": "290c5f5916cb57c4ff915b5d1eeb6945a8017230fa6e9755da4216c368fc30a4"
+    },
+    {
+      "file": "examples/radix/trace-sheet.tsx",
+      "sha256": "b95061cda029a038d82d6dcc3ad048639ae18ee8e527de14d2dd1fbdb8ab5f72"
+    },
+    {
+      "file": "examples/radix/trace-sources.tsx",
+      "sha256": "e4ff082f0021237fdeb05aa9e4baf13d37e4a785ef599162e681652cc8356135"
+    },
+    {
+      "file": "examples/radix/trace-static.tsx",
+      "sha256": "697b528edff3a892749172c194f0f353b405f0d742f1873f2a268ec3178292bd"
+    },
+    {
+      "file": "examples/radix/trace-status.tsx",
+      "sha256": "c90c22b20b92e4b1ec8acb7db655574955963b59ae2167b41878e9187a16c4c3"
+    },
+    {
+      "file": "examples/radix/trace-steps.tsx",
+      "sha256": "71d68e198a50bed4e79308f59f10a37ca9c1aba81f4fe3e3e749d6ffe4f5bc6d"
+    },
+    {
+      "file": "examples/radix/trace-thinking.tsx",
+      "sha256": "84d22725927ceb29287c76afa4c91d6e00b7fc31d558e2bb3d84fbb38cca90ef"
+    },
+    {
+      "file": "examples/radix/trace-tool-calls.tsx",
+      "sha256": "af184fbe5a39a6f7bf5738d0d99e87a961227fd43539b8fba83237fdc82d8022"
+    },
+    {
+      "file": "examples/radix/trace-turn.tsx",
+      "sha256": "6cb6eafb0dd5169702507f49712b83db4472692cf387d393719a4f6ce60f090e"
+    },
+    {
+      "file": "registry/bases/base/hooks/use-highlighted-code.ts",
+      "sha256": "9b38f33a1d4ff92cc8bfccd171779a00d95567fdd479532771c8616f9203b3a0"
+    },
+    {
+      "file": "registry/bases/base/lib/highlighter.tsx",
+      "sha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+    },
+    {
+      "file": "registry/bases/base/ui/code-block.tsx",
+      "sha256": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a"
+    },
+    {
+      "file": "registry/bases/base/ui/trace.tsx",
+      "sha256": "39aa939c4845029793d98bb9f4d9814686be0198ccee257cc198da276294ca79"
+    },
+    {
+      "file": "registry/bases/radix/hooks/use-highlighted-code.ts",
+      "sha256": "011507053b475afa3afc4bf68a2146d71001dc031af044f1ee561a02e92fafe6"
+    },
+    {
+      "file": "registry/bases/radix/lib/highlighter.tsx",
+      "sha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+    },
+    {
+      "file": "registry/bases/radix/ui/code-block.tsx",
+      "sha256": "95d4468cd2da58478f2a28bccc3d42a28db5d82549c7cd83cc9b59d4887680c2"
+    },
+    {
+      "file": "registry/bases/radix/ui/trace.tsx",
+      "sha256": "e0bdf9c08f78fc785b15ff76826009c48ddbfcb3414ad4cd3db5169e0bba086d"
+    },
+    {
+      "file": "registry/styles/style-nova.css",
+      "sha256": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e"
+    },
+    {
+      "file": "registry/styles/style-rhea.css",
+      "sha256": "bac4eff75a0e21d9dd90ce40634937f54730471d8f7fa50ca67b317892cf908f"
+    }
+  ]
+}

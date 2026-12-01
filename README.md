@@ -50,13 +50,15 @@ npm run build:lib
 
 ## Registry 源码接入
 
-截至 2026-12-01，固定快照中的 64 类组件文档已接入，包含 Base UI / Radix 两个版本、922 个示例引用、914 个独立示例源文件。覆盖组合框、命令面板、数据表格、导航菜单、问卷、侧边栏、消息滚动、附件等；页面可切换对应版本，查看变体、组合结构、API 与源码。Radix 通知保留官方 Sonner 实现；数据表格与日期选择器是组合示例，排版页是工具类示例。覆盖数量不代表所有交互与视觉已完成验收，也不代表官网新增内容已全部覆盖，逐项记录见 `docs/parity-audit.md`。
+截至 2026-12-01，已接入 66 类组件文档，包含 Base UI / Radix 两个版本、1004 个示例引用、996 个独立示例源文件。原固定快照的 64 类之外，追加 Code Block / Trace 官方源码：`vendor/shadcn-additions/manifest.json` 记录独立提交号与 SHA-256，原上游快照保持不变。覆盖组合框、命令面板、数据表格、导航菜单、问卷、侧边栏、消息滚动、代码高亮、追踪行等；页面可切换对应版本，查看变体、组合结构、API 与源码。Radix 通知保留官方 Sonner 实现；数据表格与日期选择器是组合示例，排版页是工具类示例。覆盖数量不代表所有交互与视觉已完成验收，也不代表官网新增内容已全部覆盖，逐项记录见 `docs/parity-audit.md`。
 
 ```bash
 node scripts/hdesign-ui.mjs source add button dialog input --base base --cwd ../your-app
 node scripts/hdesign-ui.mjs source add button dialog input --base radix --cwd ../another-app
 node scripts/hdesign-ui.mjs source add date-picker-demo drawer-demo --base base --cwd ../your-app
 node scripts/hdesign-ui.mjs source add data-table-demo sidebar-demo questionnaire-validation --base radix --cwd ../another-app
+node scripts/hdesign-ui.mjs source add code-block trace --base base --cwd ../your-app
+node scripts/hdesign-ui.mjs source add code-block-demo trace-demo --base radix --cwd ../another-app
 ```
 
 默认使用 `src/components/ui` 与 `@/*`；检测到 React Router 配置时使用 `app/components/ui`，并保留已有的 `~/*` 别名。完整示例写入 `components/examples`，所需 UI、hooks、Markdown / 消息动画、图片 / 链接适配器、Tabler 图标、Nova / Rhea 样式与 MIT 许可证一起递归复制，并补充 package.json 依赖清单。完成后运行包管理器安装依赖。`all` 只安装基础组件；完整示例按名称显式安装。

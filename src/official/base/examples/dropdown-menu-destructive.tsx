@@ -17,7 +17,7 @@ export function DropdownMenuDestructive() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        操作
+        操作栏
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>

@@ -9,7 +9,7 @@ import { Textarea } from "../ui/textarea"
 export function TextareaField() {
   return (
     <Field>
-      <FieldLabel htmlFor="textarea-message">消息</FieldLabel>
+      <FieldLabel htmlFor="textarea-message">消息组合</FieldLabel>
       <FieldDescription>Enter your message below.</FieldDescription>
       <Textarea id="textarea-message" placeholder="在此输入内容。" />
     </Field>

@@ -13,7 +13,7 @@ export function ResizableVertical() {
     >
       <ResizablePanel defaultSize="25%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">标题区</span>
+          <span className="font-semibold">标题栏</span>
         </div>
       </ResizablePanel>
       <ResizableHandle />

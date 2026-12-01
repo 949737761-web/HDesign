@@ -47,7 +47,7 @@ export function DropdownMenuDemo() {
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>邮箱</DropdownMenuItem>
-                <DropdownMenuItem>消息</DropdownMenuItem>
+                <DropdownMenuItem>消息组合</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>更多…</DropdownMenuItem>
               </DropdownMenuSubContent>

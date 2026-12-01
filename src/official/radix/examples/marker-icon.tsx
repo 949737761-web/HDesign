@@ -20,7 +20,7 @@ export function MarkerIconDemo() {
         <MarkerIcon>
           <SearchIcon />
         </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
+        <MarkerContent>已检查 4 个文件</MarkerContent>
       </Marker>
       <Marker className="flex-col">
         <MarkerIcon>

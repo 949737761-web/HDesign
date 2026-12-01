@@ -40,6 +40,7 @@
     "sync:preview-fonts": "node scripts/sync-preview-fonts.mjs",
     "sync:create-preview": "node scripts/sync-create-preview.mjs",
     "sync:component-docs": "node scripts/sync-component-docs.mjs",
+    "sync:upstream-additions": "node scripts/sync-upstream-additions.mjs",
     "sync:blocks": "node scripts/sync-auth-blocks.mjs && node scripts/sync-workspace-blocks.mjs",
     "prepack": "npm run sync:shadcn && npm run validate:registry && npm run build:lib"
   },
@@ -104,6 +105,7 @@
     "react-resizable-panels": "^4.12.3",
     "react-textarea-autosize": "^8.5.9",
     "recharts": "^3.8.0",
+    "shiki": "^3.23.0",
     "sonner": "^2.0.0",
     "streamdown": "^2.8.1",
     "tailwind-merge": "^3.3.1",

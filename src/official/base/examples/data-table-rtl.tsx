@@ -58,7 +58,7 @@ const translations: Translations = {
       status: "状态",
       email: "邮箱",
       amount: "金额",
-      actions: "操作",
+      actions: "操作栏",
       copyPaymentId: "复制付款编号",
       viewCustomer: "查看客户",
       viewPaymentDetails: "查看付款详情",

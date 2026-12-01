@@ -42,7 +42,7 @@ export function BubbleCollapsible() {
                   variant="link"
                   className="gap-1 p-0 text-muted-foreground"
                 >
-                  {open ? "Show less" : "Show more"}
+                  {open ? "收起" : "展开更多"}
                   <ChevronDownIcon
                     data-icon="inline-end"
                     className="group-data-open/button:rotate-180"

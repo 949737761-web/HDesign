@@ -1,5 +1,12 @@
 {
   "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d",
+  "additions": {
+    "snapshot": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+    "components": [
+      "code-block",
+      "trace"
+    ]
+  },
   "components": [
     "accordion",
     "alert",
@@ -17,6 +24,7 @@
     "carousel",
     "chart",
     "checkbox",
+    "code-block",
     "collapsible",
     "combobox",
     "command",
@@ -64,6 +72,7 @@
     "toggle",
     "toggle-group",
     "tooltip",
+    "trace",
     "typography"
   ],
   "files": [
@@ -230,11 +239,42 @@
     "base/examples/checkbox-table.tsx",
     "base/ui/table.tsx",
     "base/examples/checkbox-rtl.tsx",
+    "base/examples/code-block-demo.tsx",
+    "base/hooks/use-highlighted-code.ts",
+    "base/lib/highlighter.tsx",
+    "base/ui/code-block.tsx",
+    "base/examples/code-block-basic.tsx",
+    "base/examples/code-block-header.tsx",
+    "base/examples/code-block-actions.tsx",
+    "base/examples/code-block-floating-actions.tsx",
+    "base/examples/code-block-line-numbers.tsx",
+    "base/examples/code-block-start-line.tsx",
+    "base/examples/code-block-wrap.tsx",
+    "base/examples/code-block-highlighted-lines.tsx",
+    "base/examples/code-block-diff.tsx",
+    "base/examples/code-block-height.tsx",
+    "base/examples/code-block-show-more.tsx",
+    "base/examples/code-block-show-more-scroll.tsx",
+    "base/examples/code-block-size.tsx",
+    "base/examples/code-block-destructive.tsx",
+    "base/examples/code-block-trace.tsx",
+    "base/ui/trace.tsx",
+    "base/examples/code-block-tabs.tsx",
+    "base/ui/tabs.tsx",
+    "base/examples/code-block-chat.tsx",
+    "base/ui/message.tsx",
+    "base/examples/code-block-typeset.tsx",
+    "base/examples/code-block-rtl.tsx",
+    "base/examples/code-block-highlighting.tsx",
+    "base/examples/code-block-languages.tsx",
+    "base/examples/code-block-ansi.tsx",
+    "base/examples/code-block-streaming.tsx",
+    "base/examples/code-block-markdown.tsx",
+    "base/lib/ai.ts",
     "base/examples/collapsible-demo.tsx",
     "base/examples/collapsible-basic.tsx",
     "base/examples/collapsible-settings.tsx",
     "base/examples/collapsible-file-tree.tsx",
-    "base/ui/tabs.tsx",
     "base/examples/collapsible-rtl.tsx",
     "base/examples/combobox-demo.tsx",
     "base/ui/combobox.tsx",
@@ -415,14 +455,12 @@
     "base/examples/menubar-icons.tsx",
     "base/examples/menubar-rtl.tsx",
     "base/examples/message-demo.tsx",
-    "base/ui/message.tsx",
     "base/examples/message-avatar.tsx",
     "base/examples/message-group.tsx",
     "base/examples/message-header-footer.tsx",
     "base/examples/message-actions.tsx",
     "base/examples/message-attachment.tsx",
     "base/examples/message-scroller-demo.tsx",
-    "base/lib/ai.ts",
     "base/app-components/message-animated.tsx",
     "base/lib/message-animations.ts",
     "base/ui/message-scroller.tsx",
@@ -580,6 +618,22 @@
     "base/examples/tooltip-keyboard.tsx",
     "base/examples/tooltip-disabled.tsx",
     "base/examples/tooltip-rtl.tsx",
+    "base/examples/trace-demo.tsx",
+    "base/examples/trace-static.tsx",
+    "base/examples/trace-status.tsx",
+    "base/examples/trace-description.tsx",
+    "base/examples/trace-collapsible.tsx",
+    "base/examples/trace-open.tsx",
+    "base/examples/trace-link.tsx",
+    "base/examples/trace-dialog.tsx",
+    "base/examples/trace-sheet.tsx",
+    "base/examples/trace-group.tsx",
+    "base/examples/trace-sources.tsx",
+    "base/examples/trace-steps.tsx",
+    "base/examples/trace-commit.tsx",
+    "base/examples/trace-turn.tsx",
+    "base/examples/trace-thinking.tsx",
+    "base/examples/trace-tool-calls.tsx",
     "base/examples/typography-demo.tsx",
     "base/examples/typography-h1.tsx",
     "base/examples/typography-h2.tsx",
@@ -758,11 +812,42 @@
     "radix/examples/checkbox-table.tsx",
     "radix/ui/table.tsx",
     "radix/examples/checkbox-rtl.tsx",
+    "radix/examples/code-block-demo.tsx",
+    "radix/hooks/use-highlighted-code.ts",
+    "radix/lib/highlighter.tsx",
+    "radix/ui/code-block.tsx",
+    "radix/examples/code-block-basic.tsx",
+    "radix/examples/code-block-header.tsx",
+    "radix/examples/code-block-actions.tsx",
+    "radix/examples/code-block-floating-actions.tsx",
+    "radix/examples/code-block-line-numbers.tsx",
+    "radix/examples/code-block-start-line.tsx",
+    "radix/examples/code-block-wrap.tsx",
+    "radix/examples/code-block-highlighted-lines.tsx",
+    "radix/examples/code-block-diff.tsx",
+    "radix/examples/code-block-height.tsx",
+    "radix/examples/code-block-show-more.tsx",
+    "radix/examples/code-block-show-more-scroll.tsx",
+    "radix/examples/code-block-size.tsx",
+    "radix/examples/code-block-destructive.tsx",
+    "radix/examples/code-block-trace.tsx",
+    "radix/ui/trace.tsx",
+    "radix/examples/code-block-tabs.tsx",
+    "radix/ui/tabs.tsx",
+    "radix/examples/code-block-chat.tsx",
+    "radix/ui/message.tsx",
+    "radix/examples/code-block-typeset.tsx",
+    "radix/examples/code-block-rtl.tsx",
+    "radix/examples/code-block-highlighting.tsx",
+    "radix/examples/code-block-languages.tsx",
+    "radix/examples/code-block-ansi.tsx",
+    "radix/examples/code-block-streaming.tsx",
+    "radix/examples/code-block-markdown.tsx",
+    "radix/lib/ai.ts",
     "radix/examples/collapsible-demo.tsx",
     "radix/examples/collapsible-basic.tsx",
     "radix/examples/collapsible-settings.tsx",
     "radix/examples/collapsible-file-tree.tsx",
-    "radix/ui/tabs.tsx",
     "radix/examples/collapsible-rtl.tsx",
     "radix/examples/combobox-demo.tsx",
     "radix/ui/combobox.tsx",
@@ -939,14 +1024,12 @@
     "radix/examples/menubar-icons.tsx",
     "radix/examples/menubar-rtl.tsx",
     "radix/examples/message-demo.tsx",
-    "radix/ui/message.tsx",
     "radix/examples/message-avatar.tsx",
     "radix/examples/message-group.tsx",
     "radix/examples/message-header-footer.tsx",
     "radix/examples/message-actions.tsx",
     "radix/examples/message-attachment.tsx",
     "radix/examples/message-scroller-demo.tsx",
-    "radix/lib/ai.ts",
     "radix/app-components/message-animated.tsx",
     "radix/lib/message-animations.ts",
     "radix/ui/message-scroller.tsx",
@@ -1105,6 +1188,22 @@
     "radix/examples/tooltip-keyboard.tsx",
     "radix/examples/tooltip-disabled.tsx",
     "radix/examples/tooltip-rtl.tsx",
+    "radix/examples/trace-demo.tsx",
+    "radix/examples/trace-static.tsx",
+    "radix/examples/trace-status.tsx",
+    "radix/examples/trace-description.tsx",
+    "radix/examples/trace-collapsible.tsx",
+    "radix/examples/trace-open.tsx",
+    "radix/examples/trace-link.tsx",
+    "radix/examples/trace-dialog.tsx",
+    "radix/examples/trace-sheet.tsx",
+    "radix/examples/trace-group.tsx",
+    "radix/examples/trace-sources.tsx",
+    "radix/examples/trace-steps.tsx",
+    "radix/examples/trace-commit.tsx",
+    "radix/examples/trace-turn.tsx",
+    "radix/examples/trace-thinking.tsx",
+    "radix/examples/trace-tool-calls.tsx",
     "radix/examples/typography-demo.tsx",
     "radix/examples/typography-h1.tsx",
     "radix/examples/typography-h2.tsx",
@@ -1365,10 +1464,33 @@
         "../lib/utils"
       ]
     },
+    "base/ui/code-block.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/trace.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "./collapsible",
+        "../../shared/icons"
+      ]
+    },
     "base/ui/tabs.tsx": {
       "imports": [
         "@base-ui/react/tabs",
         "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/message.tsx": {
+      "imports": [
+        "react",
         "../lib/utils"
       ]
     },
@@ -1483,12 +1605,6 @@
         "../lib/utils",
         "./dropdown-menu",
         "../../shared/icons"
-      ]
-    },
-    "base/ui/message.tsx": {
-      "imports": [
-        "react",
-        "../lib/utils"
       ]
     },
     "base/ui/message-scroller.tsx": {
@@ -1834,11 +1950,34 @@
         "../lib/utils"
       ]
     },
+    "radix/ui/code-block.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/trace.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "./collapsible",
+        "../../shared/icons"
+      ]
+    },
     "radix/ui/tabs.tsx": {
       "imports": [
         "react",
         "class-variance-authority",
         "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/message.tsx": {
+      "imports": [
+        "react",
         "../lib/utils"
       ]
     },
@@ -1953,12 +2092,6 @@
         "radix-ui",
         "../lib/utils",
         "../../shared/icons"
-      ]
-    },
-    "radix/ui/message.tsx": {
-      "imports": [
-        "react",
-        "../lib/utils"
       ]
     },
     "radix/ui/message-scroller.tsx": {

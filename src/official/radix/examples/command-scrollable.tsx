@@ -53,7 +53,7 @@ export function CommandManyItems() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="操作">
+            <CommandGroup heading="操作栏">
               <CommandItem>
                 <PlusIcon />
                 <span>新建文件</span>

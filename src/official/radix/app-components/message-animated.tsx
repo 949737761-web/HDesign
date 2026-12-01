@@ -110,7 +110,7 @@ function MessageAnimatedRow({
               >
                 <div className="mb-1 flex items-center gap-1.5 text-xs font-medium">
                   <BrainIcon className="size-3.5" />
-                  Reasoning
+                  推理过程
                 </div>
                 <div className="space-y-1.5 text-sm">
                   {paragraphs.map((paragraph, paragraphIndex) => (

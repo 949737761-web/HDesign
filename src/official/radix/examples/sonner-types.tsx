@@ -9,7 +9,7 @@ export function SonnerTypes() {
   return (
     <div className="flex flex-wrap gap-2">
       <Button variant="outline" onClick={() => toast("事件已创建")}>
-        默认
+        默认值
       </Button>
       <Button
         variant="outline"

@@ -5,7 +5,7 @@ import { Textarea } from "../ui/textarea"
 export function TextareaDisabled() {
   return (
     <Field data-disabled>
-      <FieldLabel htmlFor="textarea-disabled">消息</FieldLabel>
+      <FieldLabel htmlFor="textarea-disabled">消息组合</FieldLabel>
       <Textarea
         id="textarea-disabled"
         placeholder="在此输入内容。"

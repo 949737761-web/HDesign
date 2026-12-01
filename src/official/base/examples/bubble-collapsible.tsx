@@ -45,7 +45,7 @@ export function BubbleCollapsible() {
                   />
                 }
               >
-                {open ? "Show less" : "Show more"}
+                {open ? "收起" : "展开更多"}
                 <ChevronDownIcon
                   data-icon="inline-end"
                   className="group-data-panel-open/button:rotate-180"

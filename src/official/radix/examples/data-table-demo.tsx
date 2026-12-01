@@ -174,7 +174,7 @@ export const columns = columnHelper.columns([
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-40">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>操作</DropdownMenuLabel>
+              <DropdownMenuLabel>操作栏</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(payment.id)}
               >

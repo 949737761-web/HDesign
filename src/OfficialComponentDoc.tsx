@@ -4,14 +4,15 @@ import { Button } from "./components/button"
 import { CopyPageMenu } from "./components/copy-page-menu"
 import { HDesignIcon } from "./icons"
 import { InstallCommand } from "./InstallationPage"
+import { markdownTableCells } from "./doc-markdown"
 
 type Source = "base" | "radix"
 type Example = { name: string; title: string; description: string; direction: string; style: string; previewClassName: string; align: string; hideCode: boolean; block: boolean; file: string }
 type DocBlock = { type: "prose"; text: string } | { type: "code"; index: number } | { type: "example"; name: string }
-type Doc = { title: string; description: string; api?: string; kind: "primitive" | "composition" | "example"; sourceName: string | null; sourceFile: string; installNames: string[]; dependencies: string[]; extraDependencies: string[]; usage: string[]; examples: Example[]; sections: Array<{ id: string; title: string; paragraphs: string[]; code: string[]; examples: string[]; blocks: DocBlock[] }> }
+type Doc = { title: string; description: string; api?: string; apiContent?: string[]; kind: "primitive" | "composition" | "example"; sourceName: string | null; sourceFile: string; installNames: string[]; dependencies: string[]; extraDependencies: string[]; usage: string[]; examples: Example[]; sections: Array<{ id: string; title: string; paragraphs: string[]; code: string[]; examples: string[]; blocks: DocBlock[] }> }
 const docs = catalog as Record<Source, Record<string, Doc>>
 export const officialComponentNames = Object.keys(docs.base)
-const raw = import.meta.glob("./official/**/*.tsx", { query: "?raw", import: "default" })
+const raw = import.meta.glob(["./official/**/*.tsx", "./official/**/*.ts"], { query: "?raw", import: "default" })
 function consumerSource(file: string, source: string) {
   return source.replace(/from "(\.[^\"]+)"/g, (original, module: string) => {
     const parts = file.split("/").slice(0, -1)
@@ -45,14 +46,14 @@ function DocInline({ text }: { text: string }) {
     if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>
     if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (link && /^(?:https?:\/\/|\/)/.test(link[2])) return <a key={index} href={link[2]} target={link[2].startsWith("http") ? "_blank" : undefined} rel={link[2].startsWith("http") ? "noreferrer" : undefined}>{link[1]}</a>
+    if (link && /^(?:https?:\/\/|\/|#)/.test(link[2])) return <a key={index} href={link[2]} target={link[2].startsWith("http") ? "_blank" : undefined} rel={link[2].startsWith("http") ? "noreferrer" : undefined}>{link[1]}</a>
     return part
   })}</>
 }
 function DocParagraph({ text }: { text: string }) {
   const lines = text.trim().split("\n").filter(Boolean)
   if (lines.length > 1 && /^\s*\|/.test(lines[0]) && /^\s*\|?[\s|:-]+\|?\s*$/.test(lines[1])) {
-    const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim())
+    const cells = markdownTableCells
     return <div className="hd-doc-markdown-table"><table><thead><tr>{cells(lines[0]).map((cell, i) => <th key={i}><DocInline text={cell} /></th>)}</tr></thead><tbody>{lines.slice(2).map((line, i) => <tr key={i}>{cells(line).map((cell, j) => <td key={j}><DocInline text={cell} /></td>)}</tr>)}</tbody></table></div>
   }
   if (lines.length && lines.every((line) => /^\s*[-*] /.test(line))) return <ul>{lines.map((line, index) => <li key={index}><DocInline text={line.replace(/^\s*[-*] /, "")} /></li>)}</ul>
@@ -155,7 +156,7 @@ export function OfficialComponentDoc({ name, navigate }: { name: string; navigat
       const example = doc.examples.find((item) => item.name === block.name)
       return example ? <ExampleBlock key={`${source}-${example.name}`} source={source} example={example} heading={false} /> : null
     })}</section>)}
-    <section id="api-reference" className="hd-doc-section"><h2>API 参考</h2><p>源码、属性类型与上方安装命令保持一致。当前选择 <strong>{source === "base" ? "Base UI" : "Radix UI"}</strong> 版本，具体依赖以此页面安装说明为准。</p><p>{doc.api && <a href={doc.api} target="_blank" rel="noreferrer">查看官方 API 参考 ↗</a>}{doc.kind === "composition" && <>组合示例使用以下组件的属性：{doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}#api-reference`}>{primitive}</a></React.Fragment>)}。</>}</p><details className="hd-official-component-source"><summary>{doc.sourceName ? "查看完整组件源码与 TypeScript 属性类型" : "查看完整组合示例源码"}</summary><SourceCode code={componentSource} filename={sourceFilename} /></details></section>
+<section id="api-reference" className="hd-doc-section"><h2>API 参考</h2><p>源码、属性类型与上方安装命令保持一致。当前选择 <strong>{source === "base" ? "Base UI" : "Radix UI"}</strong> 版本，具体依赖以此页面安装说明为准。</p><p>{doc.api && <a href={doc.api} target="_blank" rel="noreferrer">查看官方 API 参考 ↗</a>}{doc.kind === "composition" && <>组合示例使用以下组件的属性：{doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}#api-reference`}>{primitive}</a></React.Fragment>)}。</>}</p>{doc.apiContent?.map((text, index) => <DocParagraph key={index} text={text} />)}<details className="hd-official-component-source"><summary>{doc.sourceName ? "查看完整组件源码与 TypeScript 属性类型" : "查看完整组合示例源码"}</summary><SourceCode code={componentSource} filename={sourceFilename} /></details></section>
     <nav className="hd-doc-pagination" aria-label="组件分页"><button onClick={() => navigate(previous ? `/docs/components/${source}/${previous}` : "/docs/components")}><small>上一个组件</small><strong>{previous ? docs[source][previous].title : "全部组件"}</strong></button><button disabled={!next} onClick={() => navigate(`/docs/components/${source}/${next}`)}><small>下一个组件</small><strong>{next ? docs[source][next].title : "没有更多组件"}</strong></button></nav>
   </article><aside className="hd-doc-aside"><div className="hd-on-this-page"><p>本页内容</p><a href="#installation">安装</a><a href="#usage">用法</a>{doc.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}<a href="#api-reference">API 参考</a></div><section className="hd-deploy-card"><h2>构建 HDesign 应用</h2><p>使用可编辑源码组合你的界面。</p><Button variant="outline" size="sm" onClick={() => navigate("/create")}>创建项目</Button></section></aside></main>
 }

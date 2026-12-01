@@ -9,7 +9,7 @@ import { Textarea } from "../ui/textarea"
 export function TextareaInvalid() {
   return (
     <Field data-invalid>
-      <FieldLabel htmlFor="textarea-invalid">消息</FieldLabel>
+      <FieldLabel htmlFor="textarea-invalid">消息组合</FieldLabel>
       <Textarea
         id="textarea-invalid"
         placeholder="在此输入内容。"

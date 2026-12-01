@@ -33,7 +33,7 @@ export function PopoverForm() {
           </Field>
           <Field orientation="horizontal">
             <FieldLabel htmlFor="height" className="w-1/2">
-              高度
+              高度限制
             </FieldLabel>
             <Input id="height" defaultValue="25px" />
           </Field>

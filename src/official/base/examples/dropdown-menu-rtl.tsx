@@ -40,7 +40,7 @@ const translations: Translations = {
       team: "团队",
       inviteUsers: "邀请成员",
       email: "邮箱",
-      message: "消息",
+      message: "消息组合",
       more: "更多",
       calendar: "日历",
       chat: "Chat",

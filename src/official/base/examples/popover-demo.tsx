@@ -40,7 +40,7 @@ export default function PopoverDemo() {
               />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="height">高度</Label>
+              <Label htmlFor="height">高度限制</Label>
               <Input
                 id="height"
                 defaultValue="25px"

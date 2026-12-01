@@ -23,7 +23,7 @@ export default function ButtonSize() {
         </Button>
       </div>
       <div className="flex items-start gap-2">
-        <Button variant="outline">默认</Button>
+        <Button variant="outline">默认值</Button>
         <Button size="icon" aria-label="提交" variant="outline">
           <ArrowUpRightIcon />
         </Button>

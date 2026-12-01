@@ -13,7 +13,7 @@ export function RadioGroupDescription() {
       <Field orientation="horizontal">
         <RadioGroupItem value="default" id="desc-r1" />
         <FieldContent>
-          <FieldLabel htmlFor="desc-r1">默认</FieldLabel>
+          <FieldLabel htmlFor="desc-r1">默认值</FieldLabel>
           <FieldDescription>
             Standard spacing for most use cases.
           </FieldDescription>

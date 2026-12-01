@@ -1,5 +1,6 @@
 // Local demo state only. Library primitives retain their official contracts.
 export function enhanceOfficialDoc(file, source) {
+  if (file.includes('/examples/trace-')) source = source.replace(/(\{sources.length\}) sources/g, '$1 条来源')
   if (file.includes('/examples/navigation-menu-')) source = source.replaceAll('/docs/primitives/', `/docs/components/${file.split('/')[0]}/`)
   if (file.includes('/examples/menubar-')) source = source.replaceAll('<MenubarCheckboxItem checked>', '<MenubarCheckboxItem defaultChecked>')
   if (file.endsWith('/examples/menubar-demo.tsx')) source = source.replace('<MenubarRadioGroup value="benoit">', '<MenubarRadioGroup defaultValue="benoit">')

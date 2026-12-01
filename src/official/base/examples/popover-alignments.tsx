@@ -12,7 +12,7 @@ export function PopoverAlignments() {
       <div className="flex gap-6">
         <Popover>
           <PopoverTrigger render={<Button variant="outline" size="sm" />}>
-            Start
+            开始
           </PopoverTrigger>
           <PopoverContent align="start" className="w-40">
             Aligned to start

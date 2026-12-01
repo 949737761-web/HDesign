@@ -30,7 +30,7 @@ export function DropdownMenuSubmenu() {
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>邮箱</DropdownMenuItem>
-                <DropdownMenuItem>消息</DropdownMenuItem>
+                <DropdownMenuItem>消息组合</DropdownMenuItem>
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>More options</DropdownMenuSubTrigger>
                   <DropdownMenuPortal>
