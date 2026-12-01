@@ -1,11 +1,14 @@
 // Local interactions added without changing the upstream card composition.
-export function enhanceCreatePreview(file, source) {
+export function enhanceCreatePreview(file, source, implementation = "radix") {
+  const shared = implementation === "radix" ? "../../../" : "../../../../"
+  if (implementation === "base") source = source.replace('<Select items={CURRENCIES} defaultValue="usd">', '<Select defaultValue="usd">')
+  if (implementation === "aria" && file.endsWith('/preferences.tsx')) source = source.replaceAll('defaultSelected', 'defaultChecked')
   const add = (line) => { source = line + "\n" + source }
   const replace = (from, to) => {
     if (!source.includes(from)) throw new Error(`Create enhancement drift: ${file}: ${from.slice(0, 60)}`)
     source = source.replace(from, to)
   }
-  if (file === "ui/progress.tsx") {
+  if (file === "ui/progress.tsx" && implementation === "radix") {
     replace('data-slot="progress"', 'data-slot="progress"\n      value={value}')
   }
   if (file === "blocks/preview-02/cards/payout-threshold.tsx") {
@@ -66,5 +69,19 @@ export function enhanceCreatePreview(file, source) {
     replace('<Button variant="outline">重置</Button>', '<Button variant="outline" onClick={() => { setStatistics(true); setEmail(true); setCurrency("usd") }}>重置</Button>')
     replace('<Button className="ml-auto">保存偏好</Button>', '<Button className="ml-auto" onClick={() => previewNotice("偏好已保存", "当前预览已应用你的选择，不写入真实账户。")}>保存偏好</Button>')
   }
+  // Added demo actions use each implementation's public state contract.
+  if (implementation === "base") source = source.replaceAll('<Select value={currency} onValueChange={setCurrency}>', '<Select items={CURRENCIES} value={currency} onValueChange={(value) => { if (value) setCurrency(value) }}>')
+  if (implementation === "aria" && file.startsWith("blocks/")) {
+    if (file.endsWith('/recent-transactions.tsx')) source = source.replace('<Table>', '<Table aria-label="最近交易">')
+    if (file.endsWith('/invoice.tsx')) source = source.replace('<Table>', '<Table aria-label="发票明细">')
+    source = source.replaceAll('<Select value={currency} onValueChange={setCurrency}>', '<Select value={currency} onChange={(value) => { if (value != null) setCurrency(String(value)) }}>')
+      .replaceAll('checked={statistics} onCheckedChange={setStatistics}', 'isSelected={statistics} onChange={setStatistics}')
+      .replaceAll('checked={email} onCheckedChange={setEmail}', 'isSelected={email} onChange={setEmail}')
+      .replaceAll('onSelect={() => previewNotice(', 'onAction={() => previewNotice(')
+    // Only the locally added investment action uses this DOM disabled prop.
+    if (file.endsWith('/savings-targets.tsx')) source = source.replaceAll('disabled={!valid}', 'isDisabled={!valid}').replaceAll('disabled={!name.trim()}', 'isDisabled={!name.trim()}')
+  }
+  if (implementation !== "radix") source = source.replaceAll('from "../../../notice"', `from "${shared}notice"`)
+  if (file.endsWith('/savings-targets.tsx')) source = source.replace('from "../../../ui/dialog"', `from "${shared}demo-dialog-${implementation}"`)
   return source
 }

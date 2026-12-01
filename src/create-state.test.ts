@@ -20,6 +20,15 @@ describe("Create preset state", () => {
     expect(next.style).not.toBe(current.style)
     expect(next.base).not.toBe(current.base)
   })
+  it("keeps library selection through shares and locks without confusing base color", () => {
+    const options = { ...createPresets.b0, library: "React Aria", base: "Olive" }
+    const state = { options, locks: { library: true } }
+    expect(parseCreateQuery(serializeCreateState(state), true)).toEqual(state)
+    expect(randomizeCreateOptions(options, state.locks, () => 0).library).toBe("React Aria")
+    expect(buildCreateCommand(options)).toContain("--library aria")
+    expect(buildCreateCommand(options)).toContain("--base olive")
+    expect(() => parseCreateQuery("?preset=b0&library=unsupported", true)).toThrow("不受支持")
+  })
   it("rejects malformed imported presets and normalizes stale URL values", () => {
     expect(readPresetInput("https://949737761-web.github.io/HDesign/create?preset=b1").options).toEqual(createPresets.b1)
     expect(() => readPresetInput("https://hdesign.example/create?preset=unknown")).toThrow("预设不存在")

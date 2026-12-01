@@ -1,0 +1,102 @@
+// shadcn/ui MIT; pinned snapshot b4a618b97e35f5dadf3a00d51f410c84a2567d4d. Adapted imports, Chinese copy, Tabler-only icons.
+"use client"
+
+import { Button } from "../../../ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../../../ui/card"
+import { Checkbox } from "../../../ui/checkbox"
+import { Field, FieldGroup, FieldLabel } from "../../../ui/field"
+import { Input } from "../../../ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../ui/select"
+
+export function ShippingAddress() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>收货地址</CardTitle>
+        <CardDescription>配送到哪里？</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="shipping-street">街道地址</FieldLabel>
+            <Input id="shipping-street" placeholder="123 Main Street" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="shipping-apt">门牌号</FieldLabel>
+            <Input id="shipping-apt" placeholder="Apt 4B" />
+          </Field>
+          <FieldGroup className="grid grid-cols-2">
+            <Field>
+              <FieldLabel htmlFor="shipping-city">城市</FieldLabel>
+              <Input id="shipping-city" placeholder="San Francisco" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="shipping-state">省份</FieldLabel>
+              <Select defaultValue="CA">
+                <SelectTrigger id="shipping-state" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem id="CA">California</SelectItem>
+                    <SelectItem id="NY">New York</SelectItem>
+                    <SelectItem id="TX">Texas</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          </FieldGroup>
+          <FieldGroup className="grid grid-cols-2">
+            <Field>
+              <FieldLabel htmlFor="shipping-zip">邮政编码</FieldLabel>
+              <Input id="shipping-zip" placeholder="94102" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="shipping-country">国家</FieldLabel>
+              <Select defaultValue="US">
+                <SelectTrigger id="shipping-country" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem id="US">United States</SelectItem>
+                    <SelectItem id="CA">Canada</SelectItem>
+                    <SelectItem id="UK">United Kingdom</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          </FieldGroup>
+          <Field orientation="horizontal">
+            <Checkbox id="shipping-save" defaultSelected />
+            <FieldLabel htmlFor="shipping-save" className="font-normal">
+              设为默认地址
+            </FieldLabel>
+          </Field>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm">
+          取消
+        </Button>
+        <Button size="sm" className="ml-auto">
+          保存地址
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}

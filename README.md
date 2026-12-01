@@ -85,10 +85,12 @@ npx hdesign-medical-ui add button input select
 
 `init` 会生成可编辑的 `components.json` 和 `src/styles/tokens.css`。Create 页选择的颜色、圆角、字体等配置会成为 CLI 参数，写入语义变量；已有同名文件时默认停止，只有明确传入 `--overwrite` 才会覆盖。字体选项使用系统字体回退，若选择 Inter 或 Geist，消费项目需自行加载对应字体文件。
 
+Create 支持 Base UI / React Aria / Radix 三套官方画布，每套包含 01 / 02 两组完整组合。组件库选项与颜色配置分别保存，分享、锁定随机及浏览器历史均保留当前实现。旧分享链接继续使用原 Radix 画布。初始化后，`source add` 默认跟随保存的实现；显式 `--base base|aria|radix` 仍可选择源码版本。
+
 Create 配置也可以直接在命令行传入，例如：
 
 ```bash
-npx hdesign-medical-ui init --preset b1 --style sera --base olive --theme violet --chart amber --heading noto-sans-sc --font inter --radius large --menu inverted --accent bold
+npx hdesign-medical-ui init --preset b1 --library aria --style sera --base olive --theme violet --chart amber --heading noto-sans-sc --font inter --radius large --menu inverted --accent bold
 ```
 
 可用参数：`--style vega|nova|maia|lyra|mira|luma|sera|rhea`；基础色为 `neutral|stone|zinc|mauve|olive|mist|taupe`；主题包含 HDesign 品牌色和 24 种官方配色，图表色支持同一套 24 种官方配色；`--heading` / `--font noto-sans-sc|inter|geist`；`--radius default|none|small|medium|large`；`--menu default|inverted|default-translucent|inverted-translucent`；`--accent subtle|bold`。半透明菜单自动使用 `subtle`，与官方约束一致。旧链接中的 gray / compact / rounded / soft / solid 等值会迁移到当前配置。

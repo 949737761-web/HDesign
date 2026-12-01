@@ -1,21 +1,34 @@
 import * as React from "react"
 import { createRoot } from "react-dom/client"
-import Preview01 from "./blocks/preview-02"
-import Preview02 from "./blocks/preview"
 import { PreviewConfig } from "./config"
 import { parseCreateQuery } from "../create-state"
 import { createConfig } from "../create-command"
 import { createThemeCss } from "../../registry/create-theme.mjs"
 import { observeMenuAppearance } from "./menu-appearance"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog"
-import { Button } from "./ui/button"
+import * as RadixDialog from "./demo-dialog-radix"
+import * as BaseDialog from "./demo-dialog-base"
+import * as AriaDialog from "./demo-dialog-aria"
 import { TooltipProvider } from "./ui/tooltip"
+import { TooltipProvider as BaseTooltipProvider } from "./base/ui/tooltip"
+import { I18nProvider } from "react-aria-components"
 import "./preview.css"
 
+const previews = {
+  radix: { "01": React.lazy(() => import("./blocks/preview-02")), "02": React.lazy(() => import("./blocks/preview")) },
+  base: { "01": React.lazy(() => import("./base/blocks/preview-02")), "02": React.lazy(() => import("./base/blocks/preview")) },
+  aria: { "01": React.lazy(() => import("./aria/blocks/preview-02")), "02": React.lazy(() => import("./aria/blocks/preview")) },
+}
+function Canvas({ library, mode }: { library: keyof typeof previews; mode: "01" | "02" }) {
+  const Component = previews[library][mode]
+  return <Component />
+}
 type State = { query: string; mode: "01" | "02"; dark: boolean }
 function Preview() {
   const [state, setState] = React.useState<State>({ query: window.location.search, mode: "01", dark: false })
   const options = parseCreateQuery(state.query).options
+  const library = createConfig(options).library as keyof typeof previews
+  const Modal = { radix: RadixDialog, base: BaseDialog, aria: AriaDialog }[library]
+  const Provider = library === "base" ? BaseTooltipProvider : library === "radix" ? TooltipProvider : React.Fragment
   const [notice, setNotice] = React.useState<{ title: string; description: string } | null>(null)
   React.useEffect(() => {
     const show = (event: Event) => setNotice((event as CustomEvent<{ title: string; description: string }>).detail)
@@ -39,7 +52,8 @@ function Preview() {
     style.textContent = createThemeCss(createConfig(options))
   }, [state.query, state.dark])
   React.useLayoutEffect(() => observeMenuAppearance(document, createConfig(options).menu), [options.menu])
-  return <PreviewConfig.Provider value={options}><main className="hd-create-canvas" aria-label={`预览 ${state.mode}`} key={state.mode}>{state.mode === "01" ? <Preview01 /> : <Preview02 />}</main><Dialog open={!!notice} onOpenChange={(open) => { if (!open) setNotice(null) }}><DialogContent><DialogHeader><DialogTitle>{notice?.title}</DialogTitle><DialogDescription>{notice?.description}</DialogDescription></DialogHeader><DialogFooter><Button onClick={() => setNotice(null)}>完成</Button></DialogFooter></DialogContent></Dialog></PreviewConfig.Provider>
+  React.useEffect(() => { setNotice(null) }, [library, state.mode])
+  return <PreviewConfig.Provider value={options}><I18nProvider locale="zh-CN"><Provider><main className="hd-create-canvas" data-library={library} aria-label={`预览 ${state.mode}`} key={`${library}-${state.mode}`}><React.Suspense fallback={<p role="status" className="p-10 text-sm text-muted-foreground">加载组件画布…</p>}><Canvas library={library} mode={state.mode} /></React.Suspense></main><Modal.Dialog open={!!notice} onOpenChange={(open) => { if (!open) setNotice(null) }}><Modal.DialogContent><Modal.DialogHeader><Modal.DialogTitle>{notice?.title}</Modal.DialogTitle><Modal.DialogDescription>{notice?.description}</Modal.DialogDescription></Modal.DialogHeader><Modal.DialogFooter><button type="button" data-slot="button" className="cn-button cn-button-variant-default cn-button-size-default" onClick={() => setNotice(null)}>完成</button></Modal.DialogFooter></Modal.DialogContent></Modal.Dialog></Provider></I18nProvider></PreviewConfig.Provider>
 }
 
-createRoot(document.getElementById("root")!).render(<React.StrictMode><TooltipProvider><Preview /></TooltipProvider></React.StrictMode>)
+createRoot(document.getElementById("root")!).render(<React.StrictMode><Preview /></React.StrictMode>)

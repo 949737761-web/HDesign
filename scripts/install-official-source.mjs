@@ -6,7 +6,10 @@ import { catalog, createThemeCss, normalizeCreateConfig } from "../registry/crea
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "registry/official-sources.json"), "utf8"))
 
-export function installOfficialSource({ cwd, names, base = "base", overwrite = false }, ensureDependencies) {
+export function installOfficialSource({ cwd, names, base, overwrite = false }, ensureDependencies) {
+  const projectConfig = path.join(cwd, "components.json")
+  const selected = fs.existsSync(projectConfig) ? JSON.parse(fs.readFileSync(projectConfig, "utf8")).hdesign : null
+  base ??= selected?.library ?? "base"
   if (!["base", "radix", "aria"].includes(base)) throw new Error('source add --base must be "base", "radix" or "aria"')
   const available = manifest.files.filter((file) => file.startsWith(`${base}/ui/`)).map((file) => path.basename(file, ".tsx"))
   const examples = manifest.files.filter((file) => file.startsWith(`${base}/examples/`)).map((file) => path.basename(file, ".tsx"))
@@ -65,8 +68,6 @@ export function installOfficialSource({ cwd, names, base = "base", overwrite = f
     .replace('@source "./**/*.{ts,tsx}";', '@source "../components/**/*.{ts,tsx}";')
     .replace(/@font-face[^\n]+\r?\n/g, "")
     .replace(/\/\* The official seven-column specimen[\s\S]*$/, "")
-  const projectConfig = path.join(cwd, "components.json")
-  const selected = fs.existsSync(projectConfig) ? JSON.parse(fs.readFileSync(projectConfig, "utf8")).hdesign : null
   const selectedConfig = selected ? normalizeCreateConfig(selected) : null
   writes.push([`${directory}/styles/hdesign-official.css`, styles + (selectedConfig ? '\n' + createThemeCss(selectedConfig) : "")])
   for (const { name } of catalog.styles) writes.push([`${directory}/styles/hdesign-${name}.css`, fs.readFileSync(path.join(packageRoot, `src/create-preview/style-${name}.css`), "utf8")])

@@ -1524,7 +1524,7 @@ function CreateShowcase() {
   const [locked, setLocked] = React.useState<Record<string, boolean>>(initialConfig.locks)
   const [canvasMode, setCanvasMode] = React.useState<"01" | "02">("01")
   const [controlValues, setControlValues] = React.useState<Record<string, string>>({ ...initialConfig.options, icon: "Tabler" })
-  const currentOptions = { preset, style: controlValues.style, base: controlValues.base, theme: controlValues.theme, chart: controlValues.chart, heading: controlValues.heading, font: controlValues.font, radius, menu: controlValues.menu, accent: controlValues.accent }
+  const currentOptions = { preset, library: controlValues.library, style: controlValues.style, base: controlValues.base, theme: controlValues.theme, chart: controlValues.chart, heading: controlValues.heading, font: controlValues.font, radius, menu: controlValues.menu, accent: controlValues.accent }
   const installCommand = buildCreateCommand(currentOptions)
   const currentQuery = serializeCreateState({ options: currentOptions, locks: locked })
   const lastQuery = React.useRef(currentQuery)
@@ -1553,7 +1553,7 @@ function CreateShowcase() {
     document.querySelector<HTMLElement>(".hd-create-canvas-shell")?.scrollTo({ top: 0, left: 0, behavior: "auto" })
   }, [])
   const controlOptions: Record<string, string[]> = { ...Object.fromEntries(Object.entries(createOptionValues).map(([key, values]) => [key, Object.keys(values)])), icon: ["Tabler"] }
-  const controlLabels: Record<string, string> = { style: "样式", base: "基础色", theme: "主题", chart: "图表色", heading: "标题", font: "字体", icon: "图标库", radius: "圆角", menu: "菜单", accent: "菜单强调" }
+  const controlLabels: Record<string, string> = { library: "组件库", style: "样式", base: "基础色", theme: "主题", chart: "图表色", heading: "标题", font: "字体", icon: "图标库", radius: "圆角", menu: "菜单", accent: "菜单强调" }
   function updateControl(id: string, value: string) {
     const next = normalizeCreateOptions({ ...currentOptions, [id]: value })
     setControlValues({ ...next, icon: "Tabler" }); setRadius(next.radius); setOpenControl(null)
@@ -1605,6 +1605,9 @@ function CreateShowcase() {
     window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`#hd-create-menu-${openControl} [role="menuitemradio"][aria-checked="true"]`)?.focus())
   }, [openControl])
   function renderControl(id: string) {
+    return id === "style" ? <React.Fragment key={id}>{renderSingleControl("library")}{renderSingleControl(id)}</React.Fragment> : renderSingleControl(id)
+  }
+  function renderSingleControl(id: string) {
     const value = id === "radius" ? radius : controlValues[id]
     const menuId = `hd-create-menu-${id}`
     const options = id === "accent" && controlValues.menu.includes("半透明") ? ["柔和"] : controlOptions[id] ?? []

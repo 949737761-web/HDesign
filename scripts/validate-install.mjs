@@ -55,7 +55,8 @@ try {
 
   const themedFixture = fs.mkdtempSync(path.join(tempRoot, "hdesign-themed-"))
   try {
-    run(["init", "--cwd", themedFixture, "--preset", "b2", "--theme", "blue", "--chart", "orange", "--font", "inter", "--radius", "rounded"])
+    fs.writeFileSync(path.join(themedFixture, "package.json"), JSON.stringify({ name: "hdesign-themed-fixture", private: true, type: "module", dependencies: {} }))
+    run(["init", "--cwd", themedFixture, "--preset", "b2", "--library", "aria", "--theme", "blue", "--chart", "orange", "--font", "inter", "--radius", "rounded"])
     const themedConfig = JSON.parse(fs.readFileSync(path.join(themedFixture, "components.json"), "utf8"))
     const themedCss = fs.readFileSync(path.join(themedFixture, "src/styles/tokens.css"), "utf8")
     if (themedConfig.hdesign.theme !== "blue" || themedConfig.hdesign.chart !== "orange") throw new Error("Create options were not stored")
@@ -67,6 +68,12 @@ try {
     for (const { name } of catalog.styles) if (!officialCss.includes(`@import "./hdesign-${name}.css"`)) throw new Error(`Create style not installable: ${name}`)
     if (!officialCss.includes(`--primary: ${expectedTokens.primary}`)) throw new Error("Official component theme differs from Create")
     if (!fs.existsSync(path.join(themedFixture, "src/lib/hdesign-menu-appearance.ts"))) throw new Error("Menu appearance runtime missing")
+    if (themedConfig.hdesign.library !== "aria") throw new Error("Create library choice was not stored")
+    run(["source", "add", "button", "--cwd", themedFixture])
+    if (!fs.readFileSync(path.join(themedFixture, "src/components/ui/button.tsx"), "utf8").includes('from "react-aria-components"')) throw new Error("Source add ignored initialized component library")
+    const selectedDependencies = JSON.parse(fs.readFileSync(path.join(themedFixture, "package.json"), "utf8")).dependencies
+    if (!selectedDependencies["react-aria-components"]) throw new Error("Initialized Aria dependency was not installed")
+    typecheck(themedFixture)
   } finally {
     fs.rmSync(themedFixture, { recursive: true, force: true })
   }

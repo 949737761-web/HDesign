@@ -6,9 +6,9 @@ export type CreateLocks = Partial<Record<CreateKey, boolean>>
 export type CreateState = { options: CreateOptions; locks: CreateLocks }
 
 export const createPresets: Record<string, CreateOptions> = {
-  b0: { preset: "b0", style: "Nova", base: "Neutral", theme: "HDesign", chart: "Neutral", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "默认", menu: "默认 / 实色", accent: "柔和" },
-  b1: { preset: "b1", style: "Vega", base: "Mist", theme: "Blue", chart: "Blue", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "大", menu: "默认 / 半透明", accent: "柔和" },
-  b2: { preset: "b2", style: "Maia", base: "Stone", theme: "Green", chart: "Green", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "小", menu: "反色 / 实色", accent: "柔和" },
+  b0: { preset: "b0", library: "Radix UI", style: "Nova", base: "Neutral", theme: "HDesign", chart: "Neutral", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "默认", menu: "默认 / 实色", accent: "柔和" },
+  b1: { preset: "b1", library: "Radix UI", style: "Vega", base: "Mist", theme: "Blue", chart: "Blue", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "大", menu: "默认 / 半透明", accent: "柔和" },
+  b2: { preset: "b2", library: "Radix UI", style: "Maia", base: "Stone", theme: "Green", chart: "Green", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "小", menu: "反色 / 实色", accent: "柔和" },
 }
 
 const keys = Object.keys(createOptionValues) as CreateKey[]
@@ -26,6 +26,7 @@ export function parseCreateQuery(query: string, strict = false): CreateState {
     if (label) options[key] = label
     else if (strict) throw new Error(`预设中的 ${key} 配置不受支持。`)
   }
+  options.library ??= "Radix UI"
   const locks: CreateLocks = {}
   for (const key of (params.get("locks") ?? "").split(",")) {
     if (keys.includes(key as CreateKey)) locks[key as CreateKey] = true

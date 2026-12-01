@@ -7,8 +7,7 @@ import ts from "typescript"
 import { enhanceCreatePreview } from "./create-preview-enhancements.mjs"
 
 const root = process.cwd()
-const base = path.join(root, "vendor/shadcn-ui/apps/v4/registry/bases/radix")
-const target = path.join(root, "src/create-preview")
+const previewRoot = path.join(root, "src/create-preview")
 const snapshot = "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
 const translations = {
   "Last 6 months of activity": "近 6 个月的活动", "Auto-Save Plan": "自动储蓄计划", "Accelerated": "加速", "Contribution": "贡献", "Dec": "12 月", "Jan": "1 月", "Feb": "2 月", "Mar": "3 月", "Apr": "4 月", "May": "5 月", "Jun": "6 月", "Food & Drink": "餐饮", "Oct 10": "10 月 10 日", "Oct 11": "10 月 11 日", "Oct 12": "10 月 12 日", "Distribute Track": "发布音轨", "Upload your first master to start reaching listeners on Spotify, Apple Music, and more.": "上传你的第一首作品，触达更多听众。", "Total Ready to Claim": "可领取总额", "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.": "连接银行账户后，超过 $10.00 的余额可参与每月 15 日的自动分配。", "Manage your account settings and notifications.": "管理账户设置与通知。", "Allow others to see your total stream count and listening activity": "允许他人查看播放总量与收听活动", "Monthly royalty reports and distribution updates": "每月版税报告与发行动态", "Save Preferences": "保存偏好", "View details": "查看详情", "Add note": "添加备注", "Categorize": "分类", "Dispute": "申请异议", "Account": "账户", "Accounts": "账户", "Profile": "个人资料", "Dashboard": "仪表盘", "Security": "安全", "Billing": "账单", "Support": "支持", "Documentation": "文档", "Documents": "文档", "Help Center": "帮助中心", "Reports": "报告", "Transactions": "交易", "Investments": "投资", "Spending": "支出", "Statements": "对账单", "Account options": "账户选项", "Save Profile": "保存资料", "Manage your profile information.": "管理个人资料。", "Website": "网站", "Bio": "简介", "Public Email": "公开邮箱", "Two-factor authentication": "双重认证", "Current Password": "当前密码", "Update Security": "更新安全设置", "Update your credentials or re-authenticate.": "更新登录信息或重新验证。", "Forgot?": "忘记密码？", "Verify via email or phone number.": "通过邮箱或手机号验证。", "Danger Zone": "危险操作", "Archive account and remove catalog": "归档账户并移除目录", "Link your payout method to receive monthly royalty distributions automatically.": "关联收款方式，自动接收每月版税。", "Account Holder Name": "账户持有人", "IBAN / Account Number": "IBAN / 账户号码", "Save Payout Settings": "保存收款设置", "Payout Preferences": "收款偏好", "Bank Account": "银行账户", "Amount to Transfer": "转账金额", "From Account": "转出账户", "To Account": "转入账户", "Main Checking (··8402) — $12,450.00": "主要账户 (··8402) — $12,450.00", "Business (··7731) — $8,920.00": "企业账户 (··7731) — $8,920.00", "High Yield Savings (··1192) — $42,100.00": "储蓄账户 (··1192) — $42,100.00", "Investment (··3349) — $18,200.00": "投资账户 (··3349) — $18,200.00", "Move money between your connected accounts.": "在已关联的账户之间转账。", "Estimated arrival": "预计到账", "Transaction fee": "手续费", "Total amount": "总金额", "Confirm Transfer": "确认转账", "Instant Payout": "即时支付", "Scheduled transfers": "计划转账", "Recurring card payments": "定期银行卡支付", "Direct Debits": "自动扣款", "Set up and manage regular payments.": "设置并管理定期付款。", "Set up a transfer to send at a later date.": "设置一个未来执行的转账计划。", "Manage your repeated card transactions.": "管理周期性的银行卡交易。", "Change transfer limit": "更改转账限额", "Adjust how much you can send from your balance.": "调整从余额转出的金额上限。", "Select a date to view scheduled payments.": "选择日期查看计划支付。", "Today, Apr 14": "今天，4 月 14 日", "Auto Insurance": "汽车保险", "Rent Payment": "租金支付", "Payment Due": "待付款", "Total Due": "待付款总额", "Pay Now": "立即支付", "Pay Early": "提前支付", "Card Balance": "银行卡余额", "US$11,337.06 Available": "US$11,337.06 可用", "Q2 Dividend Income": "第二季度股息收入", "Quarterly dividend payouts across your portfolio holdings.": "投资组合持仓的季度股息分配。", "6-month price history.": "最近 6 个月的价格走势。", "Monthly Average": "月度平均", "Ticker": "股票代码", "No tickers found.": "未找到股票代码。", "Rate": "价格", "Qty": "数量", "Projected Finish": "预计完成", "80% of $30,000": "$30,000 的 80%", "Set a new milestone": "设置新里程碑", "Define your financial target and we&apos;ll help you pace your savings.": "设定财务目标，规划储蓄进度。", "Goal Name": "目标名称", "Target Amount": "目标金额", "Target Date": "目标日期", "Create Goal": "创建目标", "Choose what you want to be notified about.": "选择你希望接收的通知类型。", "Upload Artwork": "上传封面", "JPEG or PNG only": "仅支持 JPEG 或 PNG", "Minimum 3000 × 3000px": "最小尺寸 3000 × 3000px", "Explore Catalog": "探索目录", "View Catalog": "查看目录", "Set Up Payouts": "设置收款", "Syncing your accounts": "正在同步账户", "We&apos;re pulling in your latest transactions. This usually takes a few seconds.": "正在获取最新交易，通常只需几秒钟。", "Check your ISRC codes, metadata, and visual assets before going live.": "发布前检查作品编码、元数据和视觉素材。", "Listening": "正在播放", "Brightness": "亮度", "Color Temp": "色温", "Hue Color Ambient": "环境色", "Scenes": "场景", "Cooking": "烹饪", "Nightlight": "夜灯", "Focus": "专注", "Living Room": "客厅", "Whole Home": "全屋", "Battery Level": "电量", "Locked": "已锁定", "Open": "打开", "Closed": "已关闭", "Half": "半开", "Fade": "渐变", "Solar Gen": "太阳能发电", "Currently Using": "当前使用", "Dollar-Cost Averaging": "定期定额投资", "A strategy for building wealth over time.": "逐步积累资产的投资策略。", "Over time": "随着时间推移", ", this smooths out the average cost of your investments. When prices drop, your fixed amount buys more shares. When prices rise, you buy fewer. The result is a lower average cost per share compared to lump-sum investing during volatile periods.": "，固定金额投资有助于平滑平均成本：价格低时买入更多份额，价格高时买入更少份额。",
@@ -43,13 +42,18 @@ function localize(source) {
   return source
 }
 
+const icons = new Set()
+const sourceManifests = {}
+for (const implementation of ["radix", "base", "aria"]) {
+const base = path.join(root, `vendor/shadcn-ui/apps/v4/registry/bases/${implementation}`)
+const target = implementation === "radix" ? previewRoot : path.join(previewRoot, implementation)
 const files = new Set()
 function collect(relative) {
   if (files.has(relative)) return
   files.add(relative)
   const text = fs.readFileSync(path.join(base, relative), "utf8")
-  for (const [, module] of text.matchAll(/from "(@\/registry\/bases\/radix\/[^\"]+)"/g)) {
-    const next = module.replace("@/registry/bases/radix/", "")
+  for (const [, module] of text.matchAll(new RegExp(`from "(@/registry/bases/${implementation}/[^\\"]+)"`, "g"))) {
+    const next = module.replace(`@/registry/bases/${implementation}/`, "")
     const resolved = [next + ".tsx", next + ".ts"].find((p) => fs.existsSync(path.join(base, p)))
     if (!resolved) throw new Error(`Unresolved upstream import ${module}`)
     collect(resolved)
@@ -58,31 +62,34 @@ function collect(relative) {
 collect("blocks/preview/index.tsx")
 collect("blocks/preview-02/index.tsx")
 
-const icons = new Set()
 for (const file of files) {
   const destination = path.join(target, file)
   let source = fs.readFileSync(path.join(base, file), "utf8")
   for (const [, name] of source.matchAll(/tabler\s*[:=]\s*"([^"]+)"/g)) icons.add(name)
   source = source.replace(/from "([^"]+)"/g, (all, module) => {
     let mapped
-    if (module.startsWith("@/registry/bases/radix/")) mapped = module.replace("@/registry/bases/radix/", "")
+    if (module.startsWith(`@/registry/bases/${implementation}/`)) mapped = path.join(target, module.replace(`@/registry/bases/${implementation}/`, ""))
     else if (module === "@/lib/utils") mapped = "lib/utils"
     else if (module === "shadcn/icons") mapped = "icon-placeholder"
     else if (module.endsWith("/icon-placeholder")) mapped = "icon-placeholder"
     else if (module.endsWith("/search-params") || module.endsWith("/fonts") || module === "@/registry/styles") mapped = "config"
     else if (module === "react-qr-code") mapped = "demo-qr"
     else return all
-    let relative = path.relative(path.dirname(destination), path.join(target, mapped)).replaceAll("\\", "/")
+    const resolved = path.isAbsolute(mapped) ? mapped : path.join(previewRoot, mapped)
+    let relative = path.relative(path.dirname(destination), resolved).replaceAll("\\", "/")
     if (!relative.startsWith(".")) relative = "./" + relative
     return `from "${relative}"`
   })
-  source = enhanceCreatePreview(file, localize(source))
+  source = enhanceCreatePreview(file, localize(source), implementation)
   // Offscreen content-visibility gives Recharts zero-size parents in an iframe.
   // Keep the official grid dimensions, but allow charts to measure their cells.
   if (file.endsWith("/index.tsx")) source = source.replaceAll(" [content-visibility:auto]", "")
   fs.mkdirSync(path.dirname(destination), { recursive: true })
   fs.writeFileSync(destination, `// shadcn/ui MIT; pinned snapshot ${snapshot}. Adapted imports, Chinese copy, Tabler-only icons.\n` + source)
 }
+sourceManifests[implementation] = [...files].sort()
+}
+const target = previewRoot
 const tabler = await import("@tabler/icons-react")
 for (const name of icons) if (!tabler[name]) throw new Error(`Missing official Tabler glyph ${name}`)
 const iconNames = [...icons].sort()
@@ -93,5 +100,5 @@ for (const name of ["nova", "vega", "maia", "lyra", "mira", "luma", "sera", "rhe
 }
 fs.copyFileSync(path.join(root, "vendor/shadcn-ui/packages/shadcn/src/tailwind.css"), path.join(target, "tailwind.css"))
 fs.mkdirSync(path.join(root, "docs"), { recursive: true })
-fs.writeFileSync(path.join(root, "docs/create-source-manifest.json"), JSON.stringify({ snapshot, files: [...files].sort(), icons: iconNames, renderedCards: { "01": 33, "02": 31 } }, null, 2) + "\n")
-console.log(`Adapted ${files.size} source files, ${icons.size} official Tabler icons and 8 original style sheets.`)
+fs.writeFileSync(path.join(root, "docs/create-source-manifest.json"), JSON.stringify({ snapshot, files: sourceManifests.radix, sources: sourceManifests, icons: iconNames, renderedCards: { "01": 33, "02": 31 } }, null, 2) + "\n")
+console.log(`Adapted ${Object.values(sourceManifests).reduce((sum, files) => sum + files.length, 0)} source files across Radix, Base UI and React Aria, ${icons.size} official Tabler icons and 8 original style sheets.`)

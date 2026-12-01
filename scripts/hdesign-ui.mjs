@@ -21,9 +21,10 @@ const presets = {
   b2: { style: "maia", base: "stone", theme: "green", chart: "green", heading: "noto-sans-sc", font: "noto-sans-sc", radius: "compact", menu: "compact-solid", accent: "muted" },
 }
 const choices = (items, key) => Object.fromEntries(items.map(item => [item[key], true]))
-const optionValues = { style: choices(catalog.styles, "name"), base: Object.fromEntries(catalog.baseColors.map(name => [name, true])), theme: { hdesign: true, ...choices(catalog.themes, "name") }, chart: choices(catalog.themes, "name"), heading: fontFamilies, font: fontFamilies, radius: choices(catalog.radii, "value"), menu: choices(catalog.menus, "value"), accent: choices(catalog.accents, "value") }
+const optionValues = { library: { base: true, aria: true, radix: true }, style: choices(catalog.styles, "name"), base: Object.fromEntries(catalog.baseColors.map(name => [name, true])), theme: { hdesign: true, ...choices(catalog.themes, "name") }, chart: choices(catalog.themes, "name"), heading: fontFamilies, font: fontFamilies, radius: choices(catalog.radii, "value"), menu: choices(catalog.menus, "value"), accent: choices(catalog.accents, "value") }
 
 function usage() {
+  console.log('Create implementation: hdesign init --library base|aria|radix. Source add follows this saved choice unless --base is explicit.\n')
   console.log('Official sources: hdesign source add <component-or-example...|all> --base base|aria|radix [--cwd <dir>] [--overwrite]\n')
   console.log(`HDesign Medical UI CLI\n\nCommands:\n  hdesign init [--cwd <dir>] [--preset b0|b1|b2] [--theme <name>] [--base <name>] [--radius <name>] [--overwrite]\n  hdesign list\n  hdesign add <component...> [--cwd <dir>] [--overwrite]\n  hdesign upstream list\n  hdesign upstream add <component...|all> [--cwd <dir>] [--overwrite]\n\nThe init command creates source-owned tokens and configuration.\nThe add command copies editable HDesign source.\nThe upstream command copies official shadcn/ui source into src/components/ui.`)
 }
@@ -107,7 +108,7 @@ function ensureFoundation(targetRoot, overwrite = false) {
 
 function resolveTheme(preset, options) {
   if (!presets[preset]) throw new Error(`Unknown preset: ${preset}`)
-  const resolved = normalizeCreateConfig({ ...presets[preset], ...options })
+  const resolved = normalizeCreateConfig({ library: "radix", ...presets[preset], ...options })
   for (const [key, choices] of Object.entries(optionValues)) {
     if (!Object.hasOwn(choices, resolved[key])) throw new Error(`Unknown ${key}: ${resolved[key]}`)
   }
@@ -204,7 +205,7 @@ function initProject(targetRoot, preset, options, overwrite) {
   ensureFoundation(targetRoot, overwrite)
   fs.appendFileSync(path.join(targetRoot, "src/styles/tokens.css"), themeOverrides(theme))
   ensureDependencies(targetRoot, [])
-  installOfficialSource({ cwd: targetRoot, names: [], base: "base", overwrite }, ensureDependencies)
+  installOfficialSource({ cwd: targetRoot, names: [], base: theme.library, overwrite }, ensureDependencies)
   console.log(`Initialized HDesign in ${targetRoot} with preset ${preset}`)
 }
 
@@ -232,7 +233,7 @@ try {
   if (args.command === "init") {
     initProject(args.cwd, args.preset, args.options, args.overwrite)
   } else if (args.command === "source" && args.names[0] === "add" && args.names.length > 1) {
-    installOfficialSource({ cwd: args.cwd, names: args.names.slice(1), base: args.options.base ?? "base", overwrite: args.overwrite }, ensureDependencies)
+    installOfficialSource({ cwd: args.cwd, names: args.names.slice(1), base: args.options.base ?? args.options.library, overwrite: args.overwrite }, ensureDependencies)
   } else if (args.command === "list") {
     for (const item of registry.items ?? []) console.log(`${item.name}\t${item.title ?? ""}`)
   } else if (args.command === "upstream" && args.names[0] === "list") {
