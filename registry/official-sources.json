@@ -1,0 +1,2064 @@
+{
+  "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d",
+  "components": [
+    "accordion",
+    "alert",
+    "alert-dialog",
+    "aspect-ratio",
+    "attachment",
+    "avatar",
+    "badge",
+    "breadcrumb",
+    "bubble",
+    "button",
+    "button-group",
+    "calendar",
+    "card",
+    "carousel",
+    "chart",
+    "checkbox",
+    "collapsible",
+    "combobox",
+    "command",
+    "context-menu",
+    "data-table",
+    "date-picker",
+    "dialog",
+    "direction",
+    "drawer",
+    "dropdown-menu",
+    "empty",
+    "field",
+    "hover-card",
+    "input",
+    "input-group",
+    "input-otp",
+    "item",
+    "kbd",
+    "label",
+    "marker",
+    "menubar",
+    "message",
+    "message-scroller",
+    "native-select",
+    "navigation-menu",
+    "pagination",
+    "popover",
+    "progress",
+    "questionnaire",
+    "radio-group",
+    "resizable",
+    "scroll-area",
+    "select",
+    "separator",
+    "sheet",
+    "sidebar",
+    "skeleton",
+    "slider",
+    "spinner",
+    "switch",
+    "table",
+    "tabs",
+    "textarea",
+    "toast",
+    "toggle",
+    "toggle-group",
+    "tooltip",
+    "typography"
+  ],
+  "files": [
+    "base/examples/accordion-demo.tsx",
+    "base/ui/accordion.tsx",
+    "base/lib/utils.ts",
+    "base/examples/accordion-basic.tsx",
+    "base/examples/accordion-multiple.tsx",
+    "base/examples/accordion-disabled.tsx",
+    "base/examples/accordion-borders.tsx",
+    "base/examples/accordion-card.tsx",
+    "base/ui/card.tsx",
+    "base/examples/accordion-rtl.tsx",
+    "base/examples/alert-demo.tsx",
+    "base/ui/alert.tsx",
+    "base/examples/alert-basic.tsx",
+    "base/examples/alert-destructive.tsx",
+    "base/examples/alert-action.tsx",
+    "base/ui/button.tsx",
+    "base/examples/alert-colors.tsx",
+    "base/examples/alert-rtl.tsx",
+    "base/examples/alert-dialog-demo.tsx",
+    "base/ui/alert-dialog.tsx",
+    "base/examples/alert-dialog-basic.tsx",
+    "base/examples/alert-dialog-small.tsx",
+    "base/examples/alert-dialog-media.tsx",
+    "base/examples/alert-dialog-small-media.tsx",
+    "base/examples/alert-dialog-destructive.tsx",
+    "base/examples/alert-dialog-rtl.tsx",
+    "base/examples/aspect-ratio-demo.tsx",
+    "base/ui/aspect-ratio.tsx",
+    "base/examples/aspect-ratio-square.tsx",
+    "base/examples/aspect-ratio-portrait.tsx",
+    "base/examples/aspect-ratio-rtl.tsx",
+    "base/examples/attachment-demo.tsx",
+    "base/ui/attachment.tsx",
+    "base/ui/spinner.tsx",
+    "base/examples/attachment-image.tsx",
+    "base/examples/attachment-states.tsx",
+    "base/examples/attachment-sizes.tsx",
+    "base/examples/attachment-group.tsx",
+    "base/examples/attachment-trigger.tsx",
+    "base/ui/dialog.tsx",
+    "base/examples/avatar-demo.tsx",
+    "base/ui/avatar.tsx",
+    "base/examples/avatar-basic.tsx",
+    "base/examples/avatar-badge.tsx",
+    "base/examples/avatar-badge-icon.tsx",
+    "base/examples/avatar-group.tsx",
+    "base/examples/avatar-group-count.tsx",
+    "base/examples/avatar-group-count-icon.tsx",
+    "base/examples/avatar-size.tsx",
+    "base/examples/avatar-dropdown.tsx",
+    "base/ui/dropdown-menu.tsx",
+    "base/examples/avatar-rtl.tsx",
+    "base/examples/badge-demo.tsx",
+    "base/ui/badge.tsx",
+    "base/examples/badge-variants.tsx",
+    "base/examples/badge-icon.tsx",
+    "base/examples/badge-spinner.tsx",
+    "base/examples/badge-link.tsx",
+    "base/examples/badge-colors.tsx",
+    "base/examples/badge-rtl.tsx",
+    "base/examples/breadcrumb-demo.tsx",
+    "base/ui/breadcrumb.tsx",
+    "base/examples/breadcrumb-basic.tsx",
+    "base/examples/breadcrumb-separator.tsx",
+    "base/examples/breadcrumb-dropdown.tsx",
+    "base/examples/breadcrumb-ellipsis.tsx",
+    "base/examples/breadcrumb-link.tsx",
+    "base/examples/breadcrumb-rtl.tsx",
+    "base/examples/bubble-demo.tsx",
+    "base/ui/bubble.tsx",
+    "base/examples/bubble-variants.tsx",
+    "base/app-components/markdown.tsx",
+    "base/examples/bubble-alignment.tsx",
+    "base/examples/bubble-group-demo.tsx",
+    "base/examples/bubble-link-button.tsx",
+    "base/examples/bubble-reactions.tsx",
+    "base/examples/bubble-collapsible.tsx",
+    "base/ui/collapsible.tsx",
+    "base/examples/bubble-tooltip.tsx",
+    "base/ui/tooltip.tsx",
+    "base/examples/bubble-popover.tsx",
+    "base/ui/popover.tsx",
+    "base/examples/button-demo.tsx",
+    "base/examples/button-size.tsx",
+    "base/examples/button-default.tsx",
+    "base/examples/button-outline.tsx",
+    "base/examples/button-secondary.tsx",
+    "base/examples/button-ghost.tsx",
+    "base/examples/button-destructive.tsx",
+    "base/examples/button-link.tsx",
+    "base/examples/button-icon.tsx",
+    "base/examples/button-with-icon.tsx",
+    "base/examples/button-rounded.tsx",
+    "base/examples/button-spinner.tsx",
+    "base/examples/button-group-demo.tsx",
+    "base/ui/button-group.tsx",
+    "base/ui/separator.tsx",
+    "base/examples/button-render.tsx",
+    "base/examples/button-rtl.tsx",
+    "base/examples/button-group-orientation.tsx",
+    "base/examples/button-group-size.tsx",
+    "base/examples/button-group-nested.tsx",
+    "base/ui/input.tsx",
+    "base/ui/input-group.tsx",
+    "base/ui/textarea.tsx",
+    "base/examples/button-group-separator.tsx",
+    "base/examples/button-group-split.tsx",
+    "base/examples/button-group-input.tsx",
+    "base/examples/button-group-input-group.tsx",
+    "base/examples/button-group-dropdown.tsx",
+    "base/examples/button-group-select.tsx",
+    "base/ui/select.tsx",
+    "base/examples/button-group-popover.tsx",
+    "base/ui/field.tsx",
+    "base/ui/label.tsx",
+    "base/examples/button-group-rtl.tsx",
+    "base/examples/calendar-demo.tsx",
+    "base/ui/calendar.tsx",
+    "base/examples/calendar-hijri.tsx",
+    "base/examples/calendar-basic.tsx",
+    "base/examples/calendar-range.tsx",
+    "base/examples/calendar-caption.tsx",
+    "base/examples/calendar-presets.tsx",
+    "base/examples/calendar-time.tsx",
+    "base/examples/calendar-booked-dates.tsx",
+    "base/examples/calendar-custom-days.tsx",
+    "base/examples/calendar-week-numbers.tsx",
+    "base/examples/calendar-rtl.tsx",
+    "base/examples/card-demo.tsx",
+    "base/examples/card-small.tsx",
+    "base/examples/card-spacing.tsx",
+    "base/ui/toggle-group.tsx",
+    "base/ui/toggle.tsx",
+    "base/examples/card-edge-to-edge.tsx",
+    "base/examples/card-image.tsx",
+    "base/examples/card-rtl.tsx",
+    "base/examples/carousel-demo.tsx",
+    "base/ui/carousel.tsx",
+    "base/examples/carousel-size.tsx",
+    "base/examples/carousel-spacing.tsx",
+    "base/examples/carousel-orientation.tsx",
+    "base/examples/carousel-api.tsx",
+    "base/examples/carousel-plugin.tsx",
+    "base/examples/carousel-rtl.tsx",
+    "base/examples/chart-demo.tsx",
+    "base/ui/chart.tsx",
+    "base/examples/chart-example.tsx",
+    "base/examples/chart-example-grid.tsx",
+    "base/examples/chart-example-axis.tsx",
+    "base/examples/chart-example-tooltip.tsx",
+    "base/examples/chart-example-legend.tsx",
+    "base/examples/chart-tooltip.tsx",
+    "base/examples/chart-rtl.tsx",
+    "base/examples/checkbox-demo.tsx",
+    "base/ui/checkbox.tsx",
+    "base/examples/checkbox-invalid.tsx",
+    "base/examples/checkbox-basic.tsx",
+    "base/examples/checkbox-description.tsx",
+    "base/examples/checkbox-disabled.tsx",
+    "base/examples/checkbox-group.tsx",
+    "base/examples/checkbox-table.tsx",
+    "base/ui/table.tsx",
+    "base/examples/checkbox-rtl.tsx",
+    "base/examples/collapsible-demo.tsx",
+    "base/examples/collapsible-basic.tsx",
+    "base/examples/collapsible-settings.tsx",
+    "base/examples/collapsible-file-tree.tsx",
+    "base/ui/tabs.tsx",
+    "base/examples/collapsible-rtl.tsx",
+    "base/examples/combobox-demo.tsx",
+    "base/ui/combobox.tsx",
+    "base/examples/combobox-basic.tsx",
+    "base/examples/combobox-multiple.tsx",
+    "base/examples/combobox-clear.tsx",
+    "base/examples/combobox-groups.tsx",
+    "base/examples/combobox-custom.tsx",
+    "base/ui/item.tsx",
+    "base/examples/combobox-invalid.tsx",
+    "base/examples/combobox-disabled.tsx",
+    "base/examples/combobox-auto-highlight.tsx",
+    "base/examples/combobox-popup.tsx",
+    "base/examples/combobox-input-group.tsx",
+    "base/examples/combobox-rtl.tsx",
+    "base/examples/command-demo.tsx",
+    "base/ui/command.tsx",
+    "base/examples/command-basic.tsx",
+    "base/examples/command-shortcuts.tsx",
+    "base/examples/command-groups.tsx",
+    "base/examples/command-scrollable.tsx",
+    "base/examples/command-rtl.tsx",
+    "base/examples/context-menu-demo.tsx",
+    "base/ui/context-menu.tsx",
+    "base/examples/context-menu-basic.tsx",
+    "base/examples/context-menu-submenu.tsx",
+    "base/examples/context-menu-shortcuts.tsx",
+    "base/examples/context-menu-groups.tsx",
+    "base/examples/context-menu-icons.tsx",
+    "base/examples/context-menu-checkboxes.tsx",
+    "base/examples/context-menu-radio.tsx",
+    "base/examples/context-menu-destructive.tsx",
+    "base/examples/context-menu-sides.tsx",
+    "base/examples/context-menu-rtl.tsx",
+    "base/examples/data-table-demo.tsx",
+    "base/examples/data-table-rtl.tsx",
+    "base/examples/date-picker-demo.tsx",
+    "base/examples/date-picker-basic.tsx",
+    "base/examples/date-picker-range.tsx",
+    "base/examples/date-picker-dob.tsx",
+    "base/examples/date-picker-input.tsx",
+    "base/examples/date-picker-time.tsx",
+    "base/examples/date-picker-natural-language.tsx",
+    "base/examples/date-picker-rtl.tsx",
+    "base/examples/dialog-demo.tsx",
+    "base/examples/dialog-close-button.tsx",
+    "base/examples/dialog-no-close-button.tsx",
+    "base/examples/dialog-sticky-footer.tsx",
+    "base/examples/dialog-scrollable-content.tsx",
+    "base/examples/dialog-rtl.tsx",
+    "base/ui/direction.tsx",
+    "base/examples/drawer-demo.tsx",
+    "base/app-hooks/use-mobile.ts",
+    "base/ui/drawer.tsx",
+    "base/ui/radio-group.tsx",
+    "base/examples/drawer-sides.tsx",
+    "base/examples/drawer-swipe-handle.tsx",
+    "base/examples/drawer-nested.tsx",
+    "base/examples/drawer-non-modal.tsx",
+    "base/examples/drawer-snap-points.tsx",
+    "base/examples/drawer-dialog.tsx",
+    "base/app-hooks/use-media-query.tsx",
+    "base/examples/dropdown-menu-demo.tsx",
+    "base/examples/dropdown-menu-basic.tsx",
+    "base/examples/dropdown-menu-submenu.tsx",
+    "base/examples/dropdown-menu-shortcuts.tsx",
+    "base/examples/dropdown-menu-icons.tsx",
+    "base/examples/dropdown-menu-checkboxes.tsx",
+    "base/examples/dropdown-menu-checkboxes-icons.tsx",
+    "base/examples/dropdown-menu-radio-group.tsx",
+    "base/examples/dropdown-menu-radio-icons.tsx",
+    "base/examples/dropdown-menu-destructive.tsx",
+    "base/examples/dropdown-menu-avatar.tsx",
+    "base/examples/dropdown-menu-complex.tsx",
+    "base/examples/dropdown-menu-rtl.tsx",
+    "base/examples/empty-demo.tsx",
+    "base/ui/empty.tsx",
+    "base/examples/empty-outline.tsx",
+    "base/examples/empty-background.tsx",
+    "base/examples/empty-avatar.tsx",
+    "base/examples/empty-avatar-group.tsx",
+    "base/examples/empty-input-group.tsx",
+    "base/ui/kbd.tsx",
+    "base/examples/empty-rtl.tsx",
+    "base/examples/field-demo.tsx",
+    "base/examples/field-input.tsx",
+    "base/examples/field-textarea.tsx",
+    "base/examples/field-select.tsx",
+    "base/examples/field-slider.tsx",
+    "base/ui/slider.tsx",
+    "base/examples/field-fieldset.tsx",
+    "base/examples/field-checkbox.tsx",
+    "base/examples/field-radio.tsx",
+    "base/examples/field-switch.tsx",
+    "base/ui/switch.tsx",
+    "base/examples/field-choice-card.tsx",
+    "base/examples/field-group.tsx",
+    "base/examples/field-rtl.tsx",
+    "base/examples/field-responsive.tsx",
+    "base/examples/hover-card-demo.tsx",
+    "base/ui/hover-card.tsx",
+    "base/examples/hover-card-sides.tsx",
+    "base/examples/hover-card-rtl.tsx",
+    "base/examples/input-demo.tsx",
+    "base/examples/input-basic.tsx",
+    "base/examples/input-field.tsx",
+    "base/examples/input-fieldgroup.tsx",
+    "base/examples/input-disabled.tsx",
+    "base/examples/input-invalid.tsx",
+    "base/examples/input-file.tsx",
+    "base/examples/input-inline.tsx",
+    "base/examples/input-grid.tsx",
+    "base/examples/input-required.tsx",
+    "base/examples/input-badge.tsx",
+    "base/examples/input-input-group.tsx",
+    "base/examples/input-button-group.tsx",
+    "base/examples/input-form.tsx",
+    "base/examples/input-rtl.tsx",
+    "base/examples/input-group-demo.tsx",
+    "base/examples/input-group-inline-start.tsx",
+    "base/examples/input-group-inline-end.tsx",
+    "base/examples/input-group-block-start.tsx",
+    "base/examples/input-group-block-end.tsx",
+    "base/examples/input-group-icon.tsx",
+    "base/examples/input-group-text.tsx",
+    "base/examples/input-group-button.tsx",
+    "base/app-hooks/use-copy-to-clipboard.ts",
+    "base/examples/input-group-kbd.tsx",
+    "base/examples/input-group-dropdown.tsx",
+    "base/examples/input-group-spinner.tsx",
+    "base/examples/input-group-textarea.tsx",
+    "base/examples/input-group-custom.tsx",
+    "base/examples/input-group-rtl.tsx",
+    "base/examples/input-otp-demo.tsx",
+    "base/ui/input-otp.tsx",
+    "base/examples/input-otp-pattern.tsx",
+    "base/examples/input-otp-separator.tsx",
+    "base/examples/input-otp-disabled.tsx",
+    "base/examples/input-otp-controlled.tsx",
+    "base/examples/input-otp-invalid.tsx",
+    "base/examples/input-otp-four-digits.tsx",
+    "base/examples/input-otp-alphanumeric.tsx",
+    "base/examples/input-otp-form.tsx",
+    "base/examples/input-otp-rtl.tsx",
+    "base/examples/item-demo.tsx",
+    "base/examples/item-variant.tsx",
+    "base/examples/item-size.tsx",
+    "base/examples/item-icon.tsx",
+    "base/examples/item-avatar.tsx",
+    "base/examples/item-image.tsx",
+    "base/examples/item-group.tsx",
+    "base/examples/item-header.tsx",
+    "base/examples/item-link.tsx",
+    "base/examples/item-dropdown.tsx",
+    "base/examples/item-rtl.tsx",
+    "base/examples/kbd-demo.tsx",
+    "base/examples/kbd-group.tsx",
+    "base/examples/kbd-button.tsx",
+    "base/examples/kbd-tooltip.tsx",
+    "base/examples/kbd-input-group.tsx",
+    "base/examples/kbd-rtl.tsx",
+    "base/examples/label-demo.tsx",
+    "base/examples/label-rtl.tsx",
+    "base/examples/marker-demo.tsx",
+    "base/ui/marker.tsx",
+    "base/examples/marker-variants.tsx",
+    "base/examples/marker-status.tsx",
+    "base/examples/marker-shimmer.tsx",
+    "base/examples/marker-separator.tsx",
+    "base/examples/marker-border.tsx",
+    "base/examples/marker-icon.tsx",
+    "base/examples/marker-link-button.tsx",
+    "base/examples/menubar-demo.tsx",
+    "base/ui/menubar.tsx",
+    "base/examples/menubar-checkbox.tsx",
+    "base/examples/menubar-radio.tsx",
+    "base/examples/menubar-submenu.tsx",
+    "base/examples/menubar-icons.tsx",
+    "base/examples/menubar-rtl.tsx",
+    "base/examples/message-demo.tsx",
+    "base/ui/message.tsx",
+    "base/examples/message-avatar.tsx",
+    "base/examples/message-group.tsx",
+    "base/examples/message-header-footer.tsx",
+    "base/examples/message-actions.tsx",
+    "base/examples/message-attachment.tsx",
+    "base/examples/message-scroller-demo.tsx",
+    "base/lib/ai.ts",
+    "base/app-components/message-animated.tsx",
+    "base/lib/message-animations.ts",
+    "base/ui/message-scroller.tsx",
+    "base/examples/message-scroller-anchoring.tsx",
+    "base/examples/message-scroller-group-chat.tsx",
+    "base/examples/message-scroller-previous-context.tsx",
+    "base/examples/message-scroller-streaming.tsx",
+    "base/examples/message-scroller-opening-position.tsx",
+    "base/examples/message-scroller-load-history.tsx",
+    "base/examples/message-scroller-animation.tsx",
+    "base/examples/message-scroller-commands.tsx",
+    "base/examples/message-scroller-visibility.tsx",
+    "base/examples/message-scroller-scrollable.tsx",
+    "base/examples/native-select-demo.tsx",
+    "base/ui/native-select.tsx",
+    "base/examples/native-select-groups.tsx",
+    "base/examples/native-select-disabled.tsx",
+    "base/examples/native-select-invalid.tsx",
+    "base/examples/native-select-rtl.tsx",
+    "base/examples/navigation-menu-demo.tsx",
+    "base/ui/navigation-menu.tsx",
+    "base/examples/navigation-menu-rtl.tsx",
+    "base/examples/pagination-demo.tsx",
+    "base/ui/pagination.tsx",
+    "base/examples/pagination-simple.tsx",
+    "base/examples/pagination-icons-only.tsx",
+    "base/examples/pagination-rtl.tsx",
+    "base/examples/popover-demo.tsx",
+    "base/examples/popover-basic.tsx",
+    "base/examples/popover-alignments.tsx",
+    "base/examples/popover-form.tsx",
+    "base/examples/popover-rtl.tsx",
+    "base/examples/progress-demo.tsx",
+    "base/ui/progress.tsx",
+    "base/examples/progress-label.tsx",
+    "base/examples/progress-controlled.tsx",
+    "base/examples/progress-rtl.tsx",
+    "base/examples/questionnaire-demo.tsx",
+    "base/ui/questionnaire.tsx",
+    "base/examples/questionnaire-multiple.tsx",
+    "base/examples/questionnaire-freeform.tsx",
+    "base/examples/questionnaire-skip.tsx",
+    "base/examples/questionnaire-shortcuts.tsx",
+    "base/examples/questionnaire-validation.tsx",
+    "base/examples/questionnaire-controlled.tsx",
+    "base/examples/questionnaire-resume.tsx",
+    "base/examples/questionnaire-conditional.tsx",
+    "base/examples/questionnaire-navigation-state.tsx",
+    "base/examples/questionnaire-progress.tsx",
+    "base/examples/questionnaire-animated.tsx",
+    "base/examples/questionnaire-card.tsx",
+    "base/examples/questionnaire-dialog.tsx",
+    "base/examples/radio-group-demo.tsx",
+    "base/examples/radio-group-description.tsx",
+    "base/examples/radio-group-choice-card.tsx",
+    "base/examples/radio-group-fieldset.tsx",
+    "base/examples/radio-group-disabled.tsx",
+    "base/examples/radio-group-invalid.tsx",
+    "base/examples/radio-group-rtl.tsx",
+    "base/examples/resizable-demo.tsx",
+    "base/ui/resizable.tsx",
+    "base/examples/resizable-vertical.tsx",
+    "base/examples/resizable-handle.tsx",
+    "base/examples/resizable-rtl.tsx",
+    "base/examples/scroll-area-demo.tsx",
+    "base/ui/scroll-area.tsx",
+    "base/examples/scroll-area-horizontal-demo.tsx",
+    "base/examples/scroll-area-rtl.tsx",
+    "base/examples/select-demo.tsx",
+    "base/examples/select-align-item.tsx",
+    "base/examples/select-groups.tsx",
+    "base/examples/select-scrollable.tsx",
+    "base/examples/select-disabled.tsx",
+    "base/examples/select-invalid.tsx",
+    "base/examples/select-rtl.tsx",
+    "base/examples/separator-demo.tsx",
+    "base/examples/separator-vertical.tsx",
+    "base/examples/separator-menu.tsx",
+    "base/examples/separator-list.tsx",
+    "base/examples/separator-rtl.tsx",
+    "base/examples/sheet-demo.tsx",
+    "base/ui/sheet.tsx",
+    "base/examples/sheet-side.tsx",
+    "base/examples/sheet-no-close-button.tsx",
+    "base/examples/sheet-rtl.tsx",
+    "base/examples/sidebar-demo.tsx",
+    "base/ui/sidebar.tsx",
+    "base/hooks/use-mobile.ts",
+    "base/ui/skeleton.tsx",
+    "base/examples/skeleton-demo.tsx",
+    "base/examples/skeleton-avatar.tsx",
+    "base/examples/skeleton-card.tsx",
+    "base/examples/skeleton-text.tsx",
+    "base/examples/skeleton-form.tsx",
+    "base/examples/skeleton-table.tsx",
+    "base/examples/skeleton-rtl.tsx",
+    "base/examples/slider-demo.tsx",
+    "base/examples/slider-range.tsx",
+    "base/examples/slider-multiple.tsx",
+    "base/examples/slider-vertical.tsx",
+    "base/examples/slider-controlled.tsx",
+    "base/examples/slider-disabled.tsx",
+    "base/examples/slider-rtl.tsx",
+    "base/examples/spinner-demo.tsx",
+    "base/examples/spinner-custom.tsx",
+    "base/examples/spinner-size.tsx",
+    "base/examples/spinner-button.tsx",
+    "base/examples/spinner-badge.tsx",
+    "base/examples/spinner-input-group.tsx",
+    "base/examples/spinner-empty.tsx",
+    "base/examples/spinner-rtl.tsx",
+    "base/examples/switch-demo.tsx",
+    "base/examples/switch-description.tsx",
+    "base/examples/switch-choice-card.tsx",
+    "base/examples/switch-disabled.tsx",
+    "base/examples/switch-invalid.tsx",
+    "base/examples/switch-sizes.tsx",
+    "base/examples/switch-rtl.tsx",
+    "base/examples/table-demo.tsx",
+    "base/examples/table-footer.tsx",
+    "base/examples/table-actions.tsx",
+    "base/examples/table-rtl.tsx",
+    "base/examples/tabs-demo.tsx",
+    "base/examples/tabs-line.tsx",
+    "base/examples/tabs-vertical.tsx",
+    "base/examples/tabs-disabled.tsx",
+    "base/examples/tabs-icons.tsx",
+    "base/examples/tabs-rtl.tsx",
+    "base/examples/textarea-demo.tsx",
+    "base/examples/textarea-field.tsx",
+    "base/examples/textarea-disabled.tsx",
+    "base/examples/textarea-invalid.tsx",
+    "base/examples/textarea-button.tsx",
+    "base/examples/textarea-rtl.tsx",
+    "base/examples/toast-demo.tsx",
+    "base/ui/toast.tsx",
+    "base/examples/toast-types.tsx",
+    "base/examples/toast-promise.tsx",
+    "base/examples/toggle-demo.tsx",
+    "base/examples/toggle-outline.tsx",
+    "base/examples/toggle-text.tsx",
+    "base/examples/toggle-sizes.tsx",
+    "base/examples/toggle-disabled.tsx",
+    "base/examples/toggle-rtl.tsx",
+    "base/examples/toggle-group-demo.tsx",
+    "base/examples/toggle-group-outline.tsx",
+    "base/examples/toggle-group-sizes.tsx",
+    "base/examples/toggle-group-spacing.tsx",
+    "base/examples/toggle-group-vertical.tsx",
+    "base/examples/toggle-group-disabled.tsx",
+    "base/examples/toggle-group-font-weight-selector.tsx",
+    "base/examples/toggle-group-rtl.tsx",
+    "base/examples/tooltip-demo.tsx",
+    "base/examples/tooltip-sides.tsx",
+    "base/examples/tooltip-keyboard.tsx",
+    "base/examples/tooltip-disabled.tsx",
+    "base/examples/tooltip-rtl.tsx",
+    "base/examples/typography-demo.tsx",
+    "base/examples/typography-h1.tsx",
+    "base/examples/typography-h2.tsx",
+    "base/examples/typography-h3.tsx",
+    "base/examples/typography-h4.tsx",
+    "base/examples/typography-p.tsx",
+    "base/examples/typography-blockquote.tsx",
+    "base/examples/typography-table.tsx",
+    "base/examples/typography-list.tsx",
+    "base/examples/typography-inline-code.tsx",
+    "base/examples/typography-lead.tsx",
+    "base/examples/typography-large.tsx",
+    "base/examples/typography-small.tsx",
+    "base/examples/typography-muted.tsx",
+    "base/examples/typography-rtl.tsx",
+    "radix/examples/accordion-demo.tsx",
+    "radix/ui/accordion.tsx",
+    "radix/lib/utils.ts",
+    "radix/examples/accordion-basic.tsx",
+    "radix/examples/accordion-multiple.tsx",
+    "radix/examples/accordion-disabled.tsx",
+    "radix/examples/accordion-borders.tsx",
+    "radix/examples/accordion-card.tsx",
+    "radix/ui/card.tsx",
+    "radix/examples/accordion-rtl.tsx",
+    "radix/examples/alert-demo.tsx",
+    "radix/ui/alert.tsx",
+    "radix/examples/alert-basic.tsx",
+    "radix/examples/alert-destructive.tsx",
+    "radix/examples/alert-action.tsx",
+    "radix/ui/button.tsx",
+    "radix/examples/alert-colors.tsx",
+    "radix/examples/alert-rtl.tsx",
+    "radix/examples/alert-dialog-demo.tsx",
+    "radix/ui/alert-dialog.tsx",
+    "radix/examples/alert-dialog-basic.tsx",
+    "radix/examples/alert-dialog-small.tsx",
+    "radix/examples/alert-dialog-media.tsx",
+    "radix/examples/alert-dialog-small-media.tsx",
+    "radix/examples/alert-dialog-destructive.tsx",
+    "radix/examples/alert-dialog-rtl.tsx",
+    "radix/examples/aspect-ratio-demo.tsx",
+    "radix/ui/aspect-ratio.tsx",
+    "radix/examples/aspect-ratio-square.tsx",
+    "radix/examples/aspect-ratio-portrait.tsx",
+    "radix/examples/aspect-ratio-rtl.tsx",
+    "radix/examples/attachment-demo.tsx",
+    "radix/ui/attachment.tsx",
+    "radix/ui/spinner.tsx",
+    "radix/examples/attachment-image.tsx",
+    "radix/examples/attachment-states.tsx",
+    "radix/examples/attachment-sizes.tsx",
+    "radix/examples/attachment-group.tsx",
+    "radix/examples/attachment-trigger.tsx",
+    "radix/ui/dialog.tsx",
+    "radix/examples/avatar-demo.tsx",
+    "radix/ui/avatar.tsx",
+    "radix/examples/avatar-basic.tsx",
+    "radix/examples/avatar-badge.tsx",
+    "radix/examples/avatar-badge-icon.tsx",
+    "radix/examples/avatar-group.tsx",
+    "radix/examples/avatar-group-count.tsx",
+    "radix/examples/avatar-group-count-icon.tsx",
+    "radix/examples/avatar-size.tsx",
+    "radix/examples/avatar-dropdown.tsx",
+    "radix/ui/dropdown-menu.tsx",
+    "radix/examples/avatar-rtl.tsx",
+    "radix/examples/badge-demo.tsx",
+    "radix/ui/badge.tsx",
+    "radix/examples/badge-variants.tsx",
+    "radix/examples/badge-icon.tsx",
+    "radix/examples/badge-spinner.tsx",
+    "radix/examples/badge-link.tsx",
+    "radix/examples/badge-colors.tsx",
+    "radix/examples/badge-rtl.tsx",
+    "radix/examples/breadcrumb-demo.tsx",
+    "radix/ui/breadcrumb.tsx",
+    "radix/examples/breadcrumb-basic.tsx",
+    "radix/examples/breadcrumb-separator.tsx",
+    "radix/examples/breadcrumb-dropdown.tsx",
+    "radix/examples/breadcrumb-ellipsis.tsx",
+    "radix/examples/breadcrumb-link.tsx",
+    "radix/examples/breadcrumb-rtl.tsx",
+    "radix/examples/bubble-demo.tsx",
+    "radix/ui/bubble.tsx",
+    "radix/examples/bubble-variants.tsx",
+    "radix/app-components/markdown.tsx",
+    "radix/examples/bubble-alignment.tsx",
+    "radix/examples/bubble-group-demo.tsx",
+    "radix/examples/bubble-link-button.tsx",
+    "radix/examples/bubble-reactions.tsx",
+    "radix/examples/bubble-collapsible.tsx",
+    "radix/ui/collapsible.tsx",
+    "radix/examples/bubble-tooltip.tsx",
+    "radix/ui/tooltip.tsx",
+    "radix/examples/bubble-popover.tsx",
+    "radix/ui/popover.tsx",
+    "radix/examples/button-demo.tsx",
+    "radix/examples/button-size.tsx",
+    "radix/examples/button-default.tsx",
+    "radix/examples/button-outline.tsx",
+    "radix/examples/button-secondary.tsx",
+    "radix/examples/button-ghost.tsx",
+    "radix/examples/button-destructive.tsx",
+    "radix/examples/button-link.tsx",
+    "radix/examples/button-icon.tsx",
+    "radix/examples/button-with-icon.tsx",
+    "radix/examples/button-rounded.tsx",
+    "radix/examples/button-spinner.tsx",
+    "radix/examples/button-group-demo.tsx",
+    "radix/ui/button-group.tsx",
+    "radix/ui/separator.tsx",
+    "radix/examples/button-aschild.tsx",
+    "radix/examples/button-rtl.tsx",
+    "radix/examples/button-group-orientation.tsx",
+    "radix/examples/button-group-size.tsx",
+    "radix/examples/button-group-nested.tsx",
+    "radix/ui/input.tsx",
+    "radix/ui/input-group.tsx",
+    "radix/ui/textarea.tsx",
+    "radix/examples/button-group-separator.tsx",
+    "radix/examples/button-group-split.tsx",
+    "radix/examples/button-group-input.tsx",
+    "radix/examples/button-group-input-group.tsx",
+    "radix/examples/button-group-dropdown.tsx",
+    "radix/examples/button-group-select.tsx",
+    "radix/ui/select.tsx",
+    "radix/examples/button-group-popover.tsx",
+    "radix/ui/field.tsx",
+    "radix/ui/label.tsx",
+    "radix/examples/button-group-rtl.tsx",
+    "radix/examples/calendar-demo.tsx",
+    "radix/ui/calendar.tsx",
+    "radix/examples/calendar-hijri.tsx",
+    "radix/examples/calendar-basic.tsx",
+    "radix/examples/calendar-range.tsx",
+    "radix/examples/calendar-caption.tsx",
+    "radix/examples/calendar-presets.tsx",
+    "radix/examples/calendar-time.tsx",
+    "radix/examples/calendar-booked-dates.tsx",
+    "radix/examples/calendar-custom-days.tsx",
+    "radix/examples/calendar-week-numbers.tsx",
+    "radix/examples/calendar-rtl.tsx",
+    "radix/examples/card-demo.tsx",
+    "radix/examples/card-small.tsx",
+    "radix/examples/card-spacing.tsx",
+    "radix/ui/toggle-group.tsx",
+    "radix/ui/toggle.tsx",
+    "radix/examples/card-edge-to-edge.tsx",
+    "radix/examples/card-image.tsx",
+    "radix/examples/card-rtl.tsx",
+    "radix/examples/carousel-demo.tsx",
+    "radix/ui/carousel.tsx",
+    "radix/examples/carousel-size.tsx",
+    "radix/examples/carousel-spacing.tsx",
+    "radix/examples/carousel-orientation.tsx",
+    "radix/examples/carousel-api.tsx",
+    "radix/examples/carousel-plugin.tsx",
+    "radix/examples/carousel-rtl.tsx",
+    "radix/examples/chart-demo.tsx",
+    "radix/ui/chart.tsx",
+    "radix/examples/chart-example.tsx",
+    "radix/examples/chart-example-grid.tsx",
+    "radix/examples/chart-example-axis.tsx",
+    "radix/examples/chart-example-tooltip.tsx",
+    "radix/examples/chart-example-legend.tsx",
+    "radix/examples/chart-tooltip.tsx",
+    "radix/examples/chart-rtl.tsx",
+    "radix/examples/checkbox-demo.tsx",
+    "radix/ui/checkbox.tsx",
+    "radix/examples/checkbox-invalid.tsx",
+    "radix/examples/checkbox-basic.tsx",
+    "radix/examples/checkbox-description.tsx",
+    "radix/examples/checkbox-disabled.tsx",
+    "radix/examples/checkbox-group.tsx",
+    "radix/examples/checkbox-table.tsx",
+    "radix/ui/table.tsx",
+    "radix/examples/checkbox-rtl.tsx",
+    "radix/examples/collapsible-demo.tsx",
+    "radix/examples/collapsible-basic.tsx",
+    "radix/examples/collapsible-settings.tsx",
+    "radix/examples/collapsible-file-tree.tsx",
+    "radix/ui/tabs.tsx",
+    "radix/examples/collapsible-rtl.tsx",
+    "radix/examples/combobox-demo.tsx",
+    "radix/ui/combobox.tsx",
+    "radix/examples/combobox-basic.tsx",
+    "radix/examples/combobox-multiple.tsx",
+    "radix/examples/combobox-clear.tsx",
+    "radix/examples/combobox-groups.tsx",
+    "radix/examples/combobox-custom.tsx",
+    "radix/ui/item.tsx",
+    "radix/examples/combobox-invalid.tsx",
+    "radix/examples/combobox-disabled.tsx",
+    "radix/examples/combobox-auto-highlight.tsx",
+    "radix/examples/combobox-popup.tsx",
+    "radix/examples/combobox-input-group.tsx",
+    "radix/examples/combobox-rtl.tsx",
+    "radix/examples/command-demo.tsx",
+    "radix/ui/command.tsx",
+    "radix/examples/command-basic.tsx",
+    "radix/examples/command-shortcuts.tsx",
+    "radix/examples/command-groups.tsx",
+    "radix/examples/command-scrollable.tsx",
+    "radix/examples/command-rtl.tsx",
+    "radix/examples/context-menu-demo.tsx",
+    "radix/ui/context-menu.tsx",
+    "radix/examples/context-menu-basic.tsx",
+    "radix/examples/context-menu-submenu.tsx",
+    "radix/examples/context-menu-shortcuts.tsx",
+    "radix/examples/context-menu-groups.tsx",
+    "radix/examples/context-menu-icons.tsx",
+    "radix/examples/context-menu-checkboxes.tsx",
+    "radix/examples/context-menu-radio.tsx",
+    "radix/examples/context-menu-destructive.tsx",
+    "radix/examples/context-menu-rtl.tsx",
+    "radix/examples/data-table-demo.tsx",
+    "radix/examples/data-table-rtl.tsx",
+    "radix/examples/date-picker-demo.tsx",
+    "radix/examples/date-picker-basic.tsx",
+    "radix/examples/date-picker-range.tsx",
+    "radix/examples/date-picker-dob.tsx",
+    "radix/examples/date-picker-input.tsx",
+    "radix/examples/date-picker-time.tsx",
+    "radix/examples/date-picker-natural-language.tsx",
+    "radix/examples/date-picker-rtl.tsx",
+    "radix/examples/dialog-demo.tsx",
+    "radix/examples/dialog-close-button.tsx",
+    "radix/examples/dialog-no-close-button.tsx",
+    "radix/examples/dialog-sticky-footer.tsx",
+    "radix/examples/dialog-scrollable-content.tsx",
+    "radix/examples/dialog-rtl.tsx",
+    "radix/ui/direction.tsx",
+    "radix/examples/drawer-demo.tsx",
+    "radix/ui/drawer.tsx",
+    "radix/examples/drawer-scrollable-content.tsx",
+    "radix/examples/drawer-sides.tsx",
+    "radix/examples/drawer-dialog.tsx",
+    "radix/app-hooks/use-media-query.tsx",
+    "radix/examples/drawer-rtl.tsx",
+    "radix/examples/dropdown-menu-demo.tsx",
+    "radix/examples/dropdown-menu-basic.tsx",
+    "radix/examples/dropdown-menu-submenu.tsx",
+    "radix/examples/dropdown-menu-shortcuts.tsx",
+    "radix/examples/dropdown-menu-icons.tsx",
+    "radix/examples/dropdown-menu-checkboxes.tsx",
+    "radix/examples/dropdown-menu-checkboxes-icons.tsx",
+    "radix/examples/dropdown-menu-radio-group.tsx",
+    "radix/examples/dropdown-menu-radio-icons.tsx",
+    "radix/examples/dropdown-menu-destructive.tsx",
+    "radix/examples/dropdown-menu-avatar.tsx",
+    "radix/examples/dropdown-menu-complex.tsx",
+    "radix/examples/dropdown-menu-rtl.tsx",
+    "radix/examples/empty-demo.tsx",
+    "radix/ui/empty.tsx",
+    "radix/examples/empty-outline.tsx",
+    "radix/examples/empty-background.tsx",
+    "radix/examples/empty-avatar.tsx",
+    "radix/examples/empty-avatar-group.tsx",
+    "radix/examples/empty-input-group.tsx",
+    "radix/ui/kbd.tsx",
+    "radix/examples/empty-rtl.tsx",
+    "radix/examples/field-demo.tsx",
+    "radix/examples/field-input.tsx",
+    "radix/examples/field-textarea.tsx",
+    "radix/examples/field-select.tsx",
+    "radix/examples/field-slider.tsx",
+    "radix/ui/slider.tsx",
+    "radix/examples/field-fieldset.tsx",
+    "radix/examples/field-checkbox.tsx",
+    "radix/examples/field-radio.tsx",
+    "radix/ui/radio-group.tsx",
+    "radix/examples/field-switch.tsx",
+    "radix/ui/switch.tsx",
+    "radix/examples/field-choice-card.tsx",
+    "radix/examples/field-group.tsx",
+    "radix/examples/field-rtl.tsx",
+    "radix/examples/field-responsive.tsx",
+    "radix/examples/hover-card-demo.tsx",
+    "radix/ui/hover-card.tsx",
+    "radix/examples/hover-card-sides.tsx",
+    "radix/examples/hover-card-rtl.tsx",
+    "radix/examples/input-demo.tsx",
+    "radix/examples/input-basic.tsx",
+    "radix/examples/input-field.tsx",
+    "radix/examples/input-fieldgroup.tsx",
+    "radix/examples/input-disabled.tsx",
+    "radix/examples/input-invalid.tsx",
+    "radix/examples/input-file.tsx",
+    "radix/examples/input-inline.tsx",
+    "radix/examples/input-grid.tsx",
+    "radix/examples/input-required.tsx",
+    "radix/examples/input-badge.tsx",
+    "radix/examples/input-input-group.tsx",
+    "radix/examples/input-button-group.tsx",
+    "radix/examples/input-form.tsx",
+    "radix/examples/input-rtl.tsx",
+    "radix/examples/input-group-demo.tsx",
+    "radix/examples/input-group-inline-start.tsx",
+    "radix/examples/input-group-inline-end.tsx",
+    "radix/examples/input-group-block-start.tsx",
+    "radix/examples/input-group-block-end.tsx",
+    "radix/examples/input-group-icon.tsx",
+    "radix/examples/input-group-text.tsx",
+    "radix/examples/input-group-button.tsx",
+    "radix/app-hooks/use-copy-to-clipboard.ts",
+    "radix/examples/input-group-kbd.tsx",
+    "radix/examples/input-group-dropdown.tsx",
+    "radix/examples/input-group-spinner.tsx",
+    "radix/examples/input-group-textarea.tsx",
+    "radix/examples/input-group-custom.tsx",
+    "radix/examples/input-group-rtl.tsx",
+    "radix/examples/input-otp-demo.tsx",
+    "radix/ui/input-otp.tsx",
+    "radix/examples/input-otp-pattern.tsx",
+    "radix/examples/input-otp-separator.tsx",
+    "radix/examples/input-otp-disabled.tsx",
+    "radix/examples/input-otp-controlled.tsx",
+    "radix/examples/input-otp-invalid.tsx",
+    "radix/examples/input-otp-four-digits.tsx",
+    "radix/examples/input-otp-alphanumeric.tsx",
+    "radix/examples/input-otp-form.tsx",
+    "radix/examples/input-otp-rtl.tsx",
+    "radix/examples/item-demo.tsx",
+    "radix/examples/item-variant.tsx",
+    "radix/examples/item-size.tsx",
+    "radix/examples/item-icon.tsx",
+    "radix/examples/item-avatar.tsx",
+    "radix/examples/item-image.tsx",
+    "radix/examples/item-group.tsx",
+    "radix/examples/item-header.tsx",
+    "radix/examples/item-link.tsx",
+    "radix/examples/item-dropdown.tsx",
+    "radix/examples/item-rtl.tsx",
+    "radix/examples/kbd-demo.tsx",
+    "radix/examples/kbd-group.tsx",
+    "radix/examples/kbd-button.tsx",
+    "radix/examples/kbd-tooltip.tsx",
+    "radix/examples/kbd-input-group.tsx",
+    "radix/examples/kbd-rtl.tsx",
+    "radix/examples/label-demo.tsx",
+    "radix/examples/label-rtl.tsx",
+    "radix/examples/marker-demo.tsx",
+    "radix/ui/marker.tsx",
+    "radix/examples/marker-variants.tsx",
+    "radix/examples/marker-status.tsx",
+    "radix/examples/marker-shimmer.tsx",
+    "radix/examples/marker-separator.tsx",
+    "radix/examples/marker-border.tsx",
+    "radix/examples/marker-icon.tsx",
+    "radix/examples/marker-link-button.tsx",
+    "radix/examples/menubar-demo.tsx",
+    "radix/ui/menubar.tsx",
+    "radix/examples/menubar-checkbox.tsx",
+    "radix/examples/menubar-radio.tsx",
+    "radix/examples/menubar-submenu.tsx",
+    "radix/examples/menubar-icons.tsx",
+    "radix/examples/menubar-rtl.tsx",
+    "radix/examples/message-demo.tsx",
+    "radix/ui/message.tsx",
+    "radix/examples/message-avatar.tsx",
+    "radix/examples/message-group.tsx",
+    "radix/examples/message-header-footer.tsx",
+    "radix/examples/message-actions.tsx",
+    "radix/examples/message-attachment.tsx",
+    "radix/examples/message-scroller-demo.tsx",
+    "radix/lib/ai.ts",
+    "radix/app-components/message-animated.tsx",
+    "radix/lib/message-animations.ts",
+    "radix/ui/message-scroller.tsx",
+    "radix/examples/message-scroller-anchoring.tsx",
+    "radix/examples/message-scroller-group-chat.tsx",
+    "radix/examples/message-scroller-previous-context.tsx",
+    "radix/examples/message-scroller-streaming.tsx",
+    "radix/examples/message-scroller-opening-position.tsx",
+    "radix/examples/message-scroller-load-history.tsx",
+    "radix/examples/message-scroller-animation.tsx",
+    "radix/examples/message-scroller-commands.tsx",
+    "radix/examples/message-scroller-visibility.tsx",
+    "radix/examples/message-scroller-scrollable.tsx",
+    "radix/examples/native-select-demo.tsx",
+    "radix/ui/native-select.tsx",
+    "radix/examples/native-select-groups.tsx",
+    "radix/examples/native-select-disabled.tsx",
+    "radix/examples/native-select-invalid.tsx",
+    "radix/examples/native-select-rtl.tsx",
+    "radix/examples/navigation-menu-demo.tsx",
+    "radix/ui/navigation-menu.tsx",
+    "radix/examples/navigation-menu-rtl.tsx",
+    "radix/examples/pagination-demo.tsx",
+    "radix/ui/pagination.tsx",
+    "radix/examples/pagination-simple.tsx",
+    "radix/examples/pagination-icons-only.tsx",
+    "radix/examples/pagination-rtl.tsx",
+    "radix/examples/popover-demo.tsx",
+    "radix/examples/popover-basic.tsx",
+    "radix/examples/popover-alignments.tsx",
+    "radix/examples/popover-form.tsx",
+    "radix/examples/popover-rtl.tsx",
+    "radix/examples/progress-demo.tsx",
+    "radix/ui/progress.tsx",
+    "radix/examples/progress-label.tsx",
+    "radix/examples/progress-controlled.tsx",
+    "radix/examples/progress-rtl.tsx",
+    "radix/examples/questionnaire-demo.tsx",
+    "radix/ui/questionnaire.tsx",
+    "radix/examples/questionnaire-multiple.tsx",
+    "radix/examples/questionnaire-freeform.tsx",
+    "radix/examples/questionnaire-skip.tsx",
+    "radix/examples/questionnaire-shortcuts.tsx",
+    "radix/examples/questionnaire-validation.tsx",
+    "radix/examples/questionnaire-controlled.tsx",
+    "radix/examples/questionnaire-resume.tsx",
+    "radix/examples/questionnaire-conditional.tsx",
+    "radix/examples/questionnaire-navigation-state.tsx",
+    "radix/examples/questionnaire-progress.tsx",
+    "radix/examples/questionnaire-animated.tsx",
+    "radix/examples/questionnaire-card.tsx",
+    "radix/examples/questionnaire-dialog.tsx",
+    "radix/examples/radio-group-demo.tsx",
+    "radix/examples/radio-group-description.tsx",
+    "radix/examples/radio-group-choice-card.tsx",
+    "radix/examples/radio-group-fieldset.tsx",
+    "radix/examples/radio-group-disabled.tsx",
+    "radix/examples/radio-group-invalid.tsx",
+    "radix/examples/radio-group-rtl.tsx",
+    "radix/examples/resizable-demo.tsx",
+    "radix/ui/resizable.tsx",
+    "radix/examples/resizable-vertical.tsx",
+    "radix/examples/resizable-handle.tsx",
+    "radix/examples/resizable-rtl.tsx",
+    "radix/examples/scroll-area-demo.tsx",
+    "radix/ui/scroll-area.tsx",
+    "radix/examples/scroll-area-horizontal-demo.tsx",
+    "radix/examples/scroll-area-rtl.tsx",
+    "radix/examples/select-demo.tsx",
+    "radix/examples/select-align-item.tsx",
+    "radix/examples/select-groups.tsx",
+    "radix/examples/select-scrollable.tsx",
+    "radix/examples/select-disabled.tsx",
+    "radix/examples/select-invalid.tsx",
+    "radix/examples/select-rtl.tsx",
+    "radix/examples/separator-demo.tsx",
+    "radix/examples/separator-vertical.tsx",
+    "radix/examples/separator-menu.tsx",
+    "radix/examples/separator-list.tsx",
+    "radix/examples/separator-rtl.tsx",
+    "radix/examples/sheet-demo.tsx",
+    "radix/ui/sheet.tsx",
+    "radix/examples/sheet-side.tsx",
+    "radix/examples/sheet-no-close-button.tsx",
+    "radix/examples/sheet-rtl.tsx",
+    "radix/examples/sidebar-demo.tsx",
+    "radix/ui/sidebar.tsx",
+    "radix/hooks/use-mobile.ts",
+    "radix/ui/skeleton.tsx",
+    "radix/examples/skeleton-demo.tsx",
+    "radix/examples/skeleton-avatar.tsx",
+    "radix/examples/skeleton-card.tsx",
+    "radix/examples/skeleton-text.tsx",
+    "radix/examples/skeleton-form.tsx",
+    "radix/examples/skeleton-table.tsx",
+    "radix/examples/skeleton-rtl.tsx",
+    "radix/examples/slider-demo.tsx",
+    "radix/examples/slider-range.tsx",
+    "radix/examples/slider-multiple.tsx",
+    "radix/examples/slider-vertical.tsx",
+    "radix/examples/slider-controlled.tsx",
+    "radix/examples/slider-disabled.tsx",
+    "radix/examples/slider-rtl.tsx",
+    "radix/examples/spinner-demo.tsx",
+    "radix/examples/spinner-custom.tsx",
+    "radix/examples/spinner-size.tsx",
+    "radix/examples/spinner-button.tsx",
+    "radix/examples/spinner-badge.tsx",
+    "radix/examples/spinner-input-group.tsx",
+    "radix/examples/spinner-empty.tsx",
+    "radix/examples/spinner-rtl.tsx",
+    "radix/examples/switch-demo.tsx",
+    "radix/examples/switch-description.tsx",
+    "radix/examples/switch-choice-card.tsx",
+    "radix/examples/switch-disabled.tsx",
+    "radix/examples/switch-invalid.tsx",
+    "radix/examples/switch-sizes.tsx",
+    "radix/examples/switch-rtl.tsx",
+    "radix/examples/table-demo.tsx",
+    "radix/examples/table-footer.tsx",
+    "radix/examples/table-actions.tsx",
+    "radix/examples/table-rtl.tsx",
+    "radix/examples/tabs-demo.tsx",
+    "radix/examples/tabs-line.tsx",
+    "radix/examples/tabs-vertical.tsx",
+    "radix/examples/tabs-disabled.tsx",
+    "radix/examples/tabs-icons.tsx",
+    "radix/examples/tabs-rtl.tsx",
+    "radix/examples/textarea-demo.tsx",
+    "radix/examples/textarea-field.tsx",
+    "radix/examples/textarea-disabled.tsx",
+    "radix/examples/textarea-invalid.tsx",
+    "radix/examples/textarea-button.tsx",
+    "radix/examples/textarea-rtl.tsx",
+    "radix/examples/sonner-demo.tsx",
+    "radix/examples/sonner-types.tsx",
+    "radix/examples/sonner-description.tsx",
+    "radix/examples/sonner-position.tsx",
+    "radix/ui/sonner.tsx",
+    "radix/examples/toggle-demo.tsx",
+    "radix/examples/toggle-outline.tsx",
+    "radix/examples/toggle-text.tsx",
+    "radix/examples/toggle-sizes.tsx",
+    "radix/examples/toggle-disabled.tsx",
+    "radix/examples/toggle-rtl.tsx",
+    "radix/examples/toggle-group-demo.tsx",
+    "radix/examples/toggle-group-outline.tsx",
+    "radix/examples/toggle-group-sizes.tsx",
+    "radix/examples/toggle-group-spacing.tsx",
+    "radix/examples/toggle-group-vertical.tsx",
+    "radix/examples/toggle-group-disabled.tsx",
+    "radix/examples/toggle-group-font-weight-selector.tsx",
+    "radix/examples/toggle-group-rtl.tsx",
+    "radix/examples/tooltip-demo.tsx",
+    "radix/examples/tooltip-sides.tsx",
+    "radix/examples/tooltip-keyboard.tsx",
+    "radix/examples/tooltip-disabled.tsx",
+    "radix/examples/tooltip-rtl.tsx",
+    "radix/examples/typography-demo.tsx",
+    "radix/examples/typography-h1.tsx",
+    "radix/examples/typography-h2.tsx",
+    "radix/examples/typography-h3.tsx",
+    "radix/examples/typography-h4.tsx",
+    "radix/examples/typography-p.tsx",
+    "radix/examples/typography-blockquote.tsx",
+    "radix/examples/typography-table.tsx",
+    "radix/examples/typography-list.tsx",
+    "radix/examples/typography-inline-code.tsx",
+    "radix/examples/typography-lead.tsx",
+    "radix/examples/typography-large.tsx",
+    "radix/examples/typography-small.tsx",
+    "radix/examples/typography-muted.tsx",
+    "radix/examples/typography-rtl.tsx"
+  ],
+  "items": {
+    "base/ui/accordion.tsx": {
+      "imports": [
+        "@base-ui/react/accordion",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/card.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/alert.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/button.tsx": {
+      "imports": [
+        "@base-ui/react/button",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/alert-dialog.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/alert-dialog",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "base/ui/aspect-ratio.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "base/ui/attachment.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "base/ui/spinner.tsx": {
+      "imports": [
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/dialog.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/dialog",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/avatar.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/avatar",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/dropdown-menu.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/menu",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/badge.tsx": {
+      "imports": [
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/breadcrumb.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/bubble.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/collapsible.tsx": {
+      "imports": [
+        "@base-ui/react/collapsible"
+      ]
+    },
+    "base/ui/tooltip.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/tooltip",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/popover.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/popover",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/button-group.tsx": {
+      "imports": [
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "base/ui/separator.tsx": {
+      "imports": [
+        "@base-ui/react/separator",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/input.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/input",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/input-group.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./textarea"
+      ]
+    },
+    "base/ui/textarea.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/select.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/select",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/field.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./label",
+        "./separator"
+      ]
+    },
+    "base/ui/label.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/calendar.tsx": {
+      "imports": [
+        "react-day-picker/locale",
+        "react",
+        "react-day-picker",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/toggle-group.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/toggle",
+        "@base-ui/react/toggle-group",
+        "class-variance-authority",
+        "../lib/utils",
+        "./toggle"
+      ]
+    },
+    "base/ui/toggle.tsx": {
+      "imports": [
+        "@base-ui/react/toggle",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/carousel.tsx": {
+      "imports": [
+        "react",
+        "embla-carousel-react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/chart.tsx": {
+      "imports": [
+        "react",
+        "recharts",
+        "recharts",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/checkbox.tsx": {
+      "imports": [
+        "@base-ui/react/checkbox",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/table.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/tabs.tsx": {
+      "imports": [
+        "@base-ui/react/tabs",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/combobox.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react",
+        "../lib/utils",
+        "./button",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/item.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "base/ui/command.tsx": {
+      "imports": [
+        "react",
+        "cmdk",
+        "../lib/utils",
+        "./dialog",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/context-menu.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/context-menu",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/direction.tsx": {
+      "imports": [
+        "@base-ui/react/direction-provider"
+      ]
+    },
+    "base/ui/drawer.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/drawer",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/radio-group.tsx": {
+      "imports": [
+        "@base-ui/react/radio",
+        "@base-ui/react/radio-group",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/empty.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/kbd.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "base/ui/slider.tsx": {
+      "imports": [
+        "@base-ui/react/slider",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/switch.tsx": {
+      "imports": [
+        "@base-ui/react/switch",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/hover-card.tsx": {
+      "imports": [
+        "@base-ui/react/preview-card",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/input-otp.tsx": {
+      "imports": [
+        "react",
+        "input-otp",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/marker.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/menubar.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/menu",
+        "@base-ui/react/menubar",
+        "../lib/utils",
+        "./dropdown-menu",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/message.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/message-scroller.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/message-scroller",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/native-select.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/navigation-menu.tsx": {
+      "imports": [
+        "@base-ui/react/navigation-menu",
+        "class-variance-authority",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/pagination.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/progress.tsx": {
+      "imports": [
+        "@base-ui/react/progress",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/questionnaire.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/questionnaire",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/resizable.tsx": {
+      "imports": [
+        "react-resizable-panels",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/scroll-area.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/scroll-area",
+        "../lib/utils"
+      ]
+    },
+    "base/ui/sheet.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/dialog",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/sidebar.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/merge-props",
+        "@base-ui/react/use-render",
+        "class-variance-authority",
+        "../hooks/use-mobile",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./separator",
+        "./sheet",
+        "./skeleton",
+        "./tooltip",
+        "../../shared/icons"
+      ]
+    },
+    "base/ui/skeleton.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "base/ui/toast.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react/toast",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/accordion.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/card.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/alert.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/button.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/alert-dialog.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "radix/ui/aspect-ratio.tsx": {
+      "imports": [
+        "radix-ui"
+      ]
+    },
+    "radix/ui/attachment.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils",
+        "./button"
+      ]
+    },
+    "radix/ui/spinner.tsx": {
+      "imports": [
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/dialog.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/avatar.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/dropdown-menu.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/badge.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/breadcrumb.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/bubble.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/collapsible.tsx": {
+      "imports": [
+        "radix-ui"
+      ]
+    },
+    "radix/ui/tooltip.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/popover.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/button-group.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "radix/ui/separator.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/input.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/input-group.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./textarea"
+      ]
+    },
+    "radix/ui/textarea.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/select.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/field.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "../lib/utils",
+        "./label",
+        "./separator"
+      ]
+    },
+    "radix/ui/label.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/calendar.tsx": {
+      "imports": [
+        "react-day-picker/locale",
+        "react",
+        "react-day-picker",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/toggle-group.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils",
+        "./toggle"
+      ]
+    },
+    "radix/ui/toggle.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/carousel.tsx": {
+      "imports": [
+        "react",
+        "embla-carousel-react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/chart.tsx": {
+      "imports": [
+        "react",
+        "recharts",
+        "recharts",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/checkbox.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/table.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/tabs.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/combobox.tsx": {
+      "imports": [
+        "react",
+        "@base-ui/react",
+        "../lib/utils",
+        "./button",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/item.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils",
+        "./separator"
+      ]
+    },
+    "radix/ui/command.tsx": {
+      "imports": [
+        "react",
+        "cmdk",
+        "../lib/utils",
+        "./dialog",
+        "./input-group",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/context-menu.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/direction.tsx": {
+      "imports": [
+        "react",
+        "radix-ui"
+      ]
+    },
+    "radix/ui/drawer.tsx": {
+      "imports": [
+        "react",
+        "vaul",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/empty.tsx": {
+      "imports": [
+        "class-variance-authority",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/kbd.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/slider.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/radio-group.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/switch.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/hover-card.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/input-otp.tsx": {
+      "imports": [
+        "react",
+        "input-otp",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/marker.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/menubar.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/message.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/message-scroller.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/message-scroller",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/native-select.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/navigation-menu.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../lib/utils",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/pagination.tsx": {
+      "imports": [
+        "react",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/progress.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/questionnaire.tsx": {
+      "imports": [
+        "react",
+        "@shadcn/react/questionnaire",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/resizable.tsx": {
+      "imports": [
+        "react-resizable-panels",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/scroll-area.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/sheet.tsx": {
+      "imports": [
+        "react",
+        "radix-ui",
+        "../lib/utils",
+        "./button",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/sidebar.tsx": {
+      "imports": [
+        "react",
+        "class-variance-authority",
+        "radix-ui",
+        "../hooks/use-mobile",
+        "../lib/utils",
+        "./button",
+        "./input",
+        "./separator",
+        "./sheet",
+        "./skeleton",
+        "./tooltip",
+        "../../shared/icons"
+      ]
+    },
+    "radix/ui/skeleton.tsx": {
+      "imports": [
+        "../lib/utils"
+      ]
+    },
+    "radix/ui/sonner.tsx": {
+      "imports": [
+        "next-themes",
+        "sonner",
+        "../../shared/icons"
+      ]
+    }
+  }
+}

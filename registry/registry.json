@@ -1,0 +1,3139 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hdesign-medical-ui",
+  "title": "HDesign 医疗级前端组件系统",
+  "description": "以 shadcn/ui 源码分发方式构建、融合 Figma 医疗视觉规范与 Tabler Icons 的垂直组件系统。",
+  "iconLibrary": "tabler",
+  "upstream": {
+    "name": "shadcn/ui",
+    "repository": "https://github.com/shadcn-ui/ui",
+    "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+  },
+  "items": [
+    {
+      "name": "card",
+      "title": "Card 卡片",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "figmaNodeId": "17:2"
+      }
+    },
+    {
+      "name": "field",
+      "title": "Field 表单字段",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "figmaNodeId": "52:2",
+        "supportsError": true
+      }
+    },
+    {
+      "name": "form",
+      "title": "Form 表单",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "field",
+        "label",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "controlled": true,
+        "supportsLoading": true
+      }
+    },
+    {
+      "name": "select",
+      "title": "Select 下拉选择",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "files": [
+        {
+          "path": "src/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "figmaNodeId": "222:2",
+        "headless": true
+      }
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion 折叠项",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-accordion"
+      ],
+      "files": [
+        {
+          "path": "src/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "figmaNodeId": "232:2",
+        "states": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs 选项卡",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "figmaNodeId": "193:2",
+        "states": [
+          "default",
+          "active",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "title": "Badge 徽标",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "figmaNodeId": "202:397"
+      }
+    },
+    {
+      "name": "icon",
+      "title": "Tabler Icon 图标适配",
+      "type": "registry:ui",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "src/icons/index.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "icon"
+      ],
+      "meta": {
+        "source": "https://tabler.io/icons",
+        "library": "Tabler",
+        "strokeWidth": 1.8
+      }
+    },
+    {
+      "name": "charge-item-row",
+      "title": "Charge Item Row 收费项目行",
+      "type": "registry:component",
+      "registryDependencies": [
+        "button",
+        "badge",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/medical/charge-item-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier"
+      ],
+      "meta": {
+        "figmaNodeId": "228:2",
+        "moneyFormat": "decimal-cents"
+      }
+    },
+    {
+      "name": "button",
+      "title": "Button 按钮",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "description": "HDesign 医疗操作按钮，支持主要、次要、描边、幽灵、危险和加载状态。",
+      "files": [
+        {
+          "path": "src/components/button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "base",
+        "action"
+      ],
+      "meta": {
+        "figmaNodeId": "6:5",
+        "stateMatrix": [
+          "default",
+          "hover",
+          "disabled",
+          "loading"
+        ]
+      }
+    },
+    {
+      "name": "input",
+      "title": "Input 输入框",
+      "type": "registry:component",
+      "description": "支持尺寸、图标、错误、禁用和只读边界的医疗输入控件。",
+      "files": [
+        {
+          "path": "src/components/input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "figmaNodeId": "136:2",
+        "pii": "may-contain-patient-data"
+      }
+    },
+    {
+      "name": "patient-summary",
+      "title": "Patient Summary 患者摘要",
+      "type": "registry:component",
+      "registryDependencies": [
+        "input",
+        "select",
+        "card",
+        "field"
+      ],
+      "description": "患者上下文摘要，支持性别选择、年龄、科室、只读和脱敏展示。",
+      "files": [
+        {
+          "path": "src/medical/patient-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "patient"
+      ],
+      "meta": {
+        "figmaNodeId": "222:2",
+        "pii": "patient-context",
+        "auditRequired": false
+      }
+    },
+    {
+      "name": "charge-items-card",
+      "title": "Charge Items Card 收费项目卡片",
+      "type": "registry:component",
+      "registryDependencies": [
+        "card",
+        "button",
+        "badge",
+        "charge-item-row"
+      ],
+      "description": "收费项目清单，支持加载、空状态、数量调整、删除和金额格式化。",
+      "files": [
+        {
+          "path": "src/medical/charge-items-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier"
+      ],
+      "meta": {
+        "figmaNodeId": "297:222",
+        "moneyFormat": "decimal-cents",
+        "states": [
+          "loading",
+          "empty",
+          "populated",
+          "readonly"
+        ]
+      }
+    },
+    {
+      "name": "recommendation-drawer",
+      "title": "Recommendation Drawer 收费推荐抽屉",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "button",
+        "icon"
+      ],
+      "description": "收费推荐抽屉，按治疗项目折叠分组并提供键盘可访问的选择操作。",
+      "files": [
+        {
+          "path": "src/medical/recommendation-drawer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier",
+        "overlay"
+      ],
+      "meta": {
+        "figmaNodeId": "43:2",
+        "riskLevel": "medium",
+        "states": [
+          "open",
+          "closed",
+          "empty",
+          "populated"
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog 对话框",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ],
+      "meta": {
+        "headless": true,
+        "states": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer 抽屉",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ],
+      "meta": {
+        "sides": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "popover",
+      "title": "Popover 气泡卡片",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip 文字提示",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox 多选框",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "states": [
+          "unchecked",
+          "checked",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "radio",
+      "title": "Radio 单选框",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/radio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch 开关",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "action"
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Empty 空状态",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "icon",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination 分页",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "button",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ]
+    },
+    {
+      "name": "search-field",
+      "title": "Search Field 搜索字段",
+      "type": "registry:component",
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/search-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry",
+        "navigation"
+      ],
+      "meta": {
+        "types": [
+          "basic",
+          "clearable",
+          "suggestions",
+          "history",
+          "batch"
+        ],
+        "states": [
+          "default",
+          "searching",
+          "result",
+          "empty",
+          "error",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "progress",
+      "title": "Progress 进度条",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-progress",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "feedback"
+      ],
+      "meta": {
+        "variants": [
+          "primary",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "sizes": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "states": [
+          "determinate",
+          "indeterminate"
+        ]
+      }
+    },
+    {
+      "name": "slider",
+      "title": "Slider 滑块",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-slider",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "sizes": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "states": [
+          "default",
+          "focus",
+          "disabled"
+        ],
+        "controlled": true
+      }
+    },
+    {
+      "name": "table",
+      "title": "Table 表格",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "densities": [
+          "compact",
+          "default",
+          "comfortable"
+        ],
+        "states": [
+          "default",
+          "hover",
+          "selected"
+        ]
+      }
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area 滚动区域",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "orientations": [
+          "vertical",
+          "horizontal"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "command",
+      "title": "Command 命令面板",
+      "type": "registry:ui",
+      "dependencies": [
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "states": [
+          "idle",
+          "searching",
+          "empty",
+          "selected"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox 组合框",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "button",
+        "popover",
+        "command",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "states": [
+          "closed",
+          "open",
+          "empty",
+          "disabled"
+        ],
+        "controlled": true
+      }
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar 日历",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-day-picker",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "modes": [
+          "single",
+          "multiple",
+          "range"
+        ],
+        "locale": "zh-CN",
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker 日期选择器",
+      "type": "registry:component",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/date-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "states": [
+          "empty",
+          "open",
+          "selected",
+          "disabled"
+        ],
+        "controlled": true
+      }
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel 轮播",
+      "type": "registry:ui",
+      "dependencies": [
+        "embla-carousel-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "orientations": [
+          "horizontal",
+          "vertical"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "input-otp",
+      "title": "Input OTP 一次性密码输入",
+      "type": "registry:ui",
+      "dependencies": [
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "states": [
+          "empty",
+          "active",
+          "complete",
+          "error",
+          "disabled"
+        ],
+        "pasteSupported": true
+      }
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable 可调整大小",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "orientations": [
+          "horizontal",
+          "vertical"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "toast",
+      "title": "Toast 通知",
+      "type": "registry:ui",
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "feedback"
+      ],
+      "meta": {
+        "tones": [
+          "default",
+          "success",
+          "info",
+          "warning",
+          "error",
+          "loading"
+        ],
+        "liveRegion": true
+      }
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar 侧栏",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation",
+        "layout"
+      ],
+      "meta": {
+        "variants": [
+          "sidebar",
+          "floating",
+          "inset"
+        ],
+        "collapseModes": [
+          "offcanvas",
+          "icon",
+          "none"
+        ],
+        "shortcut": "Ctrl+B"
+      }
+    },
+    {
+      "name": "typography",
+      "title": "Typography 字样",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/typography.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "typography"
+      ],
+      "meta": {
+        "fontFamily": "Noto Sans SC",
+        "fontSizes": [
+          12,
+          14,
+          16,
+          20,
+          24,
+          32
+        ],
+        "oddFontSizes": false
+      }
+    },
+    {
+      "name": "alert",
+      "title": "Alert 提示",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "feedback"
+      ],
+      "meta": {
+        "variants": [
+          "default",
+          "info",
+          "success",
+          "warning",
+          "destructive"
+        ],
+        "liveRegion": true
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog 警告对话框",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ],
+      "meta": {
+        "states": [
+          "open",
+          "closed",
+          "danger"
+        ],
+        "focusRestored": true
+      }
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio 纵横比",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar 头像",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "sizes": [
+          "sm",
+          "default",
+          "lg"
+        ],
+        "fallback": true
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb 面包屑",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "currentPageSemantic": true
+      }
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group 按钮组",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "action"
+      ],
+      "meta": {
+        "orientations": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible 可折叠区域",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "states": [
+          "open",
+          "closed"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu 上下文菜单",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-context-menu"
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "states": [
+          "closed",
+          "open",
+          "disabled"
+        ],
+        "trigger": "contextmenu"
+      }
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table 数据表格",
+      "type": "registry:component",
+      "registryDependencies": [
+        "table",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/data-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "states": [
+          "default",
+          "sorted",
+          "selected",
+          "empty"
+        ],
+        "generic": true
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu 下拉菜单",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "states": [
+          "closed",
+          "open",
+          "highlighted",
+          "disabled"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card 悬停卡片",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-hover-card",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "src/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ],
+      "meta": {
+        "openDelay": 100,
+        "closeDelay": 100,
+        "focusAccessible": true
+      }
+    },
+    {
+      "name": "item",
+      "title": "Item 列表项",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "variants": [
+          "default",
+          "outline",
+          "muted"
+        ],
+        "sizes": [
+          "sm",
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd 快捷键",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "typography"
+      ],
+      "meta": {
+        "displayOnly": true
+      }
+    },
+    {
+      "name": "label",
+      "title": "Label 标签",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "htmlForRequired": true
+      }
+    },
+    {
+      "name": "marker",
+      "title": "Marker 标记",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "variants": [
+          "default",
+          "separator",
+          "border"
+        ]
+      }
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar 菜单栏",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "states": [
+          "idle",
+          "open",
+          "highlighted"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "message",
+      "title": "Message 消息",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "data-display"
+      ],
+      "meta": {
+        "alignments": [
+          "start",
+          "end"
+        ],
+        "supportsStatus": true
+      }
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select 原生选择器",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "entry"
+      ],
+      "meta": {
+        "platformNative": true
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu 导航菜单",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "navigation"
+      ],
+      "meta": {
+        "states": [
+          "idle",
+          "open",
+          "active"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "separator",
+      "title": "Separator 分割线",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "layout"
+      ],
+      "meta": {
+        "orientations": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet 侧边页",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "drawer"
+      ],
+      "files": [
+        {
+          "path": "src/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "overlay"
+      ],
+      "meta": {
+        "sides": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton 骨架屏",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "feedback"
+      ],
+      "meta": {
+        "animated": true
+      }
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner 加载指示器",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "feedback"
+      ],
+      "meta": {
+        "sizes": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "liveRegion": true
+      }
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle 切换按钮",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "src/components/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "action"
+      ],
+      "meta": {
+        "states": [
+          "on",
+          "off",
+          "disabled"
+        ],
+        "pressedSemantic": true
+      }
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group 切换按钮组",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "base",
+        "action"
+      ],
+      "meta": {
+        "types": [
+          "single",
+          "multiple"
+        ],
+        "keyboardAccessible": true
+      }
+    },
+    {
+      "name": "charge-project-list",
+      "title": "Charge Project List 收费项目列表",
+      "type": "registry:component",
+      "registryDependencies": [
+        "card",
+        "accordion",
+        "checkbox",
+        "search-field",
+        "empty"
+      ],
+      "files": [
+        {
+          "path": "src/medical/charge-project-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier"
+      ],
+      "meta": {
+        "states": [
+          "loading",
+          "empty",
+          "filtered",
+          "selected"
+        ]
+      }
+    },
+    {
+      "name": "charge-detail-panel",
+      "title": "Charge Detail Panel 收费详情面板",
+      "type": "registry:component",
+      "registryDependencies": [
+        "card",
+        "button",
+        "empty",
+        "icon"
+      ],
+      "files": [
+        {
+          "path": "src/medical/charge-detail-panel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier"
+      ]
+    },
+    {
+      "name": "cashier-patient-editor",
+      "title": "Cashier Patient Editor 收银患者编辑",
+      "type": "registry:component",
+      "registryDependencies": [
+        "card",
+        "field",
+        "input",
+        "select",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/medical/cashier-patient-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "patient",
+        "cashier"
+      ],
+      "meta": {
+        "pii": "patient-context",
+        "auditRequired": true
+      }
+    },
+    {
+      "name": "cashier-benefits-panel",
+      "title": "Cashier Benefits Panel 医保优惠面板",
+      "type": "registry:component",
+      "registryDependencies": [
+        "card",
+        "radio",
+        "empty"
+      ],
+      "files": [
+        {
+          "path": "src/medical/cashier-benefits-panel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "medical",
+        "cashier"
+      ],
+      "meta": {
+        "states": [
+          "loading",
+          "empty",
+          "available",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "cashier-workspace",
+      "title": "Cashier Workspace 收银工作台",
+      "type": "registry:block",
+      "registryDependencies": [
+        "patient-summary",
+        "charge-items-card",
+        "recommendation-drawer"
+      ],
+      "description": "HDesign 收银台业务区块，组合患者上下文、收费项目和收费推荐。",
+      "files": [
+        {
+          "path": "src/templates/cashier-workspace.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": [
+        "block",
+        "medical",
+        "cashier"
+      ],
+      "meta": {
+        "figmaNodeId": "249:2",
+        "layout": "120-sidebar-main",
+        "viewport": "1920x1080"
+      }
+    },
+    {
+      "name": "dashboard-01",
+      "title": "仪表盘 · 分析与数据表格",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tabler/icons-react",
+        "@tanstack/react-table",
+        "recharts",
+        "sonner",
+        "zod"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/dashboard-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/chart-area-interactive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/nav-documents.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/nav-secondary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/section-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/components/site-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/data.json",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/dashboard-01/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "dashboard-01",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-01",
+      "title": "侧边栏 · 基础侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-01/components/search-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-01/components/version-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-01/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-01",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-02",
+      "title": "侧边栏 · 可折叠导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-02/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-02/components/search-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-02/components/version-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-02/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-02",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-03",
+      "title": "侧边栏 · 嵌套侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-03/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-03/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-03",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-04",
+      "title": "侧边栏 · 浮动侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-04/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-04/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-04",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-05",
+      "title": "侧边栏 · 分组嵌套导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-05/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-05/components/search-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-05/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-05",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-06",
+      "title": "侧边栏 · 文件树导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-06/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-06/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-06/components/sidebar-opt-in-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-06/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-06",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-07",
+      "title": "侧边栏 · 图标折叠模式",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-07/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-07/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-07/components/nav-projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-07/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-07/components/team-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-07/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-07",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-08",
+      "title": "侧边栏 · 内嵌式侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-08/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-08/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-08/components/nav-projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-08/components/nav-secondary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-08/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-08/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-08",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-09",
+      "title": "侧边栏 · 邮件列表",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-09/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-09/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-09/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-09",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-10",
+      "title": "侧边栏 · 弹出式侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-10/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/nav-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/nav-favorites.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/nav-secondary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/nav-workspaces.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/components/team-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-10/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-10",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-11",
+      "title": "侧边栏 · 可折叠表格",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-11/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-11/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-11",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-12",
+      "title": "侧边栏 · 日历侧边栏",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-12/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-12/components/calendars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-12/components/date-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-12/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-12/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-12",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-13",
+      "title": "侧边栏 · 对话框导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-13/components/settings-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-13/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-13",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-14",
+      "title": "侧边栏 · 右侧导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-14/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-14/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-14",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-15",
+      "title": "侧边栏 · 双侧导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-15/components/calendars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/date-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/nav-favorites.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/nav-secondary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/nav-workspaces.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/sidebar-left.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/sidebar-right.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/components/team-switcher.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-15/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-15",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "sidebar-16",
+      "title": "侧边栏 · 固定页头导航",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-16/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/nav-main.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/nav-projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/nav-secondary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/nav-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/search-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/components/site-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/blocks/sidebar-16/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "public/assets/hdesign-avatar.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "sidebar-16",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "auth-http",
+      "title": "HTTP 认证接入",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "src/auth/http-auth.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/auth/auth-form-boundary.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/auth/auth.css",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "configuredBackendRequired": true
+      }
+    },
+    {
+      "name": "block-primitives",
+      "title": "Block Primitives 区块基础",
+      "type": "registry:ui",
+      "categories": [
+        "internal"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@shadcn/react",
+        "@tabler/icons-react",
+        "@tailwindcss/postcss",
+        "class-variance-authority",
+        "cmdk",
+        "embla-carousel-react",
+        "input-otp",
+        "next-themes",
+        "radix-ui",
+        "react-day-picker",
+        "react-hook-form",
+        "react-resizable-panels",
+        "recharts",
+        "sonner",
+        "tailwindcss",
+        "tw-animate-css",
+        "vaul"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/ui/accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/attachment.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/bubble.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/button-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/collapsible.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/command.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/context-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/direction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/form.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/hover-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/input-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/input-otp.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/item.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/label.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/marker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/menubar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/message.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/native-select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/pagination.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/progress.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/radio-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/resizable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/sheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/sonner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/spinner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/ui/tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/blocks/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/blocks/LICENSE.md",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "requiresTailwind": true
+      }
+    },
+    {
+      "name": "login-01",
+      "title": "登录 · 基础卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/login-01/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/login-01/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "login-01",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "login-02",
+      "title": "登录 · 双栏布局",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/login-02/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/login-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "login-02",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "login-03",
+      "title": "登录 · 社交账号卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/login-03/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/login-03/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "login-03",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "login-04",
+      "title": "登录 · 带图片的卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/login-04/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/login-04/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "login-04",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "login-05",
+      "title": "登录 · 简洁邮箱",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/login-05/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/login-05/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "login-05",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "signup-01",
+      "title": "注册 · 基础卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/signup-01/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/signup-01/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "signup-01",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "signup-02",
+      "title": "注册 · 双栏布局",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/signup-02/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/signup-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "signup-02",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "signup-03",
+      "title": "注册 · 社交账号卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/signup-03/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/signup-03/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "signup-03",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "signup-04",
+      "title": "注册 · 带图片的卡片",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/signup-04/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/signup-04/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "signup-04",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    },
+    {
+      "name": "signup-05",
+      "title": "注册 · 简洁邮箱",
+      "type": "registry:block",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "block-primitives"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/signup-05/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "src/blocks/signup-05/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "public/hdesign-block-placeholder.svg",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui adapted",
+        "upstreamBlock": "signup-05",
+        "requiresTailwind": true,
+        "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d"
+      }
+    }
+  ]
+}

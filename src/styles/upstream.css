@@ -1,0 +1,79 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../components/ui/**/*.{ts,tsx}";
+@source "../blocks/**/*.{ts,tsx}";
+@source "../block-preview.tsx";
+@source "../blocks/hooks/*.ts";
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+:root {
+  --primary: var(--hd-color-brand);
+  --primary-foreground: var(--hd-color-brand-foreground);
+  --foreground: var(--hd-color-text-primary);
+  --secondary: var(--hd-color-background-container);
+  --muted: var(--hd-color-background-container);
+  --popover: var(--hd-color-background-surface);
+  --popover-foreground: var(--hd-color-text-primary);
+  --border: var(--hd-color-border);
+  --sidebar-accent: var(--hd-color-background-hover);
+  --sidebar-border: var(--hd-color-border);
+  --radius: var(--hd-radius-md);
+}
+
+@theme inline {
+  --font-sans: var(--hd-font-family);
+  --font-heading: var(--hd-font-heading);
+  --font-weight-thin: var(--hd-font-weight-thin);
+  --font-weight-extralight: var(--hd-font-weight-extralight);
+  --font-weight-light: var(--hd-font-weight-light);
+  --font-weight-normal: var(--hd-font-weight-regular);
+  --font-weight-medium: var(--hd-font-weight-medium);
+  --font-weight-semibold: var(--hd-font-weight-semibold);
+  --font-weight-bold: var(--hd-font-weight-bold);
+  --font-weight-extrabold: var(--hd-font-weight-extrabold);
+  --font-weight-black: var(--hd-font-weight-black);
+  --radius-sm: var(--hd-radius-sm);
+  --radius-md: var(--hd-radius-md);
+  --radius-lg: var(--hd-radius-lg);
+  --radius-xl: calc(var(--hd-radius-lg) * 1.4);
+  --color-background: var(--hd-color-background-page);
+  --color-foreground: var(--hd-color-text-primary);
+  --color-card: var(--hd-color-background-surface);
+  --color-card-foreground: var(--hd-color-text-primary);
+  --color-popover: var(--hd-color-background-surface);
+  --color-popover-foreground: var(--hd-color-text-primary);
+  --color-primary: var(--hd-color-brand);
+  --color-primary-foreground: var(--hd-color-brand-foreground);
+  --color-secondary: var(--hd-color-background-container);
+  --color-secondary-foreground: var(--hd-color-text-primary);
+  --color-muted: var(--hd-color-background-container);
+  --color-muted-foreground: var(--hd-color-text-tertiary);
+  --color-accent: var(--hd-color-background-hover);
+  --color-accent-foreground: var(--hd-color-text-primary);
+  --color-destructive: var(--hd-color-error);
+  --color-border: var(--hd-color-border);
+  --color-input: var(--hd-color-border);
+  --color-ring: var(--hd-color-border-focus);
+  --color-chart-1: var(--hd-color-chart, #71717a);
+  --color-chart-2: var(--hd-color-brand);
+  --color-chart-3: var(--hd-color-success);
+  --color-chart-4: var(--hd-color-warning);
+  --color-chart-5: var(--hd-color-error);
+  --color-sidebar: var(--hd-color-background-container);
+  --color-sidebar-foreground: var(--hd-color-text-primary);
+  --color-sidebar-primary: var(--hd-color-brand);
+  --color-sidebar-primary-foreground: var(--hd-color-brand-foreground);
+  --color-sidebar-accent: var(--hd-color-background-hover);
+  --color-sidebar-accent-foreground: var(--hd-color-text-primary);
+  --color-sidebar-border: var(--hd-color-border);
+  --color-sidebar-ring: var(--hd-color-border-focus);
+}
+
+@layer base {
+  body { margin: 0; color: var(--hd-color-text-primary); background: var(--hd-color-background-page); font-family: var(--hd-font-family); }
+  *, ::before, ::after { border-color: var(--hd-color-border); }
+}
+
+@layer components {
+  [data-preview-active="true"] { background: var(--hd-color-background-hover); color: var(--hd-color-text-primary); }
+}

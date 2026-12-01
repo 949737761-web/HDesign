@@ -1,0 +1,301 @@
+:root {
+  /* HDesign aliases mirror the HIS Figma variable library. */
+  --hd-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --hd-font-heading: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --hd-color-background-page: #ffffff;
+  --hd-color-background-surface: #ffffff;
+  --hd-color-background-container: #fafafa;
+  --hd-color-background-hover: #f4f4f5;
+  --hd-color-background-disabled: #f4f4f5;
+  --hd-color-text-primary: #09090b;
+  --hd-color-text-secondary: #52525b;
+  --hd-color-text-tertiary: #71717a;
+  --hd-color-text-placeholder: #a1a1aa;
+  --hd-color-text-disabled: #d4d4d8;
+  --hd-color-text-inverse: #ffffff;
+  --hd-color-code-background: #18181b;
+  --hd-color-code-foreground: #f4f4f5;
+  /* Create preview semantic tokens. Keep the workbench structure stable while
+     allowing the canvas and its controls to follow the active theme. */
+  --hd-create-card-background: #ffffff;
+  --hd-create-card-foreground: #18181b;
+  --hd-create-card-muted: #71717a;
+  --hd-create-card-border: #e4e4e7;
+  --hd-create-input-background: #ffffff;
+  --hd-create-input-foreground: #18181b;
+  --hd-create-input-border: #d4d4d8;
+  --hd-create-subtle-background: #fafafa;
+  --hd-create-overlay-background: #f4f4f5;
+  --hd-create-divider: #e4e4e7;
+  --hd-create-divider-subtle: #f4f4f5;
+  --hd-create-focus-ring: rgb(24 24 27 / 12%);
+  --hd-color-brand: #1c8da0;
+  --hd-color-brand-hover: #136f80;
+  --hd-color-brand-focus: #136f80;
+  --hd-color-brand-light: #e7f4f5;
+  --hd-color-brand-foreground: #ffffff;
+  --hd-color-brand-on-light: #052d33;
+  --hd-color-border: #e4e4e7;
+  --hd-color-border-subtle: #f4f4f5;
+  --hd-color-border-hover: #a1a1aa;
+  --hd-color-border-focus: #1c8da0;
+  --hd-color-focus-ring: rgb(28 141 160 / 22%);
+  --hd-color-success: #2ba471;
+  --hd-color-success-light: #e8ffea;
+  --hd-color-warning: #e37318;
+  --hd-color-warning-light: #fff3df;
+  --hd-color-error: #d54941;
+  --hd-color-error-light: #ffebe9;
+  --hd-radius-sm: 4px;
+  --hd-radius-md: 8px;
+  --hd-radius-lg: 12px;
+  --hd-radius-round: 999px;
+  --hd-shadow-card: 0 1px 2px rgb(31 35 41 / 6%);
+  --hd-shadow-popover: 0 8px 24px rgb(31 35 41 / 14%);
+  --hd-shadow-focus: 0 0 0 2px var(--hd-color-focus-ring);
+  --hd-font-weight-thin: 100;
+  --hd-font-weight-extralight: 200;
+  --hd-font-weight-light: 300;
+  --hd-font-weight-regular: 400;
+  --hd-font-weight-medium: 500;
+  --hd-font-weight-semibold: 600;
+  --hd-font-weight-bold: 700;
+  --hd-font-weight-extrabold: 800;
+  --hd-font-weight-black: 900;
+  --hd-font-size-2xs: 10px;
+  --hd-font-size-xs: 12px;
+  --hd-font-size-sm: 14px;
+  --hd-font-size-md: 16px;
+  --hd-font-size-lg: 20px;
+  --hd-font-size-xl: 24px;
+  --hd-font-size-2xl: 32px;
+  --hd-font-size-3xl: 40px;
+  --hd-font-size-display: 48px;
+  --hd-line-height-compact: 20px;
+  --hd-line-height-body: 22px;
+  --hd-line-height-label: 24px;
+  --hd-line-height-heading: 28px;
+  --hd-line-height-display: 56px;
+  --hd-space-xs: 4px;
+  --hd-space-sm: 8px;
+  --hd-space-md: 16px;
+  --hd-space-lg: 24px;
+  --hd-space-xl: 32px;
+  --hd-space-xxl: 40px;
+  --abc-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --abc-font-weight-thin: 100;
+  --abc-font-weight-light: 300;
+  --abc-font-weight-regular: 400;
+  --abc-font-weight-medium: 500;
+  --abc-font-weight-bold: 700;
+  --abc-font-weight-black: 900;
+  --abc-font-size-auxiliary: 12px;
+  --abc-font-size-body: 14px;
+  --abc-font-size-subheading: 16px;
+  --abc-font-size-title: 20px;
+  --abc-font-size-metric: 24px;
+  --abc-line-height-compact: 20px;
+  --abc-line-height-body: 22px;
+  --abc-line-height-label: 24px;
+  --abc-line-height-page: 28px;
+
+  --abc-color-bg-canvas: #ffffff;
+  --abc-color-bg-surface: #ffffff;
+  --abc-color-bg-subtle: #fafafa;
+  --abc-color-bg-hover: #f4f4f5;
+  --abc-color-bg-disabled: #f4f4f5;
+  --abc-color-bg-medical-record: #fff8e8;
+  --abc-color-bg-info: var(--hd-color-brand-light);
+  --abc-color-bg-success: #e8ffea;
+  --abc-color-bg-warning: #fff3df;
+  --abc-color-bg-danger: #ffebe9;
+  --abc-color-text-primary: #09090b;
+  --abc-color-text-secondary: #52525b;
+  --abc-color-text-tertiary: #71717a;
+  --abc-color-text-placeholder: #a1a1aa;
+  --abc-color-text-disabled: #d4d4d8;
+  --abc-color-text-on-primary: #ffffff;
+  --abc-color-text-on-brand: var(--hd-color-brand-foreground);
+  --abc-color-border-default: #e4e4e7;
+  --abc-color-border-subtle: #f4f4f5;
+  --abc-color-border-focus: var(--hd-color-border-focus);
+  --abc-color-border-medical-record: #f5d98d;
+  --abc-color-action-primary: var(--hd-color-brand);
+  --abc-color-action-primary-hover: var(--hd-color-brand-hover);
+  --abc-color-action-focus: var(--hd-color-brand-focus);
+  --abc-color-action-danger: #d54941;
+  --abc-color-action-success: #2ba471;
+  --abc-color-action-warning: #e37318;
+  --abc-color-text-success: #087f5b;
+  --abc-color-text-warning: #a15c00;
+  --abc-color-text-danger: #b3281e;
+
+  --abc-space-none: 0px;
+  --abc-space-xxs: 2px;
+  --abc-space-xs: 4px;
+  --abc-space-sm: 8px;
+  --abc-space-md: 16px;
+  --abc-space-lg: 24px;
+  --abc-space-xl: 32px;
+  --abc-space-xxl: 40px;
+  --abc-radius-none: 0px;
+  --abc-radius-xs: 2px;
+  --abc-radius-sm: 4px;
+  --abc-radius-md: 8px;
+  --abc-radius-lg: 12px;
+  --abc-radius-full: 999px;
+  --abc-size-control-xs: 24px;
+  --abc-size-control-sm: 32px;
+  --abc-size-control-md: 40px;
+  --abc-size-control-lg: 48px;
+  --abc-shadow-popover: 0 8px 24px rgb(31 35 41 / 14%);
+  --abc-shadow-card: 0 1px 2px rgb(31 35 41 / 6%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--abc-color-bg-canvas);
+  color: var(--abc-color-text-primary);
+  font-family: var(--abc-font-family-base);
+  font-size: var(--abc-font-size-body);
+  line-height: var(--abc-line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hd-color-brand-focus);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --hd-color-background-page: #111318;
+  --hd-color-background-surface: #1a1d24;
+  --hd-color-background-container: #222630;
+  --hd-color-background-hover: #263a5f;
+  --hd-color-background-disabled: #2b303b;
+  --hd-color-text-primary: #f3f4f6;
+  --hd-color-text-secondary: #c5cad3;
+  --hd-color-text-tertiary: #8c95a5;
+  --hd-color-text-placeholder: #6f7888;
+  --hd-color-text-disabled: #505867;
+  --hd-color-text-inverse: #111318;
+  --hd-color-code-background: #09090b;
+  --hd-color-code-foreground: #f3f4f6;
+  --hd-create-card-background: #1f232b;
+  --hd-create-card-foreground: #f4f4f5;
+  --hd-create-card-muted: #a1a1aa;
+  --hd-create-card-border: #3f3f46;
+  --hd-create-input-background: #18181b;
+  --hd-create-input-foreground: #f4f4f5;
+  --hd-create-input-border: #52525b;
+  --hd-create-subtle-background: #27272a;
+  --hd-create-overlay-background: #2d3038;
+  --hd-create-divider: #3f3f46;
+  --hd-create-divider-subtle: #343a46;
+  --hd-create-focus-ring: rgb(244 244 245 / 18%);
+  --hd-color-border: #343a46;
+  --hd-color-border-subtle: #2a303a;
+  --hd-color-border-hover: #527b82;
+  --hd-color-border-focus: #57b9c6;
+  --hd-color-brand: #1c8da0;
+  --hd-color-brand-hover: #136f80;
+  --hd-color-brand-focus: #57b9c6;
+  --hd-color-brand-light: #173b42;
+  --hd-color-brand-foreground: #ffffff;
+  --hd-color-brand-on-light: #bce9ef;
+  --hd-color-success: #57c99a;
+  --hd-color-success-light: #193d32;
+  --hd-color-warning: #f3a35c;
+  --hd-color-warning-light: #49331f;
+  --hd-color-error: #f27b72;
+  --hd-color-error-light: #4b2525;
+  --hd-color-focus-ring: rgb(87 185 198 / 32%);
+  --hd-shadow-card: 0 1px 2px rgb(0 0 0 / 28%);
+  --hd-shadow-popover: 0 12px 32px rgb(0 0 0 / 40%);
+  --abc-color-bg-canvas: var(--hd-color-background-page);
+  --abc-color-bg-surface: var(--hd-color-background-surface);
+  --abc-color-bg-subtle: var(--hd-color-background-container);
+  --abc-color-bg-hover: var(--hd-color-background-hover);
+  --abc-color-bg-disabled: var(--hd-color-background-disabled);
+  --abc-color-bg-info: var(--hd-color-brand-light);
+  --abc-color-bg-success: var(--hd-color-success-light);
+  --abc-color-bg-warning: var(--hd-color-warning-light);
+  --abc-color-bg-danger: var(--hd-color-error-light);
+  --abc-color-text-primary: var(--hd-color-text-primary);
+  --abc-color-text-secondary: var(--hd-color-text-secondary);
+  --abc-color-text-tertiary: var(--hd-color-text-tertiary);
+  --abc-color-text-placeholder: var(--hd-color-text-placeholder);
+  --abc-color-text-disabled: var(--hd-color-text-disabled);
+  --abc-color-text-on-primary: var(--hd-color-text-inverse);
+  --abc-color-text-on-brand: var(--hd-color-brand-foreground);
+  --abc-color-border-default: var(--hd-color-border);
+  --abc-color-border-subtle: var(--hd-color-border-subtle);
+  --abc-color-border-focus: var(--hd-color-border-focus);
+  --abc-color-action-primary: var(--hd-color-brand);
+  --abc-color-action-primary-hover: var(--hd-color-brand-hover);
+  --abc-color-action-focus: var(--hd-color-brand-focus);
+  --abc-color-action-danger: var(--hd-color-error);
+  --abc-color-action-success: var(--hd-color-success);
+  --abc-color-action-warning: var(--hd-color-warning);
+  --abc-color-text-success: var(--hd-color-success);
+  --abc-color-text-warning: var(--hd-color-warning);
+  --abc-color-text-danger: var(--hd-color-error);
+  --abc-shadow-popover: var(--hd-shadow-popover);
+  --abc-shadow-card: var(--hd-shadow-card);
+}
+
+:root:not([data-theme="dark"]) {
+  --abc-color-bg-canvas: var(--hd-color-background-page);
+  --abc-color-bg-surface: var(--hd-color-background-surface);
+  --abc-color-bg-subtle: var(--hd-color-background-container);
+  --abc-color-bg-hover: var(--hd-color-background-hover);
+  --abc-color-bg-disabled: var(--hd-color-background-disabled);
+  --abc-color-bg-info: var(--hd-color-brand-light);
+  --abc-color-bg-success: var(--hd-color-success-light);
+  --abc-color-bg-warning: var(--hd-color-warning-light);
+  --abc-color-bg-danger: var(--hd-color-error-light);
+  --abc-color-text-primary: var(--hd-color-text-primary);
+  --abc-color-text-secondary: var(--hd-color-text-secondary);
+  --abc-color-text-tertiary: var(--hd-color-text-tertiary);
+  --abc-color-text-placeholder: var(--hd-color-text-placeholder);
+  --abc-color-text-disabled: var(--hd-color-text-disabled);
+  --abc-color-text-on-primary: var(--hd-color-text-inverse);
+  --abc-color-text-on-brand: var(--hd-color-brand-foreground);
+  --abc-color-border-default: var(--hd-color-border);
+  --abc-color-border-subtle: var(--hd-color-border-subtle);
+  --abc-color-border-focus: var(--hd-color-border-focus);
+  --abc-color-action-primary: var(--hd-color-brand);
+  --abc-color-action-primary-hover: var(--hd-color-brand-hover);
+  --abc-color-action-focus: var(--hd-color-brand-focus);
+  --abc-color-action-danger: var(--hd-color-error);
+  --abc-color-action-success: var(--hd-color-success);
+  --abc-color-action-warning: var(--hd-color-warning);
+  --abc-color-text-success: var(--hd-color-success);
+  --abc-color-text-warning: var(--hd-color-warning);
+  --abc-color-text-danger: var(--hd-color-error);
+  --abc-shadow-popover: var(--hd-shadow-popover);
+  --abc-shadow-card: var(--hd-shadow-card);
+}

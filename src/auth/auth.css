@@ -1,0 +1,2 @@
+.hd-auth-status { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 100; width: fit-content; max-width: calc(100% - 32px); margin: auto; padding: 12px 16px; color: var(--hd-color-text-primary); background: var(--hd-color-background-surface); border: 1px solid var(--hd-color-border); border-radius: var(--hd-radius-md); box-shadow: var(--hd-shadow-popover); font: 14px/20px var(--hd-font-family); }
+.hd-auth-status[data-error] { color: var(--hd-color-error); }

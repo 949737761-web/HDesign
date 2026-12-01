@@ -1,0 +1,93 @@
+const origin = page.url().startsWith('http://127.0.0.1:5174') ? 'http://127.0.0.1:5174' : 'http://127.0.0.1:5176'
+const assert = (value, message) => { if (!value) throw new Error(message) }
+const errors = [], checks = [], layouts = []
+page.on('pageerror', (error) => errors.push(String(error)))
+async function example(source, name, style = 'nova') {
+  await page.goto(`${origin}/doc-example.html?source=${source}&name=${name}&style=${style}`, { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => document.documentElement.dataset.exampleReady === 'true')
+}
+await page.setViewportSize({ width: 1920, height: 1080 })
+for (const source of ['base', 'radix']) {
+  await example(source, 'carousel-demo')
+  const previous = page.getByRole('button', { name: '上一张', exact: true })
+  assert(await previous.isDisabled(), `${source}: first carousel previous should be disabled`)
+  await page.getByRole('button', { name: '下一张', exact: true }).click()
+  assert(!await previous.isDisabled(), `${source}: carousel did not advance`)
+  await previous.click()
+  await page.waitForFunction(() => document.querySelector('[data-slot="carousel-previous"]')?.hasAttribute('disabled'))
+  checks.push({ source, name: 'carousel-next-previous-disabled' })
+
+  await example(source, 'questionnaire-demo')
+  const first = page.locator('[data-slot="questionnaire-item"]:visible')
+  const radio = first.getByRole('radio').first()
+  await radio.check()
+  await page.getByRole('button', { name: '下一步', exact: true }).click()
+  await page.getByText('进度更新应包含哪些内容？', { exact: true }).waitFor()
+  await page.locator('[data-slot="questionnaire-item"]:visible').getByRole('checkbox').first().check()
+  await page.getByRole('button', { name: '下一步', exact: true }).click()
+  await page.getByText('何时开始？', { exact: true }).waitFor()
+  await page.locator('[data-slot="questionnaire-item"]:visible').getByRole('radio').first().check()
+  await page.getByRole('button', { name: '保存计划', exact: true }).click()
+  await page.locator('[data-sonner-toast]').filter({ hasText: '计划已保存' }).waitFor()
+  checks.push({ source, name: 'questionnaire-single-multiple-submit' })
+
+  await example(source, 'questionnaire-validation')
+  await page.getByRole('radio', { name: '简洁摘要', exact: false }).check()
+  await page.getByRole('button', { name: '下一步', exact: true }).click()
+  await page.getByRole('radio', { name: '公开读者', exact: false }).check()
+  await page.getByRole('button', { name: '验证回答', exact: true }).click()
+  await page.getByText('公开回答需要足够的上下文，请选择完整回答。', { exact: true }).waitFor()
+  await page.getByRole('radio', { name: '完整回答', exact: false }).check()
+  await page.getByRole('button', { name: '下一步', exact: true }).click()
+  await page.getByRole('button', { name: '验证回答', exact: true }).click()
+  await page.locator('[data-sonner-toast]').waitFor()
+  checks.push({ source, name: 'questionnaire-cross-field-validation' })
+
+  await page.goto(`${origin}/docs/components/${source}/sidebar`, { waitUntil: 'domcontentloaded' })
+  const iframe = page.locator('.hd-official-example-frame').first()
+  const frame = iframe.contentFrame()
+  const sidebar = frame.locator('[data-slot="sidebar"][data-state]')
+  await sidebar.waitFor()
+  assert(await sidebar.getAttribute('data-state') === 'expanded', `${source}: sidebar initial state`)
+  await frame.locator('[data-slot="sidebar-trigger"]').click()
+  assert(await sidebar.getAttribute('data-state') === 'collapsed', `${source}: sidebar did not collapse`)
+  await page.keyboard.press('Control+b')
+  assert(await sidebar.getAttribute('data-state') === 'expanded', `${source}: sidebar shortcut did not expand`)
+  const container = await frame.locator('[data-slot="sidebar-container"]').boundingBox()
+  const space = await page.locator('.hd-official-frame-space').first().boundingBox()
+  assert(container.x >= space.x - 1 && container.x + container.width <= space.x + space.width + 1, `${source}: fixed sidebar escaped preview`)
+  await page.screenshot({ path: `output/playwright/official-sidebar-${source}-1920-1201.png` })
+  checks.push({ source, name: 'sidebar-toggle-shortcut-contained', container })
+
+  await example(source, 'message-scroller-demo', 'rhea')
+  const send = page.getByRole('button', { name: '发送', exact: true })
+  await send.click()
+  await page.locator('[data-slot="message-scroller-content"]').waitFor()
+  await page.waitForFunction(() => document.querySelectorAll('[data-slot="message-scroller-item"]').length >= 2)
+  await page.waitForFunction(() => document.querySelector('[data-slot="message-scroller-content"]')?.getAttribute('aria-busy') === 'false', null, { timeout: 30000 })
+  const content = await page.locator('[data-slot="message-scroller-content"]').innerText()
+  assert(content.length > 200, `${source}: streamed response was empty`)
+  const scroll = await page.locator('[data-slot="message-scroller-viewport"]').evaluate((node) => ({ height: node.clientHeight, total: node.scrollHeight, top: node.scrollTop }))
+  assert(scroll.height > 100, `${source}: message viewport collapsed`)
+  await page.getByRole('button', { name: '重置对话', exact: true }).click()
+  await page.getByText('开始新的对话', { exact: true }).waitFor()
+  checks.push({ source, name: 'message-scroller-streaming-reset', scroll })
+}
+const names = ['attachment', 'bubble', 'carousel', 'chart', 'combobox', 'command', 'data-table', 'direction', 'field', 'marker', 'menubar', 'message-scroller', 'message', 'navigation-menu', 'questionnaire', 'resizable', 'sidebar', 'toast', 'typography']
+for (const width of [1920, 615, 390]) {
+  await page.setViewportSize({ width, height: 1080 })
+  for (const name of names) {
+    await page.goto(`${origin}/docs/components/base/${name}`, { waitUntil: 'domcontentloaded' })
+    const frame = page.locator('.hd-official-example-frame').first().contentFrame()
+    await frame.locator('html[data-example-ready="true"]').waitFor({ state: 'attached' })
+    const metric = await page.evaluate(() => ({ viewport: innerWidth, scroll: document.documentElement.scrollWidth, width: document.querySelector('.hd-official-frame-space').getBoundingClientRect().width, height: document.querySelector('.hd-official-frame-space').getBoundingClientRect().height }))
+    assert(metric.scroll <= width, `${name}: parent overflow at ${width}`)
+    assert(metric.width > 250 && metric.height >= 288, `${name}: collapsed preview at ${width}`)
+    layouts.push({ name, ...metric })
+  }
+}
+await page.setViewportSize({ width: 1920, height: 1080 })
+await page.goto(`${origin}/docs/components/base/data-table`, { waitUntil: 'domcontentloaded' })
+await page.locator('.hd-official-example-frame').first().contentFrame().getByRole('table').waitFor()
+await page.screenshot({ path: 'output/playwright/official-data-table-1920-1201.png' })
+return { result: errors.length ? 'failed' : 'passed', checks, layoutChecks: layouts.length, errors }

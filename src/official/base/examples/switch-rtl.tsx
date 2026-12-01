@@ -1,0 +1,58 @@
+// Adapted from shadcn/ui MIT, snapshot b4a618b97e35f5dadf3a00d51f410c84a2567d4d.
+"use client"
+
+import * as React from "react"
+
+import {
+  useTranslation,
+  type Translations,
+} from "../../shared/language-selector"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+} from "../ui/field"
+import { Switch } from "../ui/switch"
+
+const translations: Translations = {
+  en: {
+    dir: "ltr",
+    values: {
+      label: "跨设备共享",
+      description:
+        "在设备间共享专注状态，离开应用时关闭。",
+    },
+  },
+  ar: {
+    dir: "rtl",
+    values: {
+      label: "المشاركة عبر الأجهزة",
+      description:
+        "يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.",
+    },
+  },
+  he: {
+    dir: "rtl",
+    values: {
+      label: "שיתוף בין מכשירים",
+      description: "המיקוד משותף בין מכשירים, וכבה כשאתה עוזב את האפליקציה.",
+    },
+  },
+}
+
+export function SwitchRtl() {
+  const { dir, t } = useTranslation(translations, "ar")
+
+  return (
+    <Field orientation="horizontal" className="max-w-sm" dir={dir}>
+      <FieldContent>
+        <FieldLabel htmlFor="switch-focus-mode-rtl" dir={dir}>
+          {t.label}
+        </FieldLabel>
+        <FieldDescription dir={dir}>{t.description}</FieldDescription>
+      </FieldContent>
+      <Switch id="switch-focus-mode-rtl" dir={dir} />
+    </Field>
+  )
+}

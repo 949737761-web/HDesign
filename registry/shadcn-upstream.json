@@ -1,0 +1,1614 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hdesign-shadcn-upstream",
+  "title": "shadcn/ui 官方源码",
+  "description": "HDesign 内置的 shadcn/ui new-york-v4 核心 UI 源码清单，可复制到消费者项目继续编辑。",
+  "upstream": {
+    "name": "shadcn/ui",
+    "repository": "https://github.com/shadcn-ui/ui",
+    "snapshot": "b4a618b97e35f5dadf3a00d51f410c84a2567d4d",
+    "sourceRoot": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui"
+  },
+  "items": [
+    {
+      "name": "accordion",
+      "title": "accordion (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/accordion.tsx",
+          "target": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/accordion.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "title": "alert-dialog (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/alert-dialog.tsx",
+          "target": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/alert-dialog.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "alert",
+      "title": "alert (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/alert.tsx",
+          "target": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/alert.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "aspect-ratio (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/aspect-ratio.tsx",
+          "target": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/aspect-ratio.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "attachment",
+      "title": "attachment (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/attachment.tsx",
+          "target": "src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/attachment.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "title": "avatar (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/avatar.tsx",
+          "target": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/avatar.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "title": "badge (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/badge.tsx",
+          "target": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/badge.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "title": "breadcrumb (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/breadcrumb.tsx",
+          "target": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/breadcrumb.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "bubble",
+      "title": "bubble (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/bubble.tsx",
+          "target": "src/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/bubble.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "button-group",
+      "title": "button-group (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/button-group.tsx",
+          "target": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "separator"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/button-group.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "title": "button (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/button.tsx",
+          "target": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/button.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "calendar",
+      "title": "calendar (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/calendar.tsx",
+          "target": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/calendar.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "card",
+      "title": "card (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/card.tsx",
+          "target": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/card.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "carousel",
+      "title": "carousel (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/carousel.tsx",
+          "target": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/carousel.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "chart",
+      "title": "chart (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/chart.tsx",
+          "target": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/chart.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "checkbox",
+      "title": "checkbox (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/checkbox.tsx",
+          "target": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/checkbox.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "collapsible",
+      "title": "collapsible (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/collapsible.tsx",
+          "target": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/collapsible.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "combobox",
+      "title": "combobox (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/combobox.tsx",
+          "target": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/combobox.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "command",
+      "title": "command (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/command.tsx",
+          "target": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dialog"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/command.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "context-menu",
+      "title": "context-menu (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/context-menu.tsx",
+          "target": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/context-menu.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "title": "dialog (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/dialog.tsx",
+          "target": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/dialog.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "direction",
+      "title": "direction (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/direction.tsx",
+          "target": "src/components/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/direction.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "drawer",
+      "title": "drawer (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/drawer.tsx",
+          "target": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "vaul"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/drawer.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "dropdown-menu (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+          "target": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "title": "empty (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/empty.tsx",
+          "target": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/empty.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "field",
+      "title": "field (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/field.tsx",
+          "target": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "label",
+        "separator"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/field.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "form",
+      "title": "form (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/form.tsx",
+          "target": "src/components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui",
+        "react-hook-form"
+      ],
+      "registryDependencies": [
+        "label"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/form.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "hover-card",
+      "title": "hover-card (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/hover-card.tsx",
+          "target": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/hover-card.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "input-group",
+      "title": "input-group (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/input-group.tsx",
+          "target": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/input-group.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "input-otp",
+      "title": "input-otp (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/input-otp.tsx",
+          "target": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "input-otp",
+        "lucide-react"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/input-otp.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "input",
+      "title": "input (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/input.tsx",
+          "target": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/input.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "item",
+      "title": "item (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/item.tsx",
+          "target": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "separator"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/item.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "kbd",
+      "title": "kbd (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/kbd.tsx",
+          "target": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/kbd.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "title": "label (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/label.tsx",
+          "target": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/label.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "marker",
+      "title": "marker (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/marker.tsx",
+          "target": "src/components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/marker.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "menubar",
+      "title": "menubar (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/menubar.tsx",
+          "target": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/menubar.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "message-scroller",
+      "title": "message-scroller (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/message-scroller.tsx",
+          "target": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@shadcn/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/message-scroller.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "message",
+      "title": "message (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/message.tsx",
+          "target": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/message.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "native-select",
+      "title": "native-select (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/native-select.tsx",
+          "target": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/native-select.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "title": "navigation-menu (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/navigation-menu.tsx",
+          "target": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/navigation-menu.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "pagination",
+      "title": "pagination (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/pagination.tsx",
+          "target": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/pagination.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "popover",
+      "title": "popover (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/popover.tsx",
+          "target": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/popover.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "title": "progress (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/progress.tsx",
+          "target": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/progress.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "radio-group",
+      "title": "radio-group (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/radio-group.tsx",
+          "target": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/radio-group.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "resizable",
+      "title": "resizable (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/resizable.tsx",
+          "target": "src/components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react-resizable-panels"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/resizable.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "scroll-area",
+      "title": "scroll-area (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/scroll-area.tsx",
+          "target": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/scroll-area.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "select",
+      "title": "select (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/select.tsx",
+          "target": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/select.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "separator",
+      "title": "separator (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/separator.tsx",
+          "target": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/separator.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "sheet",
+      "title": "sheet (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/sheet.tsx",
+          "target": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/sheet.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "sidebar",
+      "title": "sidebar (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/sidebar.tsx",
+          "target": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/hooks/use-mobile.ts",
+          "target": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/sidebar.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "title": "skeleton (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/skeleton.tsx",
+          "target": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/skeleton.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "slider",
+      "title": "slider (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/slider.tsx",
+          "target": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/slider.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "sonner",
+      "title": "sonner (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/sonner.tsx",
+          "target": "src/components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react",
+        "next-themes",
+        "sonner"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/sonner.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "spinner",
+      "title": "spinner (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/spinner.tsx",
+          "target": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/spinner.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "title": "switch (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/switch.tsx",
+          "target": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/switch.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "table",
+      "title": "table (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/table.tsx",
+          "target": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/table.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "title": "tabs (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/tabs.tsx",
+          "target": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/tabs.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "title": "textarea (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/textarea.tsx",
+          "target": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/textarea.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "toggle-group",
+      "title": "toggle-group (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/toggle-group.tsx",
+          "target": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "toggle"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/toggle-group.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "toggle",
+      "title": "toggle (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/toggle.tsx",
+          "target": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/toggle.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "title": "tooltip (shadcn/ui)",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "vendor/shadcn-ui/apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+          "target": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "meta": {
+        "source": "shadcn/ui",
+        "sourcePath": "apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+        "editable": true,
+        "importAliases": {
+          "@/registry/new-york-v4/ui/*": "@/components/ui/*",
+          "@/registry/new-york-v4/hooks/*": "@/hooks/*",
+          "@/registry/new-york-v4/lib/*": "@/lib/*"
+        }
+      }
+    }
+  ]
+}

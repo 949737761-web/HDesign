@@ -1,0 +1,7 @@
+import * as React from "react"
+import * as SwitchPrimitive from "@radix-ui/react-switch"
+import { cn } from "../lib/cn"
+
+export const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>>(({ className, ...props }, ref) => <SwitchPrimitive.Root ref={ref} className={cn("abc-switch", className)} {...props}><SwitchPrimitive.Thumb className="abc-switch-thumb" /></SwitchPrimitive.Root>)
+Switch.displayName = SwitchPrimitive.Root.displayName
+

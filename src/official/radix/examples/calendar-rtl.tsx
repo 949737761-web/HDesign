@@ -1,0 +1,50 @@
+// Adapted from shadcn/ui MIT, snapshot b4a618b97e35f5dadf3a00d51f410c84a2567d4d.
+"use client"
+
+import * as React from "react"
+import { arSA, he } from "react-day-picker/locale"
+
+import {
+  useTranslation,
+  type Translations,
+} from "../../shared/language-selector"
+import { Calendar } from "../ui/calendar"
+
+const translations: Translations = {
+  en: {
+    dir: "ltr",
+    values: {},
+  },
+  ar: {
+    dir: "rtl",
+    values: {},
+  },
+  he: {
+    dir: "rtl",
+    values: {},
+  },
+}
+
+const locales = {
+  ar: arSA,
+  he: he,
+} as const
+
+export function CalendarRtl() {
+  const { dir, language } = useTranslation(translations, "ar")
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={setDate}
+      className="rounded-lg border [--cell-size:--spacing(9)]"
+      captionLayout="dropdown"
+      dir={dir}
+      locale={
+        dir === "rtl" ? locales[language as keyof typeof locales] : undefined
+      }
+    />
+  )
+}

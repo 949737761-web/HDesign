@@ -1,0 +1,87 @@
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "registry/official-sources.json"), "utf8"))
+
+export function installOfficialSource({ cwd, names, base = "base", overwrite = false }, ensureDependencies) {
+  if (!["base", "radix"].includes(base)) throw new Error('source add --base must be "base" or "radix"')
+  const available = manifest.files.filter((file) => file.startsWith(`${base}/ui/`)).map((file) => path.basename(file, ".tsx"))
+  const examples = manifest.files.filter((file) => file.startsWith(`${base}/examples/`)).map((file) => path.basename(file, ".tsx"))
+  const requested = names.includes("all") ? available : names
+  for (const name of requested) if (!available.includes(name) && !examples.includes(name)) throw new Error(`Unknown ${base} source component or example: ${name}`)
+  const isRouter = ["react-router.config.ts", "react-router.config.js"].some((file) => fs.existsSync(path.join(cwd, file)))
+  const directory = isRouter ? "app" : "src"
+  const configFile = path.join(cwd, "tsconfig.json")
+  const config = fs.existsSync(configFile) ? fs.readFileSync(configFile, "utf8") : ""
+  const alias = isRouter && /"~\/\*"\s*:/.test(config) && !/"@\/\*"\s*:/.test(config) ? "~" : "@"
+  const files = new Set()
+  function visit(relative) {
+    if (files.has(relative)) return
+    files.add(relative)
+    const source = fs.readFileSync(path.join(packageRoot, "src/official", relative), "utf8")
+    for (const [, module] of source.matchAll(/from "([^\"]+)"/g)) {
+      if (!module.startsWith(".")) continue
+      const absolute = path.posix.normalize(path.posix.join(path.posix.dirname(relative), module))
+      const target = [absolute + ".tsx", absolute + ".ts"].find((candidate) => fs.existsSync(path.join(packageRoot, "src/official", candidate)))
+      if (!target) throw new Error(`Unresolved source dependency: ${relative}: ${module}`)
+      visit(target)
+    }
+  }
+  requested.forEach((name) => visit(`${base}/${available.includes(name) ? "ui" : "examples"}/${name}.tsx`))
+  function destination(relative) {
+    if (relative.startsWith(`${base}/ui/`)) return `${directory}/components/ui/${path.posix.basename(relative)}`
+    if (relative.startsWith(`${base}/examples/`)) return `${directory}/components/examples/${path.posix.basename(relative)}`
+    if (relative.startsWith(`${base}/app-components/`)) return `${directory}/components/hdesign/${path.posix.basename(relative)}`
+    if (relative.startsWith(`${base}/lib/`)) return `${directory}/lib/hdesign-${path.posix.basename(relative)}`
+    if (relative.startsWith(`${base}/hooks/`)) return `${directory}/hooks/${path.posix.basename(relative)}`
+    if (relative.startsWith(`${base}/app-hooks/`)) return `${directory}/hooks/hdesign-${path.posix.basename(relative)}`
+    if (relative === "shared/icons.tsx") return `${directory}/icons/hdesign-official.tsx`
+    if (relative === "shared/lucide-icons.tsx") return `${directory}/icons/hdesign-glyphs.tsx`
+    if (relative === "shared/language-selector.tsx") return `${directory}/lib/hdesign-language-selector.tsx`
+    if (["shared/link.tsx", "shared/image.tsx"].includes(relative)) return `${directory}/components/hdesign/${path.posix.basename(relative)}`
+    throw new Error(`Unsupported consumer file: ${relative}`)
+  }
+  const writes = []
+  const dependencies = new Set()
+  for (const relative of files) {
+    let source = fs.readFileSync(path.join(packageRoot, "src/official", relative), "utf8")
+    source = source.replace(/from "([^\"]+)"/g, (all, module) => {
+      if (!module.startsWith(".")) { if (!["react", "react-dom"].includes(module)) dependencies.add(module); return all }
+      const absolute = path.posix.normalize(path.posix.join(path.posix.dirname(relative), module))
+      const target = [...files].find((candidate) => candidate === absolute + ".tsx" || candidate === absolute + ".ts")
+      const mapped = destination(target).replace(`${directory}/`, `${alias}/`).replace(/\.tsx?$/, "")
+      return `from "${mapped}"`
+    })
+    writes.push([destination(relative), source])
+  }
+  const styles = fs.readFileSync(path.join(packageRoot, "src/create-preview/preview.css"), "utf8")
+    .replace('@import "./tailwind.css";', '@import "./hdesign-state.css";')
+    .replace('@import "./style-nova.css" layer(components);', '@import "./hdesign-nova.css" layer(components);\n@import "./hdesign-rhea.css" layer(components);')
+    .replace(/^@import "\.\/style-(?:vega|maia)\.css" layer\(components\);\r?\n/gm, "")
+    .replace('@source "./**/*.{ts,tsx}";', '@source "../components/**/*.{ts,tsx}";')
+    .replace(/@font-face[^\n]+\r?\n/g, "")
+    .replace(/\/\* The official seven-column specimen[\s\S]*$/, "")
+  writes.push([`${directory}/styles/hdesign-official.css`, styles])
+  writes.push([`${directory}/styles/hdesign-nova.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/style-nova.css"), "utf8")])
+  writes.push([`${directory}/styles/hdesign-rhea.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-rhea.css"), "utf8")])
+  writes.push([`${directory}/styles/hdesign-state.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/tailwind.css"), "utf8")])
+  writes.push([`${directory}/components/ui/HDesign-LICENSE.md`, fs.readFileSync(path.join(packageRoot, "vendor/shadcn-ui/LICENSE.md"), "utf8")])
+  if (!fs.existsSync(path.join(cwd, "postcss.config.mjs")) && !fs.existsSync(path.join(cwd, "postcss.config.js")) && !fs.existsSync(path.join(cwd, "postcss.config.cjs"))) writes.push(["postcss.config.mjs", 'export default { plugins: { "@tailwindcss/postcss": {} } }\n'])
+  // Inspect every target before writing. An overlap never partially installs.
+  for (const [relative, source] of writes) {
+    const target = path.join(cwd, relative)
+    if (fs.existsSync(target) && fs.readFileSync(target, "utf8") !== source && !overwrite) throw new Error(`target exists: ${relative}; inspect it before using --overwrite`)
+  }
+  ensureDependencies(cwd, [{ dependencies: [...dependencies] }], true)
+  for (const [relative, source] of writes) {
+    const target = path.join(cwd, relative)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.writeFileSync(target, source)
+    console.log(`copied ${relative}`)
+  }
+  console.log(`Installed ${requested.length} ${base} component/example entry(s), including ${files.size} source files.`)
+  console.log(`Import "${alias}/styles/hdesign-official.css" once in your application entry; add className="style-nova" to the root html element.`)
+  console.log(`Use ${alias}/components/ui/<component> imports. Existing Tailwind/PostCSS configuration must enable @tailwindcss/postcss.`)
+}

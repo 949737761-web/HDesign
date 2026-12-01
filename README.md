@@ -1,0 +1,178 @@
+# HDesign 医疗级前端组件系统
+
+基于 shadcn/ui 开源源码与工程方法构建，融合 Figma 医疗视觉规范和 Tabler Icons 的垂直类前端组件系统。
+
+## 当前实现
+
+- React 19 + TypeScript + Vite
+- Noto Sans SC 字体和 Figma-derived HDesign Token
+- Tabler Icons 官方图标适配层
+- HDesign 官方 Logo 素材（`public/assets/hdesign-logo.png`）
+- Radix headless primitives 封装
+- 基础组件：Button、Input、Textarea、Field、Form、Select、Tabs、Accordion、Card、Badge、Dialog、Drawer、Popover、Tooltip、Checkbox、Radio、Switch、Empty、Pagination、Search Field
+- 医疗组件：Patient Summary、Charge Item Row、Charge Items Card、Recommendation Drawer、Charge Project List、Charge Detail Panel、Cashier Patient Editor、Cashier Benefits Panel
+- Registry 元数据和本地校验脚本（当前 97 个 HDesign 条目，含区块与内部基础条目）
+- 登录 / 注册各 5 个、仪表盘 1 个、侧边栏 16 个上游适配区块，支持真实响应式预览、源码浏览、CLI 安装
+- `vendor/shadcn-ui` 完整上游源码快照与适配说明
+- shadcn/ui `new-york-v4` 官方核心 UI 源码清单（61 个组件文件）与复制命令
+- 响应式收费工作台 Playground
+
+本地查看已构建网站：先执行 `npm run build`，再执行 `npm run preview`，打开 `http://127.0.0.1:5174`。开发热更新仍使用 `npm run dev -- --port 5174`；本轮组件回归与交付优先使用生产预览。
+
+源码仓库：[949737761-web/HDesign](https://github.com/949737761-web/HDesign)。GitHub Pages 预览目标：[HDesign 在线预览](https://949737761-web.github.io/HDesign/)。`main` 分支通过 GitHub Actions 自动构建部署，具体配置见 [部署说明](docs/github-pages.md)。链接是否已上线，以 Actions 部署结果为准。
+
+## 作为组件库使用
+
+当前已验证本地构建、CLI 源码安装与消费项目构建；尚未验证 npm 公共发布。下面的包名命令需要先安装本地打包产物，不能据此推断该名称已可从 npm 下载。
+
+在本仓库执行 `npm pack` 后，将生成的 `.tgz` 包路径交给消费项目的 `npm install <本地包路径>`，或直接使用下文的本地 CLI。
+
+```bash
+npm install hdesign-medical-ui
+```
+
+```tsx
+import { Button, SearchField, PatientSummary } from "hdesign-medical-ui"
+import "hdesign-medical-ui/styles.css"
+
+export function Example() {
+  return <Button onClick={() => console.log("确认")}>确认收费</Button>
+}
+```
+
+本地开发时可以直接使用库构建：
+
+```bash
+npm run build:lib
+```
+
+产物为 `dist-lib/hdesign-medical-ui.js`、`dist-lib/hdesign-medical-ui.css` 和 TypeScript 声明文件；应用预览仍输出到 `dist/`。
+
+## Registry 源码接入
+
+截至 2026-12-01，固定快照中的 64 类组件文档已接入，包含 Base UI / Radix 两个版本、922 个示例引用、914 个独立示例源文件。覆盖组合框、命令面板、数据表格、导航菜单、问卷、侧边栏、消息滚动、附件等；页面可切换对应版本，查看变体、组合结构、API 与源码。Radix 通知保留官方 Sonner 实现；数据表格与日期选择器是组合示例，排版页是工具类示例。覆盖数量不代表所有交互与视觉已完成验收，也不代表官网新增内容已全部覆盖，逐项记录见 `docs/parity-audit.md`。
+
+```bash
+node scripts/hdesign-ui.mjs source add button dialog input --base base --cwd ../your-app
+node scripts/hdesign-ui.mjs source add button dialog input --base radix --cwd ../another-app
+node scripts/hdesign-ui.mjs source add date-picker-demo drawer-demo --base base --cwd ../your-app
+node scripts/hdesign-ui.mjs source add data-table-demo sidebar-demo questionnaire-validation --base radix --cwd ../another-app
+```
+
+默认使用 `src/components/ui` 与 `@/*`；检测到 React Router 配置时使用 `app/components/ui`，并保留已有的 `~/*` 别名。完整示例写入 `components/examples`，所需 UI、hooks、Markdown / 消息动画、图片 / 链接适配器、Tabler 图标、Nova / Rhea 样式与 MIT 许可证一起递归复制，并补充 package.json 依赖清单。完成后运行包管理器安装依赖。`all` 只安装基础组件；完整示例按名称显式安装。
+
+```tsx
+import "@/styles/hdesign-official.css"
+import { Button } from "@/components/ui/button"
+// 根 html 元素加入 className="style-nova"；深色时加入 dark。
+// 使用消息类官方 Rhea 示例时，将示例容器设置为 className="style-rhea"。
+```
+
+这两种实现使用各自的官方 API；Base UI 通常使用 `render`，Radix 通常使用 `asChild`。不要在同一组件目录混装两种实现。已有不同内容时安装器会停止，保留用户修改；检查后再决定是否使用 `--overwrite`。
+
+`npm run sync:component-docs` 从固定上游快照生成这些文件，行为修正在 `scripts/official-doc-enhancements.mjs`，中文内容位于 `scripts/component-doc-*.json`。`npm run test:official-source` 验证消费端的两种实现、React Router 别名、依赖、TypeScript、Tailwind 与覆盖保护。它是本地验证，不代表公共 npm 发布。
+
+以下为既有 HDesign 封装及旧上游源码的安装入口，API 与上述官方 Nova 入口分别维护。
+
+```bash
+npx hdesign-medical-ui init --preset b0
+npx hdesign-medical-ui add button input select
+```
+
+`init` 会生成可编辑的 `components.json` 和 `src/styles/tokens.css`。Create 页选择的颜色、圆角、字体等配置会成为 CLI 参数，写入语义变量；已有同名文件时默认停止，只有明确传入 `--overwrite` 才会覆盖。字体选项使用系统字体回退，若选择 Inter 或 Geist，消费项目需自行加载对应字体文件。
+
+Create 配置也可以直接在命令行传入，例如：
+
+```bash
+npx hdesign-medical-ui init --preset b1 --style vega --base gray --theme blue --chart blue --heading noto-sans-sc --font inter --radius rounded --menu soft --accent solid
+```
+
+可用参数：`--style nova|vega|maia`、`--base neutral|stone|gray|zinc`、`--theme hdesign|neutral|blue|green|rose`、`--chart neutral|blue|green|orange`、`--heading` / `--font noto-sans-sc|inter|geist`、`--radius default|compact|rounded`、`--menu solid|soft|compact-solid`、`--accent subtle|solid|muted`。
+
+本地仓库调试也可以直接运行：
+
+```bash
+node scripts/hdesign-ui.mjs list
+node scripts/hdesign-ui.mjs add patient-summary search-field --cwd ../your-app
+```
+
+`add` 会递归解析 `registryDependencies`，按原目录结构复制源码；目标文件已存在时默认停止，确认后可追加 `--overwrite`。
+
+完整 shadcn/ui 源码位于 `vendor/shadcn-ui`，其中官方 `new-york-v4` 核心 UI 可直接复制：
+
+```bash
+node scripts/hdesign-ui.mjs upstream list
+node scripts/hdesign-ui.mjs upstream add button table calendar --cwd ../your-app
+node scripts/hdesign-ui.mjs upstream add all --cwd ../your-app
+```
+
+这些文件保持 shadcn/ui 官方行为和 Tailwind 类结构，默认写入消费者项目的 `src/components/ui`。CLI 会根据源码导入自动补充外部依赖、递归复制内部 UI 依赖，并把仓库内部别名规范化为消费者可用的 `@/components/ui`、`@/lib` 和 `@/hooks` 路径；HDesign 覆盖组件则继续使用本项目的 Token、Tabler Icons 和医疗交互约束。
+
+`upstream add` 同时生成 `src/styles/upstream.css` 和 `postcss.config.mjs`，补充 Tailwind v4、PostCSS 及浮层动效依赖。Vite 应用需在入口依次导入 `./styles/tokens.css`、`./styles/upstream.css`，并在执行应用构建前安装依赖。若项目已有 PostCSS 配置，CLI 不会覆盖，需确认其中启用了 `@tailwindcss/postcss`。当前上游源文件仍沿用 shadcn/ui 的 Lucide 图标；Tabler 图标约束适用于 HDesign 覆盖组件，不能把上游源码直接宣称为全量 Tabler 适配。
+
+## 页面区块
+
+`/blocks` 展示精选页面区块；`/blocks/login`、`/blocks/signup` 各展示 5 个认证区块，并包含仪表盘与 16 种侧边栏。页面结构和 Tailwind 类来自固定 shadcn/ui 快照，仅适配中文、HDesign 变量、Tabler 图标及交互字段元数据。
+
+```bash
+node scripts/hdesign-ui.mjs init --cwd ../your-app
+node scripts/hdesign-ui.mjs add login-03 signup-04 --cwd ../your-app
+```
+
+CLI 同时复制共享 UI、变量、许可证及图片，配置 Tailwind/PostCSS 依赖。安装依赖后，在应用入口导入 `./styles/tokens.css` 和 `./styles/upstream.css`，不要将旧 `components.css` 的全局规则作为这些上游区块的样式依赖。
+
+```tsx
+import LoginPage from "./blocks/login-03/page"
+
+export function SignIn() {
+  return <LoginPage onSubmit={async event => {
+    event.preventDefault()
+    const form = event.target as HTMLFormElement
+    const data = new FormData(form)
+    // 将 data 交给你自己的认证接口；组件不内置账号服务。
+    console.log(data.get("email"))
+  }} />
+}
+```
+
+原生必填、邮箱和密码长度约束保留。确认密码一致性、认证接口、错误消息、提交中状态、服务条款链接和社交登录由业务层接入；网站预览的校验提示不是登录或注册成功。详见 [区块适配与验收范围](docs/blocks-parity.md) 和 [认证接入](docs/auth-integration.md)。
+
+## 启动
+
+```bash
+npm install
+npm run dev
+```
+
+构建和校验：
+
+```bash
+npm run build
+npm run validate:registry
+```
+
+## 目录
+
+```text
+src/tokens       Token 源文件
+src/styles       CSS Variables 和组件样式
+src/icons        Tabler 图标适配
+src/components   基础组件
+src/medical      医疗业务组件
+registry         shadcn 风格 Registry
+scripts          校验脚本
+vendor/shadcn-ui 完整 shadcn/ui 上游源码快照
+```
+
+## 设计原则
+
+Figma 文件只作为视觉、Token、状态和业务语义参考，不作为运行时依赖，也不在本项目中写回 Figma。
+
+医疗业务组件只接收受控数据，不自行持久化患者信息。生产接入时，收费金额应使用整数分或 Decimal，敏感操作应由业务层提供权限、审计、幂等和二次确认契约。
+
+## 组件分层
+
+- `src/components`：无业务语义的可访问原子组件，内部使用 Radix headless primitives。
+- `src/medical`：面向收银、患者和收费流程的受控业务组件。
+- `src/styles`：全局 Token 与组件样式，运行时不依赖 Figma。
+- `registry`：按 shadcn/ui 方式描述依赖、类别、状态和医疗约束，后续可接入 CLI 分发。

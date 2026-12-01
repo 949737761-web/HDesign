@@ -1,0 +1,12 @@
+await page.setViewportSize({ width: 1920, height: 1080 })
+await page.goto('https://ui.shadcn.com/docs/components/base/dialog')
+await page.getByRole('button', { name: 'Open Dialog', exact: true }).first().waitFor()
+await page.screenshot({ path: 'output/playwright/reference-dialog-doc-1920-1123.png' })
+const reference = await page.getByRole('button', { name: 'Open Dialog', exact: true }).first().evaluate((element) => ({ box: element.getBoundingClientRect().toJSON(), font: getComputedStyle(element).fontSize, radius: getComputedStyle(element).borderRadius, padding: getComputedStyle(element).padding }))
+await page.getByRole('button', { name: 'Open Dialog', exact: true }).first().click()
+await page.getByRole('dialog').waitFor()
+await page.waitForTimeout(200)
+await page.screenshot({ path: 'output/playwright/reference-dialog-open-1920-1123.png' })
+const modal = await page.getByRole('dialog').boundingBox()
+await page.keyboard.press('Escape')
+return { reference, modal, headings: await page.locator('article h2').allTextContents() }

@@ -1,0 +1,164 @@
+# HDesign / shadcn/ui 还原核验
+
+更新日期：2026-12-01。npm 配置与发布按用户要求暂停。
+
+## 2026-12-01 第二批：固定快照内文档接入
+
+- 新增剩余 19 类文档：Attachment、Bubble、Carousel、Chart、Combobox、Command、Data Table、Direction、Field、Marker、Menubar、Message Scroller、Message、Navigation Menu、Questionnaire、Resizable、Sidebar、Toast、Typography。
+- 累计 64 类、Base UI / Radix 两个版本，922 个示例引用（462 / 460），去重为 914 个独立示例文件；122 个 UI 文件（每套 61 个），1053 个源依赖文件。这个范围覆盖本地固定快照的组件文档，不能等同于当前官网全部内容或所有状态均已验收。
+- 保留官方实现差异：Radix 通知使用 Sonner；数据表格与日期选择器按组合模型提供安装命令；Typography 以工具类完整示例安装，不提供不存在的根组件。组合 API 引用不再错误固定到 Calendar / Popover。
+- 自动收集官方 app components 与 lib 依赖，增加 Markdown、消息动画与模拟消息流的源码安装。源码复制路径与安装器一致。保留原始 MIT 快照，未修改 vendor 文件。
+- 消息类示例根据官方声明加载 Rhea 样式，其余使用 Nova；CLI 同时复制两份样式，代码展开区标注 Rhea 容器类。所有新增运行时图标均适配为 Tabler，未保留 Lucide / Next 运行时导入。
+- 接入官方 preview 的 align、hideCode 和 block 参数。Sidebar 固定定位限制在预览区域；两套阅读方向分别使用对应的 DirectionProvider。
+- 修复菜单示例勾选 / 单选状态：在示例根组件持有状态，浮层关闭后重开仍保留选择；不修改基础组件的官方受控 API。命令弹窗选择条目后关闭，并给出对应演示反馈。
+- 文档中的说明、代码块与示例按官方原顺序呈现，补充表格、编号列表、引用与链接显示；重复章节标题生成唯一锚点，避免目录跳转冲突。
+- 修复固定 iframe 导致 loading="lazy" 失效的问题：基于文档占位元素的 IntersectionObserver 加载示例。实测组合框文档共 12 个预览，初始仅加载 1 个，滚动后逐步加载；已加载示例保留当前状态。
+- 补充中文标题、说明、菜单、问卷与消息演示控件；英文长正文和部分样例数据仍需继续本地化。
+
+### 第二批验证
+
+- 914 个独立示例在生产预览中全部加载、非空渲染，未捕获页面异常；640px 根页面未检测到横向溢出。此项只证明基础渲染可用，不覆盖每个状态和全部像素差异。
+- `qa-official-completion-browser.js`：两种实现各 8 组，共 16 组通过。包含组合框搜索 / 空结果 / 键盘 / 清空 / 多选 / 移除、命令搜索与选择关闭、菜单子项与勾选、导航浮层、数据表格筛选 / 排序 / 选择 / 列显隐、键盘调整面板与通知撤销。
+- `qa-official-completion-details-browser.js`：两种实现各 5 组，共 10 组通过。包含轮播、问卷单选多选提交、跨字段校验、侧边栏折叠 / Control+B / 定位边界、预设消息流播放与重置。19 个页面 × 1920 / 615 / 390 三档宽度共 57 次布局检查通过。
+- `qa-official-menu-persistence-browser.js`：两套菜单复选及 Radix 单选关闭重开后的值保持通过。
+- 最终状态补丁后，单页顺序回归受影响的 79 个菜单 / 命令示例（包含 RTL），全部渲染通过，无页面异常及根页面横向溢出。
+- `qa-official-doc-loading-browser.js`：按需加载、重复标题锚点、Data Table 隐藏代码面板、组合安装、Typography 安装、Sidebar 属性表共 6 项通过。
+- 官网组合框现场测量：高 32px、字号 14px、圆角 10px，与本地一致；本地宽 233.20px、官网 237.20px，保留字体与文案宽度差异。对照图为 `reference-combobox-1920-1201.png`，本地有两套 `official-combobox-*`、`official-menubar-*`、`official-navigation-*`、`official-sidebar-*` 和 `official-data-table-1920-1201.png`，均为 1920×1080。
+- 独立消费项目验证扩展到 15 种完整示例，包括表格、问卷校验、Sidebar、消息流和 Markdown；Base UI / Radix、React Router 别名、TypeScript、Tailwind 和用户改动保护通过。既有 `test:install` 的 39 个 HDesign 组件、61 个旧上游组件、27 个区块与认证适配器回归通过。
+- 新增依赖后修复 Streamdown 和 Zod 的生产依赖通告；`npm audit --omit=dev` 实测 0 项。不代表开发依赖或产品安全审计已经全部完成。
+- 本批最终网站构建、库构建、12 项单元测试、registry 校验与消费端源码检查通过。构建仍报告大 chunk，以及 Zod 中纯函数注释被 Rollup 忽略的提示；这两项仍保留在后续优化范围。
+- 收尾时开发服务重启后仍发生请求超时，已将 5174 切换为已构建的生产预览并实测 HTTP 200；`npm run preview` 可复用该模式，运行前需先 `npm run build`。文档清单在预览中可通过 `/registry/official-docs.json` 读取，浏览器回归不再依赖开发服务器。
+
+### 第二批后仍未完成
+
+1. 官网 React Aria 第三套实现，以及固定快照后新增的 Code Block、Trace 等内容。
+2. 64 类文档每个示例的所有状态、RTL、深浅色、触屏和视觉差异验收；当前仅对指定核心交互做了实测。
+3. Create 其余官方配置、Dashboard / Sidebar 所有区块逐项回归，以及 Charts / Typeset / 首页与其余文档的完整对照。
+4. 长正文和样例数据中文化、自托管字体、生产包与文档数据分割、预览 CSS 裁剪，以及开发模式启动和资源压力。当前仍有大 chunk 警告，Markdown 语法包也增加了按需资源；本轮交付先使用稳定的生产预览。
+5. 公共 npm 配置与发布继续暂停。消息流为官方预设的本地模拟，不连接真实 AI / 账户服务，也不代表医疗业务或生产认证已经完成。
+
+下面第一批的未完成条目保留为历史检查点；组件文档数量与接入范围以本节为准。
+
+## 2026-12-01 新增进展
+
+- 官方独立文档由 12 类扩展到 45 类：新增提示、纵横比、头像、面包屑、按钮组、日历、卡片、可折叠区域、上下文菜单、日期选择器、抽屉、下拉菜单、空状态、悬停卡片、输入组合、验证码、列表项、快捷键、标签、原生选择器、分页、进度、单选组、滚动区域、分割线、侧边页、骨架屏、滑块、加载指示器、表格、切换按钮及切换按钮组。各自保留 Base UI 与 Radix 实现、官方变体和组合结构。
+- 共有 653 个文档示例引用（Base UI 328、Radix 325），去重为 649 个独立示例文件；另有 90 个基础 UI 文件。生成器记录 746 个源码依赖文件，此数不包含生成的 shared 适配器。数量用于描述接入范围，不等同于全部状态、移动端和视觉均已验收。
+- 安装器新增完整示例安装：`source add date-picker-demo drawer-demo --base base`。示例写入 `components/examples`，递归处理 UI、app hooks、工具函数、Tabler 图标、图片 / 链接适配器；消费端 Tailwind 扫描所有已安装组件与示例。
+- 修复依赖识别把 `react-day-picker` 等误当 React 核心而跳过的问题；保留源码改动保护与重复安装。支持 React Router 的 `app` 与 `~/*`。
+- 日期选择器保持官方组合模型：安装 button / calendar / popover 和 date-fns，显示真实组合源码，不再输出不存在的独立 `date-picker.tsx` 或无效安装命令。复制示例时 hooks、shared、UI 导入路径与安装器输出一致。
+- 隔离预览保持稳定的视口尺寸，平时裁切到示例区，打开浮层时解除裁切，触发器始终按原位置锚定；预览占位与代码区不变。避免 Base UI Select 因 iframe resize 自动关闭，日历、子菜单也不再被裁切。Dialog / Drawer / Sheet 的模态行为保留。
+- 将 Create 的满屏最小高度、背景和滚动规则限定到 `.hd-create-canvas`，不再影响文档中的日历、骨架屏、卡片与滚动组件；将保护性最大宽度规则放入基础样式层，组件自身的 `max-w-*` 优先。画布内边距恢复官方 40px。
+- Sheet 资料示例增加本地保存、必填禁用、重新打开回填及取消草稿；Radix Drawer 增加本地目标确认提示；统一加载 Toaster。Context Menu 主示例的固定勾选值改为可切换的默认值。没有接通真实账户、配送或医疗业务。
+- 标题与常用交互中文化，日历默认 zhCN，日期格式使用中文 locale；自然语言解析准确标注仍使用英文 chrono 规则。正文链接、列表、强调与行内代码可正常显示，长行内代码在窄屏换行，代码块仍独立横向滚动。
+- 开发预览预打包新增原语依赖并消除 React 重复实例；开发热更新复用 React root。最初头像扫描错误发生在 Vite 追加依赖重优化期间，生产构建逐例扫描通过，不能把该次失败当作已通过结果。
+
+### 本轮核验结果
+
+- `npm run build`、`npm run build:lib`、`npm test`（12 项）、`npm run validate:registry`、`npm run test:install` 均通过；旧 registry 的 97 / 61 计数与新官方文档 45 类是不同范围。
+- `qa-official-batch-render-browser.js`：最终生产构建中 649 个独立文档示例均完成真实浏览器加载、非空渲染且未捕获页面异常，640px 宽度未检测到根页面横向溢出。653 个引用中有重复使用的同一示例，未重复计数。
+- `npm run test:official-source`：两套基础组件及 7 类完整示例（日期选择、自然语言日期、抽屉、自定义输入、头像菜单、链接面包屑、图片列表项）在隔离消费项目通过 TypeScript、Tailwind、依赖、React Router 别名与用户修改保护。包含示例的 `w-[212px]` 工具类确实生成。
+- `qa-official-batch-ui-browser.js`：两套实现各 4 组，共 8 组交互通过，覆盖日期选值、菜单与子菜单、菜单勾选 / 禁用、抽屉值变更与关闭；另验证打开浮层后触发器与代码区位置变化小于 1px。
+- `qa-official-batch-details-browser.js`：两套实现各 6 组，共 12 组交互通过，覆盖 OTP 受控 / 禁用、范围滑块键盘步进、多选切换、折叠展开、内部滚动、Sheet 保存 / 校验 / 取消。15 页 × 1920 / 615 / 390 三档宽度共 45 次布局检查通过，并核验三档日期弹层均在视口内。
+- `qa-official-source-and-theme-browser.js`：深色日历选中态 `rgb(28,141,160)` 背景 / 白字，Noto Sans SC；抽屉 hook 与图片适配器复制路径正确，完整示例命令存在，组合安装与 date-fns 依赖存在，手动安装显示真实组合代码。
+- `qa-official-interactions-browser.js`：本轮重新回归首批组件的 12 组交互、Dialog 深色主按钮白字与 React Router 安装页三档宽度，均通过。中途发现 Select 被 iframe 尺寸变化关闭的回归，已修复后重测。
+- Create 样式作用域修正后，重新运行 `qa-official-create-browser.js`：18 项交互、Nova / Vega / Maia × 01 / 02 六组画布、1280 / 615 / 390px 三档布局均通过。
+- 现场访问官网日历：宽 214px、日期格 28×28px、字号 14px、圆角 10px；本地对应尺寸一致。本地总高 261.19px、官网 264.39px，locale 与字形布局仍有差异，未宣称像素完全一致。
+- 1920×1080 高清图在 `output/playwright/`：`reference-calendar-1920-1201.png`、`official-calendar-1920-1201.png`、`official-calendar-dark-1920-1201.png`，以及两套 date-picker / dropdown / drawer 的 `*-1920-1201.png`。
+
+### 本轮之后仍需推进
+
+1. 固定快照内其余 19 类文档仍为既有实现或待独立适配：attachment、bubble、carousel、chart、combobox、command、data-table、direction、field、marker、menubar、message-scroller、message、navigation-menu、questionnaire、resizable、sidebar、toast、typography。其组件源文件可能已由依赖带入，但不能据此算作文档与全部交互完成。
+2. 官网 React Aria 实现、更新的 Code Block / Trace 与其他晚于固定快照的内容尚未覆盖。
+3. 45 类已接入文档的所有示例仍需进一步逐状态、深浅色、RTL、极窄宽度与视觉差异核验。全量渲染通过仅代表没有捕获到运行异常、示例非空，并非所有交互完成。
+4. 中文长正文、英文演示资料与时间展示还需持续本地化；Noto Sans SC 当前依赖环境字体，消费项目需自行加载字体资源。
+5. Create 全部官方配置、Dashboard / Sidebar 每一区块、Charts / Typeset / 首页与其他文档路线仍按下文未完成清单推进。
+6. 生产构建主站仍约 1.09MB，预览 CSS 约 801KB（未 gzip），仍有大 chunk 警告；性能优化尚未完成。npm 公共发布和真实认证按既有边界处理。
+
+下文保留之前检查点，数量与状态以本节最新范围为准。
+
+## 2026-11-23 新增进展
+
+- 12 类高频组件文档改为官方快照对应的独立示例：Accordion、Alert Dialog、Button、Checkbox、Dialog、Input、Popover、Select、Switch、Tabs、Textarea、Tooltip。
+- Base UI、Radix 两套真实实现，各 94 个独立示例引用；188 个独立源文件均已逐例在浏览器渲染，不再通过切换标签复用同一实现。
+- 安装、用法、组合结构、变体、状态、RTL 示例与官方 API 链接按文档顺序呈现。保留本地源文件，提供复制、展开与基础语法着色。
+- 新增 `source add --base base|radix` 真实源码安装入口；依赖、工具函数、图标、Nova 样式与许可证一起复制。React Router 识别 app 目录及现有 `~/*` 别名。
+- 对话框预览在打开时扩展为视口浮层，避免被文档卡片的 iframe 裁切；关闭恢复原布局与触发器焦点。资料示例增加本地保存、必填校验与回填，不连接账户服务。
+- 修复 Base UI Tooltip 的 role 与 aria-describedby 关联，以及 Progress 的可访问数值。
+- 官网现场测量：对话框 384px 宽，触发器 32px 高、14px 字号、10px 圆角、左右 10px 内边距。本地使用相同 Nova 规则，弹窗宽度 384px。中文说明行数使弹窗高度与官网英文不同，不用固定高度掩盖文本差异。
+- 新验证：188 个独立示例渲染通过、24 个页面宽度组合通过；`test:official-source` 验证 Base UI / Radix 全部已收集源码图、React Router alias、重复安装、用户修改保护、TypeScript 与消费端 Tailwind 编译。
+- 两种实现各 6 组交互通过：资料保存 / 必填 / 回填、选择器值与键盘、复选框鼠标 / Space / 禁用、开关鼠标 / Space、选项卡与面板 / 方向键、Tooltip 悬停。React Router 安装页 1920 / 615 / 390px 通过；深色主按钮实测 `rgb(28,141,160)` 背景、白色文字。
+- 按官网截图将示例源码折叠区恢复为 110px、14px 字号与居中展开按钮，复制内容仍保留来源标注。
+- 新截图：`official-button-doc-1920-1123.png`、`official-dialog-open-1920-1123.png`、`official-dialog-open-390-1123.png`；官网参考 `reference-dialog-doc-1920-1123.png`、`reference-dialog-open-1920-1123.png`。
+
+以上是本轮新增范围。下文 2026-11-19 的检查项保留为前一检查点记录。
+
+## 验收口径
+
+目标是官方页面结构、组件组成、尺寸和交互的忠实适配，不重新创作设计。明确保留的差异是 HDesign 品牌、`#1c8da0`、中文文案、Noto Sans SC 和 Tabler 图标。因此，中文文本换行、字宽和图标轮廓不会与官网英文 / Inter / Lucide 的像素完全相同。
+
+官方源码依据为仓库内固定快照 `b4a618b97e35f5dadf3a00d51f410c84a2567d4d`。线上官网可能包含更晚内容，不能用固定快照中的数量宣称已覆盖官网当前全部功能。
+
+## 已完成的本轮修复
+
+| 范围 | 核验发现 | 当前处理 |
+| --- | --- | --- |
+| 文档框架 | 主阅读栏位置、标题动作、移动端导航与复制按钮不一致 | 1920px 下阅读栏宽 640px；导航、动作按钮与独立滚动区域已调整 |
+| 组件主示例 | 将说明、解剖结构混在展示画布里 | 画布只展示组件；代码与 API 独立排布，代码可展开 |
+| 安装 | 框架入口、包管理器命令和局部转义问题 | 7 个框架入口；命令随包管理器更新，支持键盘切换 |
+| 组件目录 | HDesign 扩展与官方基础组件混排 | 分区展示；Code Block / Trace 明确标记待同步并指向官方文档 |
+| 搜索 | 键盘选择与焦点管理不完整 | 使用 Dialog + cmdk，支持箭头、Enter、Escape 与焦点恢复 |
+| 顶部按钮 | 图标、文字垂直不齐 | 实测内容与按钮中心偏差小于 1px |
+| 图表概览 | 86% 不居中 | 水平、垂直中心偏差均为 0px |
+| Create 01/02 | 原来是同一批自绘卡片换顺序，缺少画布其余内容 | 改用官方两套完整组合，保留七列及横向 / 纵向浏览 |
+| Create 样式 | 样式选择只改变阴影等少量属性 | 接入官方 Nova / Vega / Maia 样式规则，配置同步进隔离画布 |
+| Create 大字 | 官方样式选择器覆盖了金额字号 | 正确分配 CSS layer，余额实测恢复 48px |
+| Create 滑块 | 方向状态缺失导致轨道塌陷 | 接入官方 Tailwind 状态变体，轨道与方向键步进通过 |
+| Create 进度 | 显示值与可访问数值不同步 | Progress 根节点透传 value |
+| Create 浮层 | 第二套卡片缺失 TooltipProvider 导致崩溃 | 补齐上下文，Dialog / Tooltip / 菜单使用独立画布主题 |
+| Create 手机 | iframe 被 flex 压成 150px 高 | 设置非压缩高度；615 / 390px 下实测 960px 高，不再塌陷 |
+| Create 配置 | 分享、重新载入、锁定和命令生成不完整 | URL 持久化、导入校验、随机忽略锁定项、完整命令复制 |
+| Create 示例动作 | 原始部分示例为静态按钮 | 增加储蓄目标、投资金额校验 / 演示确认、货币与阈值、报告、偏好重置等本地行为 |
+
+Create 适配的 107 个源文件与 70 个官方 Tabler 图标列于 `create-source-manifest.json`。33 / 31 是两套入口引用的卡片组件数量，不是 DOM Card 节点数；含内嵌卡片的浏览器实测为 37 / 32。不能把节点计数等同于所有动作已经业务接通。
+
+## 可复现验证
+
+- `npm test`：4 个文件、12 个测试通过。
+- `npm run validate:registry`：97 个 HDesign 项、61 个官方核心源码项校验通过。
+- `npm run build`：通过；仍有主站大 chunk 警告，不能视为性能验收已完成。
+- `npm run build:lib`：通过。
+- `npm run test:install`：39 个 HDesign 源码组件、61 个官方源码组件、27 个页面区块、认证适配器和消费端 TypeScript / CSS 检查通过。使用现有依赖，不代表干净机器网络安装或公共发布成功。
+- `scripts/qa-official-create-browser.js`：18 项交互断言、3 种样式 × 2 套画布；1280 / 615 / 390px 无父页面横向溢出，画布高度不低于 400px；本次运行无页面异常。
+- `scripts/qa-create-settled-browser.js`：等图表动画结束后，6 根柱形均有实际非零高度，余额字号 48px。
+- `scripts/qa-docs-browser.js`：文档交互与 6 页 × 4 种宽度的布局检查。
+- `scripts/qa-rendering-browser.js`：字体资源、顶部按钮中心、环形图百分比和实际画布节点。
+
+截图位于 `output/playwright/`，主要证据：
+
+- `parity-official-create-light-1920.png`
+- `parity-official-create-dark-1920.png`
+- `parity-official-create-02-dark-1920.png`
+- `parity-official-create-mobile-390.png`
+- `parity-official-create-settled-1920.png`
+- `parity-components-final-1920.png`
+- `parity-dialog-top-final-615.png`
+
+本轮重新抓取线上 Create 时，该次会话未能等到完整卡片加载（60 秒超时）。这一次线上检查不计为通过；还原依据包括此前成功保存的官网截图与本地固定快照。不能把本地成功渲染当作本次线上抓取成功。
+
+## 仍未完成：按后续验收顺序
+
+1. 全量组件文档：首批 12 类已接入两套官方示例，其余组件仍需逐项核对变体、状态、示例和 API；不能把 188 个示例渲染通过等同于所有交互、移动端和视觉像素已全部验收。
+2. 官网新增 Code Block / Trace：同步最新源码、依赖、API 与真实示例，再解除待同步标记。
+3. Create：官网其余样式 / 配置项、部分长文案中文化、所有示例动作逐项验收。当前只有 Nova / Vega / Maia，不是官网全部配置集合。
+4. Create 示例中的连接银行、部署、交易等不能假装真实服务。本地演示与服务端能力分开；非交互展示按钮还需按具体组件补充行为，不能全局弹出同一个成功提示冒充实现。
+5. Dashboard / Sidebar：27 个页面区块的源码适配与本地安装已存在，逐区块视觉及交互回归尚未全部完成。
+6. Charts / Typeset / 文档正文 / 首页下半区：仍需逐路由、浅深色与多视口对照，不以单张首页截图代替全站验收。
+7. 框架适配：12 类已提供 Base UI / Radix 两套源码及对应安装入口；其他组件与 React Aria 仍待扩展。RTL 示例保留官方内容与方向，但方向细节仍需更全面逐项回归。
+8. 性能与回归基线：主站代码分割、预览 CSS 裁剪、字体首次加载、截图差异阈值和持续集成。
+
+## 维护与边界
+
+- `npm run sync:create-preview` 根据固定快照重建生成文件。行为定制在 `scripts/create-preview-enhancements.mjs`；不要只修改生成的卡片，否则下次同步会覆盖。
+- 预览通过独立入口 `create-preview.html` 渲染，以避免官方 Tailwind 重置样式污染既有 HDesign API。
+- 公开 npm 发布、真实认证接口、生产部署未完成；本轮没有发布、创建账户或触发真实支付 / 投资 / 设备配对。
+- 目前是前端基础与医疗扩展的准备工作，不代表医疗合规、安全认证或生产适用性已获验证。

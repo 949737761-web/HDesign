@@ -1,0 +1,6 @@
+await page.goto('http://127.0.0.1:5174/docs/components/base/tooltip')
+const iframe = page.locator('.hd-official-example-frame').first()
+const frame = iframe.contentFrame()
+await frame.getByRole('button', { name: '悬停', exact: true }).hover()
+await page.waitForTimeout(800)
+return await frame.locator('body').evaluate((body) => ({ text: body.innerText, floating: [...body.querySelectorAll('[data-slot="tooltip-content"], [role="tooltip"]')].map((element) => ({ outer: element.outerHTML, bounds: element.getBoundingClientRect().toJSON(), visible: getComputedStyle(element).visibility, opacity: getComputedStyle(element).opacity })), trigger: body.querySelector('[data-slot="tooltip-trigger"]')?.outerHTML }))

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.app.json",
+  "files": ["./src/index.ts"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.lib.tsbuildinfo",
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "outDir": "./dist-lib",
+    "rootDir": "./src"
+  },
+  "include": ["src/index.ts"],
+  "exclude": ["src/App.tsx", "src/main.tsx", "src/**/*.test.ts"]
+}
