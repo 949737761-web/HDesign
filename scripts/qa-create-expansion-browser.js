@@ -46,7 +46,9 @@ for (const menu of ['default','inverted','default-translucent','inverted-translu
 }
 await page.goto(origin + '/create?preset=b0&style=sera&base=olive&theme=violet&chart=amber&radius=none&menu=inverted&accent=bold')
 await panel.getByRole('button', { name: '获取代码', exact: true }).click()
+await page.getByRole('dialog',{name:'获取 HDesign 代码'}).getByRole('button',{name:'复制命令',exact:true}).last().click()
 const command = await page.evaluate(() => navigator.clipboard.readText())
+await page.keyboard.press('Escape')
 for (const flag of ['--style sera','--base olive','--theme violet','--chart amber','--radius none','--menu inverted','--accent bold']) assert(command.includes(flag), 'CLI command lost ' + flag)
 await panel.getByRole('button', { name: '--preset b0', exact: true }).click()
 const share = new URL(await page.evaluate(() => navigator.clipboard.readText()))

@@ -16,10 +16,12 @@ export function installOfficialSource({ cwd, names, base, overwrite = false }, e
   const requested = names.includes("all") ? available : names
   for (const name of requested) if (!available.includes(name) && !examples.includes(name)) throw new Error(`Unknown ${base} source component or example: ${name}`)
   const isRouter = ["react-router.config.ts", "react-router.config.js"].some((file) => fs.existsSync(path.join(cwd, file)))
-  const directory = isRouter ? "app" : "src"
+  const directory = selected?.sourceDirectory ?? (isRouter ? "app" : "src")
+  if (![".", "src", "app", "resources/js"].includes(directory)) throw new Error("Unsupported HDesign source directory")
   const configFile = path.join(cwd, "tsconfig.json")
   const config = fs.existsSync(configFile) ? fs.readFileSync(configFile, "utf8") : ""
-  const alias = isRouter && /"~\/\*"\s*:/.test(config) && !/"@\/\*"\s*:/.test(config) ? "~" : "@"
+  const alias = selected?.sourceAlias ?? (isRouter && /"~\/\*"\s*:/.test(config) && !/"@\/\*"\s*:/.test(config) ? "~" : "@")
+  if (!["@", "~", "@workspace/ui"].includes(alias)) throw new Error("Unsupported HDesign source alias")
   const files = new Set()
   function visit(relative) {
     if (files.has(relative)) return
@@ -69,7 +71,10 @@ export function installOfficialSource({ cwd, names, base, overwrite = false }, e
     .replace(/@font-face[^\n]+\r?\n/g, "")
     .replace(/\/\* The official seven-column specimen[\s\S]*$/, "")
   const selectedConfig = selected ? normalizeCreateConfig(selected) : null
-  writes.push([`${directory}/styles/hdesign-official.css`, styles + (selectedConfig ? '\n' + createThemeCss(selectedConfig) : "")])
+  const stylesheet = `${directory}/styles/hdesign-official.css`
+  const existingStylesheet = path.join(cwd, stylesheet)
+  const appliedStyles = fs.existsSync(existingStylesheet) ? fs.readFileSync(existingStylesheet, 'utf8') : ''
+  writes.push([stylesheet, appliedStyles.includes('/* HDesign applied preset: start */') ? appliedStyles : styles + (selectedConfig ? '\n' + createThemeCss(selectedConfig) : "")])
   for (const { name } of catalog.styles) writes.push([`${directory}/styles/hdesign-${name}.css`, fs.readFileSync(path.join(packageRoot, `src/create-preview/style-${name}.css`), "utf8")])
   writes.push([`${directory}/styles/hdesign-additions.css`, fs.readFileSync(path.join(packageRoot, "src/official/style-additions.css"), "utf8")])
   writes.push([`${directory}/styles/hdesign-state.css`, fs.readFileSync(path.join(packageRoot, "src/create-preview/tailwind.css"), "utf8")])

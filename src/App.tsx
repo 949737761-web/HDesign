@@ -6,6 +6,7 @@ import upstreamRegistry from "../registry/shadcn-upstream.json"
 import { buildCreateCommand, createConfig, createOptionValues } from "./create-command"
 import { createVariables } from "../registry/create-theme.mjs"
 import { componentSourceFromPath } from "./component-source"
+import { normalizeProjectOptions } from "../registry/project-options.mjs"
 import { parseCreateQuery, serializeCreateState, randomizeCreateOptions, readPresetInput, normalizeCreateOptions, type CreateState } from "./create-state"
 import { HomeLanding } from "./HomeLanding"
 import { CreateOfficialPreview } from "./CreateOfficialPreview"
@@ -909,6 +910,7 @@ function notifyToast(message: string) {
 let activeCreateInstallCommand: string | null = null
 
 function copyText(value: string, successMessage = "已复制到剪贴板") {
+  if (activeCreateInstallCommand && (value === activeCreateInstallCommand || /^npx hdesign-medical-ui init --preset b[012]$/.test(value))) { window.dispatchEvent(new CustomEvent("hdesign:open-create-code")); return }
   if (activeCreateInstallCommand && /^npx hdesign-medical-ui init --preset b[012]$/.test(value)) value = activeCreateInstallCommand
   const notify = notifyToast
   if (navigator.clipboard?.writeText) {
@@ -1513,6 +1515,7 @@ function ButtonComponentDoc({ navigate }: { navigate: (next: string) => void }) 
 
 function CreateShowcase() {
   const [initialConfig] = React.useState(() => parseCreateQuery(window.location.search))
+  const [project, setProject] = React.useState(initialConfig.project ?? normalizeProjectOptions())
   const [radius, setRadius] = React.useState(initialConfig.options.radius)
   const [openControl, setOpenControl] = React.useState<string | null>(null)
   const [preset, setPreset] = React.useState(initialConfig.options.preset)
@@ -1526,7 +1529,7 @@ function CreateShowcase() {
   const [controlValues, setControlValues] = React.useState<Record<string, string>>({ ...initialConfig.options, icon: "Tabler" })
   const currentOptions = { preset, library: controlValues.library, style: controlValues.style, base: controlValues.base, theme: controlValues.theme, chart: controlValues.chart, heading: controlValues.heading, font: controlValues.font, radius, menu: controlValues.menu, accent: controlValues.accent }
   const installCommand = buildCreateCommand(currentOptions)
-  const currentQuery = serializeCreateState({ options: currentOptions, locks: locked })
+  const currentQuery = serializeCreateState({ options: currentOptions, locks: locked, project })
   const lastQuery = React.useRef(currentQuery)
   React.useEffect(() => {
     if (lastQuery.current === currentQuery) return
@@ -1538,6 +1541,7 @@ function CreateShowcase() {
       const state = parseCreateQuery(window.location.search)
       lastQuery.current = serializeCreateState(state)
       setPreset(state.options.preset); setRadius(state.options.radius)
+      setProject(state.project ?? normalizeProjectOptions())
       setControlValues({ ...state.options, icon: "Tabler" }); setLocked(state.locks)
       setOpenControl(null)
     }
@@ -1562,6 +1566,7 @@ function CreateShowcase() {
   }
   function showToast(message: string) { setToast(message); window.setTimeout(() => setToast(""), 1800) }
   function applyPresetState(state: CreateState) {
+    setProject(state.project ?? normalizeProjectOptions())
     setPreset(state.options.preset)
     setRadius(state.options.radius)
     setControlValues({ ...state.options, icon: "Tabler" })
@@ -1579,6 +1584,13 @@ function CreateShowcase() {
     setControlValues({ ...next, icon: "Tabler" }); setRadius(next.radius); setOpenControl(null)
     showToast("已随机更新未锁定的选项")
   }
+  React.useEffect(() => {
+    const changeProject = (event: Event) => setProject(normalizeProjectOptions((event as CustomEvent).detail))
+    const changeLibrary = (event: Event) => { const value = (event as CustomEvent).detail; if (Object.hasOwn(createOptionValues.library, value)) setControlValues(current => ({ ...current, library: value })) }
+    window.addEventListener("hdesign:create-project-options", changeProject)
+    window.addEventListener("hdesign:create-library", changeLibrary)
+    return () => { window.removeEventListener("hdesign:create-project-options", changeProject); window.removeEventListener("hdesign:create-library", changeLibrary) }
+  }, [])
   React.useEffect(() => {
     const onToast = (event: Event) => showToast(String((event as CustomEvent<string>).detail ?? "操作完成"))
     window.addEventListener("hdesign:toast", onToast)

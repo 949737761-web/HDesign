@@ -5,6 +5,7 @@ import process from "node:process"
 import { fileURLToPath } from "node:url"
 import { installOfficialSource } from "./install-official-source.mjs"
 import { catalog, fonts as fontFamilies, normalizeCreateConfig, createVariables } from "../registry/create-theme.mjs"
+import { scaffoldProject, applyProject } from "./create-project.mjs"
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const packageManifest = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"))
@@ -24,17 +25,23 @@ const choices = (items, key) => Object.fromEntries(items.map(item => [item[key],
 const optionValues = { library: { base: true, aria: true, radix: true }, style: choices(catalog.styles, "name"), base: Object.fromEntries(catalog.baseColors.map(name => [name, true])), theme: { hdesign: true, ...choices(catalog.themes, "name") }, chart: choices(catalog.themes, "name"), heading: fontFamilies, font: fontFamilies, radius: choices(catalog.radii, "value"), menu: choices(catalog.menus, "value"), accent: choices(catalog.accents, "value") }
 
 function usage() {
+  console.log('Projects: hdesign create my-app --template next|vite|start|react-router|astro [--monorepo] [--pointer] [--rtl]\nApply: hdesign apply [preset options] [--only theme|font]\n')
   console.log('Create implementation: hdesign init --library base|aria|radix. Source add follows this saved choice unless --base is explicit.\n')
   console.log('Official sources: hdesign source add <component-or-example...|all> --base base|aria|radix [--cwd <dir>] [--overwrite]\n')
   console.log(`HDesign Medical UI CLI\n\nCommands:\n  hdesign init [--cwd <dir>] [--preset b0|b1|b2] [--theme <name>] [--base <name>] [--radius <name>] [--overwrite]\n  hdesign list\n  hdesign add <component...> [--cwd <dir>] [--overwrite]\n  hdesign upstream list\n  hdesign upstream add <component...|all> [--cwd <dir>] [--overwrite]\n\nThe init command creates source-owned tokens and configuration.\nThe add command copies editable HDesign source.\nThe upstream command copies official shadcn/ui source into src/components/ui.`)
 }
 
 function parseArgs(argv) {
-  const values = { command: argv[0], names: [], cwd: process.cwd(), overwrite: false, preset: "b0", options: {} }
+  const values = { command: argv[0], names: [], cwd: process.cwd(), overwrite: false, preset: "b0", options: {}, project: {}, only: "full" }
   for (let i = 1; i < argv.length; i += 1) {
     const arg = argv[i]
     if (arg === "--cwd") values.cwd = path.resolve(argv[++i])
     else if (arg === "--preset") values.preset = argv[++i] ?? "b0"
+    else if (arg === "--template") { const template = argv[++i]; if (!["next", "vite", "start", "react-router", "astro", "laravel"].includes(template)) throw new Error("Unknown project template"); values.project.template = template }
+    else if (arg === "--monorepo") values.project.monorepo = true
+    else if (arg === "--pointer") values.project.pointer = true
+    else if (arg === "--rtl") values.project.rtl = true
+    else if (arg === "--only") values.only = argv[++i]
     else if (arg.slice(2) in optionValues) values.options[arg.slice(2)] = argv[++i]
     else if (arg === "--overwrite") values.overwrite = true
     else if (!arg.startsWith("-")) values.names.push(arg)
@@ -201,6 +208,10 @@ function initProject(targetRoot, preset, options, overwrite) {
   const packageConfig = JSON.parse(fs.readFileSync(path.join(packageRoot, "components.json"), "utf8"))
   packageConfig.preset = preset
   packageConfig.hdesign = theme
+  if (fs.existsSync(path.join(targetRoot, "composer.json")) && fs.existsSync(path.join(targetRoot, "resources/js"))) {
+    packageConfig.hdesign = { ...theme, sourceDirectory: "resources/js", sourceAlias: "@" }
+    packageConfig.tailwind.css = "resources/js/styles/hdesign-official.css"
+  }
   writeText(targetRoot, "components.json", `${JSON.stringify(packageConfig, null, 2)}\n`, overwrite)
   ensureFoundation(targetRoot, overwrite)
   fs.appendFileSync(path.join(targetRoot, "src/styles/tokens.css"), themeOverrides(theme))
@@ -232,6 +243,10 @@ const args = parseArgs(process.argv.slice(2))
 try {
   if (args.command === "init") {
     initProject(args.cwd, args.preset, args.options, args.overwrite)
+  } else if (args.command === "create") {
+    scaffoldProject({ cwd: args.cwd, name: args.names[0], theme: resolveTheme(args.preset, args.options), project: args.project }, options => installOfficialSource(options, ensureDependencies))
+  } else if (args.command === "apply") {
+    applyProject({ cwd: args.cwd, theme: resolveTheme(args.preset, args.options), only: args.only })
   } else if (args.command === "source" && args.names[0] === "add" && args.names.length > 1) {
     installOfficialSource({ cwd: args.cwd, names: args.names.slice(1), base: args.options.base ?? args.options.library, overwrite: args.overwrite }, ensureDependencies)
   } else if (args.command === "list") {

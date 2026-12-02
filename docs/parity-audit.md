@@ -1,6 +1,24 @@
 # HDesign / shadcn/ui 还原核验
 
-更新日期：2026-12-01。npm 配置与发布按用户要求暂停。
+更新日期：2026-12-02。npm 配置与发布按用户要求暂停。
+
+## 2026-12-02 第七批：获取代码与真实项目模板
+
+- 按官方 `project-form.tsx` 还原获取代码的三种模式：新项目、现有项目、主题。桌面弹窗宽 448px、top 64px、18px 圆角、零容器内边距，与官网指定几何一致；深色弹窗、模板两列、组件库三列、选项分隔、包管理器条与独立代码滚动区保留。中文文案及额外的本地源码入口使总高度与官网英文不同。
+- 顶部和侧栏获取代码按钮都打开同一弹窗，Escape 后回到真实触发按钮。包管理器、框架、组件库与项目选项生成对应内容；模板、RTL、Monorepo 和手型光标保存在分享 URL，恢复、历史和现有组件样式配置兼容。RTL 同步到画布方向与三套原语 Provider。
+- 新 `create` 命令复制固定 MIT 快照中的 Next.js、Vite、TanStack Start、React Router、Astro 单项目 / Monorepo 模板，自动接入所选真实 Button、样式、依赖清单、全局 CSS、根类、中文 / RTL 和有状态示例；保留模板许可证。只在不存在的新目录创建；路径名与目标碰撞检查通过。不自动执行依赖安装。Laravel 按官网流程先创建 React Starter Kit，HDesign 初始化识别 `resources/js`。
+- 新 `apply` 命令实现完整预设、仅主题、仅字体。独立 CSS 区段可重复更新，保留已编辑组件；只改颜色时不动字体，只改字体时不动颜色。完整预设拒绝静默切换组件库；生成项目的根 `style-*` 类同步更新，后续源码安装保留已经应用的变量。
+- 官方源码安装器增加 Next.js 根目录、React Router app、Laravel resources/js 与 Monorepo UI 包目录 / 别名支持。新项目的 Aria 通过 I18nProvider 与 onPress，Base / Radix 通过自己的原语和点击契约运行。
+
+### 第七批验证与边界
+
+- `npm run test:create`：5 框架 × 3 原语 × 2 种项目结构共 30 组生成验证；包含真实组件和依赖、品牌变量、根类 / RTL、路径碰撞、已有文件保护、三种 apply、应用后再安装组件、CSS 无重复和 Laravel 目录识别。
+- 独立 Vite + Base UI 项目实际执行网络安装（192 个包）、TypeScript 与 Vite 8 生产构建通过；浏览器按钮从 0 次增加到 1 次。稳定状态实测 32px 高、`#1c8da0` 背景、白字、pointer 光标与 RTL 根属性。其余 29 组生成结果不等于已完成各自的完整网络安装 / SSR / 构建验收。
+- 23 项单元测试、三套官方源码消费端 TypeScript / Tailwind、registry、网站和库构建通过。仍有大 chunk、Zod 注释与上游 Vite 模板的 `__dirname` 迁移提示。
+- `qa-project-dialog-browser.js`：7 组交互与三档布局通过，覆盖两处触发 / 焦点、选项与复制命令、Laravel 禁用 Monorepo、apply 与本地源码命令、浅深色 CSS 复制、URL / 刷新、键盘模式切换及独立滚动。Windows 剪贴板会将多行命令换行为 CRLF，核验时按平台换行规范化。
+- 既有 Create 的 18 项交互、Nova / Vega / Maia × 两套画布和 1280 / 615 / 390px 回归通过；旧校验脚本同步到“先打开获取代码弹窗、再复制”的新流程。
+- 官网参考图 `reference-get-code-{new|existing|theme}-1920-1201.png`，本地高清图 `hdesign-get-code-{new|existing|theme}-1920-1201.png` 保存在 `output/playwright/`。单项目运行图为 `scaffold-vite-base-live-1920-1202.png`。
+- npm 公共发布保持暂停，弹窗标明本地源码入口；没有把未发布包名命令当成已能从 npm 下载。其他框架 / Monorepo 的完整消费端运行验收、Dashboard / Sidebar 全量逐区块视觉、主站性能和字体资源继续推进。
 
 ## 2026-12-01 第六批：Create 三套官方画布
 

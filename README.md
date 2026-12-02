@@ -48,7 +48,28 @@ npm run build:lib
 
 产物为 `dist-lib/hdesign-medical-ui.js`、`dist-lib/hdesign-medical-ui.css` 和 TypeScript 声明文件；应用预览仍输出到 `dist/`。
 
-## Registry 源码接入
+## Create 项目与预设
+
+Create 的“获取代码”弹窗提供新项目、现有项目与主题变量三种模式。选中的框架、Monorepo、RTL、光标和组件库会进入分享链接与命令；包管理器选择保存在浏览器本地。公共 npm 发布仍暂停，当前可从仓库运行：
+
+```bash
+node scripts/hdesign-ui.mjs create my-app --template vite --library aria --theme hdesign
+node scripts/hdesign-ui.mjs create my-workspace --template next --library base --monorepo --rtl
+```
+
+创建后进入项目运行 `npm install` / `npm run dev`；Monorepo 使用 `pnpm install` / `pnpm dev`。生成器复制固定 shadcn/ui 快照的 Next.js、Vite、TanStack Start、React Router、Astro 模板，接入所选组件、Token、样式与一个可点击示例。它不会自动安装依赖。Laravel 先用官方 `laravel new` 创建 React Starter Kit；初始化能识别 `resources/js`。
+
+```bash
+node scripts/hdesign-ui.mjs apply --cwd ../my-app --library aria --theme blue
+node scripts/hdesign-ui.mjs apply --cwd ../my-app --only theme --theme blue
+node scripts/hdesign-ui.mjs apply --cwd ../my-app --only font --font geist
+```
+
+`apply` 更新配置和独立 CSS 区段，保留组件源码；完整预设切换组件库会停止，避免混装 API。对生成的项目，样式切换同步根元素的 `style-*` 类。Monorepo 从 `packages/ui` 执行预设与组件源码命令。需要自行接入的现有项目按 CLI 输出设置根类和全局样式。
+
+`npm run test:create` 验证 30 组模板生成和修改保护；实际独立安装、生产构建与浏览器点击目前验证了 Vite + Base UI 单项目。其余框架和 Monorepo 的全套依赖安装、SSR 与运行构建仍需继续验收；生成成功不等于这些组合都已运行验证。
+
+## 官方组件源码接入
 
 截至 2026-12-01，已接入 66 类组件文档，提供 Base UI / React Aria / Radix 三套实现。React Aria 对应 64 类文档；官方没有提供的 Menubar / Navigation Menu 会明确标记，不以其他实现替代。原固定快照之外，Code Block / Trace 官方新增源码由 `vendor/shadcn-additions/manifest.json` 记录独立提交号与 SHA-256。页面可切换对应版本，查看真实示例、组合结构、API 与源码。Aria / Radix 通知保留官方 Sonner 实现；数据表格与日期选择器按组合安装；排版页以工具类示例安装。覆盖数量不代表每个状态和全部像素均已验收，逐项记录见 `docs/parity-audit.md`。
 

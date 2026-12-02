@@ -1,4 +1,5 @@
 import * as React from "react"
+import { CreateCodeDialog } from "./CreateCodeDialog"
 
 export function CreateOfficialPreview({ query, mode }: { query: string; mode: "01" | "02" }) {
   const frame = React.useRef<HTMLIFrameElement>(null)
@@ -11,5 +12,5 @@ export function CreateOfficialPreview({ query, mode }: { query: string; mode: "0
     window.addEventListener("message", ready)
     return () => { observer.disconnect(); window.removeEventListener("message", ready) }
   }, [send])
-  return <iframe ref={frame} src="/create-preview.html" className="hd-create-official-preview" title={`组件预览画布 ${mode}`} onLoad={send} />
+  return <><iframe ref={frame} src="/create-preview.html" className="hd-create-official-preview" title={`组件预览画布 ${mode}`} onLoad={send} /><CreateCodeDialog query={query} /></>
 }

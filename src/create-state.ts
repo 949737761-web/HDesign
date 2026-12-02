@@ -1,9 +1,11 @@
 import { createConfig, createOptionValues, type CreateOptions } from "./create-command"
 import { normalizeCreateConfig } from "../registry/create-theme.mjs"
+import { projectOptionsFromQuery, projectOptionsQuery } from "./create-project"
+import type { ProjectOptions } from "../registry/project-options.mjs"
 
 export type CreateKey = keyof typeof createOptionValues
 export type CreateLocks = Partial<Record<CreateKey, boolean>>
-export type CreateState = { options: CreateOptions; locks: CreateLocks }
+export type CreateState = { options: CreateOptions; locks: CreateLocks; project?: ProjectOptions }
 
 export const createPresets: Record<string, CreateOptions> = {
   b0: { preset: "b0", library: "Radix UI", style: "Nova", base: "Neutral", theme: "HDesign", chart: "Neutral", heading: "Noto Sans SC", font: "Noto Sans SC", radius: "默认", menu: "默认 / 实色", accent: "柔和" },
@@ -31,7 +33,7 @@ export function parseCreateQuery(query: string, strict = false): CreateState {
   for (const key of (params.get("locks") ?? "").split(",")) {
     if (keys.includes(key as CreateKey)) locks[key as CreateKey] = true
   }
-  return { options: normalizeCreateOptions(options), locks }
+  return { options: normalizeCreateOptions(options), locks, ...(["template", "monorepo", "pointer", "rtl"].some(key => params.has(key)) ? { project: projectOptionsFromQuery(query) } : {}) }
 }
 
 export function normalizeCreateOptions(options: CreateOptions): CreateOptions {
@@ -41,12 +43,13 @@ export function normalizeCreateOptions(options: CreateOptions): CreateOptions {
   return next
 }
 
-export function serializeCreateState({ options, locks }: CreateState) {
+export function serializeCreateState({ options, locks, project }: CreateState) {
   const params = new URLSearchParams({ preset: options.preset })
   const config = createConfig(options)
   for (const key of keys) params.set(key, config[key])
   const locked = keys.filter((key) => locks[key])
   if (locked.length) params.set("locks", locked.join(","))
+  if (project) for (const [key, value] of new URLSearchParams(projectOptionsQuery(project))) params.set(key, value)
   return params.toString()
 }
 

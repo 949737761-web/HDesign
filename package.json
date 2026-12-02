@@ -34,6 +34,7 @@
     "test": "vitest run",
     "test:install": "node scripts/validate-install.mjs",
     "test:official-source": "node scripts/validate-official-source.mjs",
+    "test:create": "node scripts/validate-project-create.mjs",
     "validate:registry": "node scripts/validate-registry.mjs",
     "sync:shadcn": "node scripts/sync-shadcn-source.mjs",
     "sync:reference-assets": "node scripts/sync-reference-assets.mjs",
