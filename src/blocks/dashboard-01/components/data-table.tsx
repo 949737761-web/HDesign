@@ -17,6 +17,7 @@ import {
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
 import {
   arrayMove,
+  sortableKeyboardCoordinates,
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
@@ -144,12 +145,40 @@ const DataActionsContext = React.createContext<{
   update: (id: number, patch: Partial<DataItem>) => void
   remove: (id: number) => void
   duplicate: (item: DataItem) => void
-  edit: (item: DataItem) => void
+  edit: (item: DataItem, trigger?: HTMLElement | null) => void
+  add: (item: DataItem) => void
+  favorites: Set<number>
+  toggleFavorite: (item: DataItem) => void
 } | null>(null)
+
+function InlineValue({ item, field, label }: { item: DataItem; field: "target" | "limit"; label: string }) {
+  const actions = React.useContext(DataActionsContext)!
+  const [value, setValue] = React.useState(item[field])
+  React.useEffect(() => setValue(item[field]), [item[field]])
+  function save() {
+    if (value !== item[field]) actions.update(item.id, { [field]: value })
+  }
+  return <form onSubmit={event => { event.preventDefault(); save() }}>
+    <Label htmlFor={item.id + "-" + field} className="sr-only">{label}</Label>
+    <Input className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30" value={value} onChange={event => setValue(event.target.value)} onBlur={save} onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); setValue(item[field]) } }} id={item.id + "-" + field} />
+  </form>
+}
+
+function ReviewerCell({ item }: { item: DataItem }) {
+  const actions = React.useContext(DataActionsContext)!
+  if (item.reviewer !== "指定审核人") return item.reviewer
+  return <><Label htmlFor={item.id + "-reviewer"} className="sr-only">审核人</Label>
+    <Select value="" onValueChange={reviewer => actions.update(item.id, { reviewer })}>
+      <SelectTrigger className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate" size="sm" id={item.id + "-reviewer"}><SelectValue placeholder="指定审核人" /></SelectTrigger>
+      <SelectContent align="end"><SelectItem value="Eddie Lake">Eddie Lake</SelectItem><SelectItem value="Jamik Tashpulatov">Jamik Tashpulatov</SelectItem></SelectContent>
+    </Select>
+  </>
+}
 
 function RowActions({ item }: { item: DataItem }) {
   const actions = React.useContext(DataActionsContext)!
-  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="flex size-8 text-muted-foreground data-[state=open]:bg-muted" size="icon" aria-label={"打开菜单：" + item.header}><IconDotsVertical /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-32"><DropdownMenuItem onSelect={() => actions.edit(item)}>编辑</DropdownMenuItem><DropdownMenuItem onSelect={() => actions.duplicate(item)}>创建副本</DropdownMenuItem><DropdownMenuItem onSelect={() => toast.success("已收藏「" + item.header + "」")}>收藏</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem variant="destructive" onSelect={() => actions.remove(item.id)}>删除</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+  const trigger = React.useRef<HTMLButtonElement>(null)
+  return <DropdownMenu modal={false}><DropdownMenuTrigger asChild><Button ref={trigger} variant="ghost" className="flex size-8 text-muted-foreground data-[state=open]:bg-muted" size="icon" aria-label={"打开菜单：" + item.header}><IconDotsVertical /></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-32"><DropdownMenuItem onSelect={() => actions.edit(item, trigger.current)}>编辑</DropdownMenuItem><DropdownMenuItem onSelect={() => actions.duplicate(item)}>创建副本</DropdownMenuItem><DropdownMenuItem onSelect={() => actions.toggleFavorite(item)}>{actions.favorites.has(item.id) ? "取消收藏" : "收藏"}</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem variant="destructive" onSelect={() => actions.remove(item.id)}>删除</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
 }
 
 // Create a separate component for the drag handle
@@ -236,80 +265,15 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("target", {
     header: () => <div className="w-full text-right">目标</div>,
-    cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          const field = e.currentTarget.querySelector("input")!
-          field.defaultValue = field.value
-          toast.success("已更新当前示例数值")
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-target`} className="sr-only">
-          目标
-        </Label>
-        <Input
-          className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
-          defaultValue={row.original.target}
-          id={`${row.original.id}-target`}
-        />
-      </form>
-    ),
+    cell: ({ row }) => <InlineValue item={row.original} field="target" label="目标" />,
   }),
   columnHelper.accessor("limit", {
     header: () => <div className="w-full text-right">上限</div>,
-    cell: ({ row }) => (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          const field = e.currentTarget.querySelector("input")!
-          field.defaultValue = field.value
-          toast.success("已更新当前示例数值")
-        }}
-      >
-        <Label htmlFor={`${row.original.id}-limit`} className="sr-only">
-          上限
-        </Label>
-        <Input
-          className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
-          defaultValue={row.original.limit}
-          id={`${row.original.id}-limit`}
-        />
-      </form>
-    ),
+    cell: ({ row }) => <InlineValue item={row.original} field="limit" label="上限" />,
   }),
   columnHelper.accessor("reviewer", {
     header: "审核人",
-    cell: ({ row }) => {
-      const isAssigned = row.original.reviewer !== "指定审核人"
-
-      if (isAssigned) {
-        return row.original.reviewer
-      }
-
-      return (
-        <>
-          <Label htmlFor={`${row.original.id}-reviewer`} className="sr-only">
-            审核人
-          </Label>
-          <Select>
-            <SelectTrigger
-              className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
-              size="sm"
-              id={`${row.original.id}-reviewer`}
-            >
-              <SelectValue placeholder="指定审核人" />
-            </SelectTrigger>
-            <SelectContent align="end">
-              <SelectItem value="Eddie Lake">Eddie Lake</SelectItem>
-              <SelectItem value="Jamik Tashpulatov">
-                Jamik Tashpulatov
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </>
-      )
-    },
+    cell: ({ row }) => <ReviewerCell item={row.original} />,
   }),
   columnHelper.display({ id: "actions", cell: ({ row }) => <RowActions item={row.original} /> }),
 ])
@@ -350,12 +314,16 @@ export function DataTable({
 }) {
   const [data, setData] = React.useState(() => initialData)
   const [view, setView] = React.useState("outline")
-  const [editing, setEditing] = React.useState<DataItem | null>(null)
+  const [editing, setEditing] = React.useState<{ item: DataItem; isNew: boolean; trigger?: HTMLElement | null } | null>(null)
+  const [favorites, setFavorites] = React.useState<Set<number>>(() => new Set())
   const actions = {
     update: (id: number, patch: Partial<DataItem>) => { setData(rows => rows.map(row => row.id === id ? { ...row, ...patch } : row)); toast.success("已更新当前示例数据") },
-    remove: (id: number) => { setData(rows => rows.filter(row => row.id !== id)); setRowSelection({}); toast.success("已删除当前示例行") },
+    remove: (id: number) => { setData(rows => rows.filter(row => row.id !== id)); setRowSelection(selected => Object.fromEntries(Object.entries(selected).filter(([key]) => key !== String(id)))); setFavorites(current => new Set([...current].filter(key => key !== id))); toast.success("已删除当前示例行") },
     duplicate: (item: DataItem) => { setData(rows => [...rows, { ...item, id: Math.max(0, ...rows.map(row => row.id)) + 1, header: item.header + "（副本）" }]); toast.success("已创建副本") },
-    edit: setEditing,
+    edit: (item: DataItem, trigger?: HTMLElement | null) => setEditing({ item, isNew: false, trigger }),
+    add: (item: DataItem) => { setData(rows => [...rows, item]); toast.success("已添加当前示例章节") },
+    favorites,
+    toggleFavorite: (item: DataItem) => setFavorites(current => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next }),
   }
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
@@ -372,7 +340,7 @@ export function DataTable({
   const sensors = useSensors(
     useSensor(MouseSensor, {}),
     useSensor(TouchSensor, {}),
-    useSensor(KeyboardSensor, {})
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   )
 
   const dataIds = React.useMemo<UniqueIdentifier[]>(
@@ -479,9 +447,9 @@ export function DataTable({
                 })}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="outline" size="sm" onClick={() => {
+          <Button variant="outline" size="sm" onClick={event => {
             const item: DataItem = { id: Math.max(0, ...data.map(row => row.id)) + 1, header: "新章节", type: "正文", status: "未开始", target: "0", limit: "0", reviewer: "指定审核人" }
-            setData(rows => [...rows, item]); setEditing(item)
+            setEditing({ item, isNew: true, trigger: event.currentTarget })
           }}>
             <IconPlus />
             <span className="hidden lg:inline">添加章节</span>
@@ -542,8 +510,7 @@ export function DataTable({
         </div>
         <div className="flex items-center justify-between px-4">
           <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-            {table.getFilteredSelectedRowModel().rows.length} of{" "}
-            {table.getFilteredRowModel().rows.length} 行已选中。
+            {table.getFilteredSelectedRowModel().rows.length} / {table.getFilteredRowModel().rows.length} 行已选中。
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
@@ -569,8 +536,7 @@ export function DataTable({
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              Page {table.state.pagination.pageIndex + 1} of{" "}
-              {table.getPageCount()}
+              第 {table.state.pagination.pageIndex + 1} / {table.getPageCount()} 页
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
@@ -631,7 +597,7 @@ export function DataTable({
       >
         <div className="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
       </TabsContent>
-    </Tabs>{editing && <TableCellViewer key={editing.id} item={editing} defaultOpen onClose={() => setEditing(null)} />}</DataActionsContext.Provider>
+    </Tabs>{editing && <TableCellViewer key={editing.item.id} item={editing.item} isNew={editing.isNew} returnFocus={editing.trigger} defaultOpen onClose={() => setEditing(null)} />}</DataActionsContext.Provider>
   )
 }
 
@@ -655,7 +621,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-function TableCellViewer({ item, defaultOpen = false, onClose }: { item: DataItem; defaultOpen?: boolean; onClose?: () => void }) {
+function TableCellViewer({ item, isNew = false, defaultOpen = false, onClose, returnFocus }: { item: DataItem; isNew?: boolean; defaultOpen?: boolean; onClose?: () => void; returnFocus?: HTMLElement | null }) {
   const isMobile = useIsMobile()
   const actions = React.useContext(DataActionsContext)!
   const [open, setOpen] = React.useState(defaultOpen)
@@ -668,7 +634,7 @@ function TableCellViewer({ item, defaultOpen = false, onClose }: { item: DataIte
           {item.header}
         </Button>
       </DrawerTrigger>}
-      <DrawerContent>
+      <DrawerContent onCloseAutoFocus={event => { if (returnFocus?.isConnected) { event.preventDefault(); returnFocus.focus() } }}>
         <DrawerHeader className="gap-1">
           <DrawerTitle>{item.header}</DrawerTitle>
           <DrawerDescription>
@@ -725,9 +691,7 @@ function TableCellViewer({ item, defaultOpen = false, onClose }: { item: DataIte
                   <IconTrendingUp className="size-4" />
                 </div>
                 <div className="text-muted-foreground">
-                  展示最近 6 个月的访问总量. This is just
-                  some random text to test the layout. It spans multiple lines
-                  and should wrap around.
+                  展示最近 6 个月的访问总量。这是一段用于验证布局的说明文字，会在较窄宽度下自动换行。
                 </div>
               </div>
               <Separator />
@@ -736,7 +700,8 @@ function TableCellViewer({ item, defaultOpen = false, onClose }: { item: DataIte
           <form id={formId} className="flex flex-col gap-4" onSubmit={event => {
             event.preventDefault()
             const values = new FormData(event.currentTarget)
-            actions.update(item.id, Object.fromEntries(values.entries()) as Partial<DataItem>)
+            const patch = Object.fromEntries(values.entries()) as Partial<DataItem>
+            if (isNew) actions.add({ ...item, ...patch }); else actions.update(item.id, patch)
             setOpen(false); onClose?.()
           }}>
             <div className="flex flex-col gap-3">
@@ -754,11 +719,11 @@ function TableCellViewer({ item, defaultOpen = false, onClose }: { item: DataIte
                     <SelectItem value="目录">
                       目录
                     </SelectItem>
-                    <SelectItem value="Executive Summary">
-                      Executive Summary
+                    <SelectItem value="执行摘要">
+                      执行摘要
                     </SelectItem>
-                    <SelectItem value="Technical Approach">
-                      Technical Approach
+                    <SelectItem value="技术方案">
+                      技术方案
                     </SelectItem>
                     <SelectItem value="设计">设计</SelectItem>
                     <SelectItem value="能力">能力</SelectItem>

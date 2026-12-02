@@ -65,84 +65,84 @@ const data = {
     {
       name: "William Smith",
       email: "williamsmith@example.com",
-      subject: "Meeting Tomorrow",
+      subject: "明日会议",
       date: "09:34 AM",
       teaser:
-        "Hi team, just a reminder about our meeting tomorrow at 10 AM.\nPlease come prepared with your project updates.",
+        "大家好，提醒大家明天上午 10 点开会。\n请提前准备各自的项目进展。",
     },
     {
       name: "Alice Smith",
       email: "alicesmith@example.com",
-      subject: "Re: Project Update",
-      date: "Yesterday",
+      subject: "回复：项目进展",
+      date: "昨天",
       teaser:
-        "Thanks for the update. The progress looks great so far.\nLet's schedule a call to discuss the next steps.",
+        "感谢更新，目前的进展很好。\n我们约个时间讨论下一步安排。",
     },
     {
       name: "Bob Johnson",
       email: "bobjohnson@example.com",
-      subject: "Weekend Plans",
-      date: "2 days ago",
+      subject: "周末计划",
+      date: "2 天前",
       teaser:
-        "Hey everyone! I'm thinking of organizing a team outing this weekend.\nWould you be interested in a hiking trip or a beach day?",
+        "大家好，这个周末想组织一次团队出游。\n你们更想去徒步还是海边？",
     },
     {
       name: "Emily Davis",
       email: "emilydavis@example.com",
-      subject: "Re: Question about Budget",
-      date: "2 days ago",
+      subject: "回复：预算问题",
+      date: "2 天前",
       teaser:
-        "I've reviewed the budget numbers you sent over.\nCan we set up a quick call to discuss some potential adjustments?",
+        "我已查看你发来的预算数据。\n可以约个简短会议讨论可能的调整吗？",
     },
     {
       name: "Michael Wilson",
       email: "michaelwilson@example.com",
-      subject: "Important Announcement",
-      date: "1 week ago",
+      subject: "重要通知",
+      date: "1 周前",
       teaser:
-        "Please join us for an all-hands meeting this Friday at 3 PM.\nWe have some exciting news to share about the company's future.",
+        "请参加本周五下午 3 点的全体会议。\n我们将分享有关团队未来发展的新消息。",
     },
     {
       name: "Sarah Brown",
       email: "sarahbrown@example.com",
-      subject: "Re: Feedback on Proposal",
-      date: "1 week ago",
+      subject: "回复：提案反馈",
+      date: "1 周前",
       teaser:
-        "Thank you for sending over the proposal. I've reviewed it and have some thoughts.\nCould we schedule a meeting to discuss my feedback in detail?",
+        "感谢发来提案，我已阅读并有一些想法。\n可以安排会议详细讨论这些反馈吗？",
     },
     {
       name: "David Lee",
       email: "davidlee@example.com",
-      subject: "New Project Idea",
-      date: "1 week ago",
+      subject: "新项目构想",
+      date: "1 周前",
       teaser:
-        "I've been brainstorming and came up with an interesting project concept.\nDo you have time this week to discuss its potential impact and feasibility?",
+        "最近想到一个有趣的项目构想。\n本周有时间讨论它的价值和可行性吗？",
     },
     {
       name: "Olivia Wilson",
       email: "oliviawilson@example.com",
-      subject: "Vacation Plans",
-      date: "1 week ago",
+      subject: "休假安排",
+      date: "1 周前",
       teaser:
-        "Just a heads up that I'll be taking a two-week vacation next month.\nI'll make sure all my projects are up to date before I leave.",
+        "提前告知，我下个月计划休假两周。\n离开前会更新并交接好所有项目。",
     },
     {
       name: "James Martin",
       email: "jamesmartin@example.com",
-      subject: "Re: Conference Registration",
-      date: "1 week ago",
+      subject: "回复：会议报名",
+      date: "1 周前",
       teaser:
-        "I've completed the registration for the upcoming tech conference.\nLet me know if you need any additional information from my end.",
+        "我已完成即将举行的技术会议报名。\n如需补充任何信息，请告知。",
     },
     {
       name: "Sophia White",
       email: "sophiawhite@example.com",
-      subject: "Team Dinner",
-      date: "1 week ago",
+      subject: "团队聚餐",
+      date: "1 周前",
       teaser:
-        "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.",
+        "为庆祝近期项目顺利完成，计划组织团队聚餐。\n下周五晚上方便吗？请告知时间和用餐偏好。",
     },
-  ],
+  ].map((mail, index) => ({ ...mail, unread: index % 3 === 0 })),
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -150,6 +150,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState(data.navMain[0])
   const [mails, setMails] = React.useState(data.mails)
+  const [query, setQuery] = React.useState("")
+  const [unreadOnly, setUnreadOnly] = React.useState(false)
+  const visibleMails = mails.filter(mail => (!unreadOnly || mail.unread) && [mail.name, mail.email, mail.subject, mail.teaser].some(text => text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())))
   const { setOpen } = useSidebar()
 
   return (
@@ -195,7 +198,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       }}
                       onClick={() => {
                         setActiveItem(item)
-                        const mail = data.mails.sort(() => Math.random() - 0.5)
+                        const mail = [...data.mails].sort(() => Math.random() - 0.5)
                         setMails(
                           mail.slice(
                             0,
@@ -231,15 +234,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </div>
             <Label className="flex items-center gap-2 text-sm">
               <span>未读</span>
-              <Switch className="shadow-none" />
+              <Switch className="shadow-none" checked={unreadOnly} onCheckedChange={setUnreadOnly} />
             </Label>
           </div>
-          <SidebarInput placeholder="Type to search..." />
+          <SidebarInput placeholder="搜索邮件…" aria-label="搜索邮件" value={query} onChange={event => setQuery(event.target.value)} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="px-0">
             <SidebarGroupContent>
-              {mails.map((mail) => (
+              {visibleMails.length === 0 && <p role="status" className="p-4 text-sm text-muted-foreground">没有匹配的邮件。</p>}
+              {visibleMails.map((mail) => (
                 <a
                   href="#"
                   key={mail.email}

@@ -67,7 +67,7 @@ export function NavDocuments({
               >
                 <DropdownMenuItem>
                   <IconFolder />
-                  <span>Open</span>
+                  <span>打开</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconShare3 />

@@ -49,6 +49,8 @@
   --hd-radius-sm: 4px;
   --hd-radius-md: 8px;
   --hd-radius-lg: 12px;
+  /* The official New York block radius; component-system radii stay separate. */
+  --hd-block-radius: 10px;
   --hd-radius-round: 999px;
   --hd-shadow-card: 0 1px 2px rgb(31 35 41 / 6%);
   --hd-shadow-popover: 0 8px 24px rgb(31 35 41 / 14%);

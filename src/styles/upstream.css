@@ -17,7 +17,7 @@
   --border: var(--hd-color-border);
   --sidebar-accent: var(--hd-color-background-hover);
   --sidebar-border: var(--hd-color-border);
-  --radius: var(--hd-radius-md);
+  --radius: var(--hd-block-radius, 10px);
 }
 
 @theme inline {
@@ -32,10 +32,10 @@
   --font-weight-bold: var(--hd-font-weight-bold);
   --font-weight-extrabold: var(--hd-font-weight-extrabold);
   --font-weight-black: var(--hd-font-weight-black);
-  --radius-sm: var(--hd-radius-sm);
-  --radius-md: var(--hd-radius-md);
-  --radius-lg: var(--hd-radius-lg);
-  --radius-xl: calc(var(--hd-radius-lg) * 1.4);
+  --radius-sm: calc(var(--hd-block-radius, 10px) * 0.6);
+  --radius-md: calc(var(--hd-block-radius, 10px) * 0.8);
+  --radius-lg: var(--hd-block-radius, 10px);
+  --radius-xl: calc(var(--hd-block-radius, 10px) * 1.4);
   --color-background: var(--hd-color-background-page);
   --color-foreground: var(--hd-color-text-primary);
   --color-card: var(--hd-color-background-surface);
@@ -73,6 +73,10 @@
   body { margin: 0; color: var(--hd-color-text-primary); background: var(--hd-color-background-page); font-family: var(--hd-font-family); }
   *, ::before, ::after { border-color: var(--hd-color-border); }
 }
+
+/* tokens.css also supplies the original HDesign body size outside CSS layers.
+   Restore the upstream block baseline without changing the docs application. */
+body { font-size: var(--hd-font-size-md, 16px); line-height: 1.5; }
 
 @layer components {
   [data-preview-active="true"] { background: var(--hd-color-background-hover); color: var(--hd-color-text-primary); }

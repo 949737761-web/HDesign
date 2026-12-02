@@ -7,7 +7,7 @@
 - 来源目录：`vendor/shadcn-ui/apps/v4/registry/new-york-v4/blocks`
 - 保留 MIT 许可证，随 CLI 复制到 `src/blocks/LICENSE.md`。
 
-机械适配脚本为 `scripts/sync-auth-blocks.mjs`（`npm run sync:blocks`）。该命令会重建 `src/blocks` 中的生成文件；如需长期调整适配规则，应修改脚本后重新生成，避免丢失直接写在生成文件中的改动。
+机械适配脚本为 `scripts/sync-auth-blocks.mjs` 和 `scripts/sync-workspace-blocks.mjs`（`npm run sync:blocks`）；Dashboard / Sidebar 的本地交互定制集中在 `scripts/workspace-block-enhancements.mjs`。该命令会重建 `src/blocks` 中的生成文件；如需长期调整适配规则，应修改脚本后重新生成，避免丢失直接写在生成文件中的改动。
 
 ## 本轮范围
 
@@ -22,6 +22,8 @@
 ## 接入边界
 
 组件不包含认证服务，不保存邮箱或密码。网站预览拦截提交并展示校验结果，不能当作真实登录成功。消费项目需自行实现确认密码校验、认证 / 社交登录、提交状态、业务报错及合法的条款链接。
+
+Dashboard 的编辑、审核人、收藏、增删、复制和排序保存到组件内存，跨表格翻页保留，重新挂载后恢复初始数据；新增抽屉取消不产生空行。Sidebar 的邮件搜索 / 未读筛选、日期选择和日历源勾选使用本地示例数据。导航链接和其余业务动作仍需调用方接入自己的路由或服务，上游占位内容按原结构保留。
 
 CLI 已支持本地源码安装；npm 公共发布和线上部署不在当前验证结论内。已有 PostCSS 配置不会被自动覆盖，需要调用者确认启用了 `@tailwindcss/postcss`。
 

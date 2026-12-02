@@ -172,15 +172,15 @@ export function ChartAreaInteractive() {
         <CardTitle>访问总量</CardTitle>
         <CardDescription>
           <span className="hidden @[540px]/card:block">
-            最近 3 个月合计
+            {{ "90d": "最近 3 个月合计", "30d": "最近 30 天合计", "7d": "最近 7 天合计" }[timeRange]}
           </span>
-          <span className="@[540px]/card:hidden">最近 3 个月</span>
+          <span className="@[540px]/card:hidden">{{ "90d": "最近 3 个月", "30d": "最近 30 天", "7d": "最近 7 天" }[timeRange]}</span>
         </CardDescription>
         <CardAction>
           <ToggleGroup
             type="single"
             value={timeRange}
-            onValueChange={setTimeRange}
+            onValueChange={value => { if (value) setTimeRange(value) }}
             variant="outline"
             className="hidden *:data-[slot=toggle-group-item]:px-4! @[767px]/card:flex"
           >
@@ -192,7 +192,7 @@ export function ChartAreaInteractive() {
             <SelectTrigger
               className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
               size="sm"
-              aria-label="Select a value"
+              aria-label="选择时间范围"
             >
               <SelectValue placeholder="最近 3 个月" />
             </SelectTrigger>

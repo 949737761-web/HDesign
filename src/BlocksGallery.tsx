@@ -37,6 +37,7 @@ function BlockViewer({ block, theme }: { block: Block; theme: string }) {
   }
   const code = sources[`./${activeFile.slice(4)}`] ?? ""
   const url = `/block-preview.html?name=${block.name}&theme=${theme}`
+  const installCommand = `node scripts/hdesign-ui.mjs add ${block.name} --cwd ../my-app`
   async function copy(text: string, key: string) {
     try {
       await navigator.clipboard.writeText(text)
@@ -63,7 +64,7 @@ function BlockViewer({ block, theme }: { block: Block; theme: string }) {
           <a href={url} target="_blank" rel="noreferrer" aria-label={`独立打开 ${block.name}`} title="独立打开"><IconExternalLink size={16} /></a>
           <button type="button" aria-label={`重置 ${block.name} 预览`} title="重置预览" onClick={() => setRevision(value => value + 1)}><IconRefresh size={16} /></button>
         </div>
-        <Button variant="outline" size="sm" className="hd-block-install" aria-label={`复制 ${block.name} 安装命令`} onClick={() => void copy(`npx hdesign-medical-ui add ${block.name}`, "command")}>
+        <Button variant="outline" size="sm" className="hd-block-install" aria-label={`复制 ${block.name} 安装命令`} onClick={() => void copy(installCommand, "command")}>
           {copied === "command" ? <IconCheck size={16} /> : <IconTerminal size={16} />}<code>add {block.name}</code>
         </Button>
       </div>
@@ -80,7 +81,7 @@ function BlockViewer({ block, theme }: { block: Block; theme: string }) {
         <pre tabIndex={0}><code>{code}</code></pre>
       </div>
     </div>}
-    <div className="hd-block-caption"><code>npx hdesign-medical-ui add {block.name}</code><span role="status">{copied === "failed" ? "复制失败，请手动复制命令。" : copied ? "已复制" : "可编辑源码 · Tabler Icons · HDesign 变量"}</span></div>
+    <div className="hd-block-caption"><code>{installCommand}</code><span role="status">{copied === "failed" ? "复制失败，请手动复制命令。" : copied ? "已复制" : "在 HDesign 源码目录执行 · npm 发布暂缓"}</span></div>
   </article>
 }
 

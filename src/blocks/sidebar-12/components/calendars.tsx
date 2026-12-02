@@ -26,6 +26,7 @@ export function Calendars({
     items: string[]
   }[]
 }) {
+  const [enabled, setEnabled] = React.useState(() => new Set(calendars.flatMap(calendar => calendar.items.slice(0, 2).map(item => calendar.name + "/" + item))))
   return (
     <>
       {calendars.map((calendar, index) => (
@@ -47,11 +48,11 @@ export function Calendars({
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {calendar.items.map((item, index) => (
+                    {calendar.items.map((item) => (
                       <SidebarMenuItem key={item}>
-                        <SidebarMenuButton>
+                        <SidebarMenuButton aria-pressed={enabled.has(calendar.name + "/" + item)} onClick={() => setEnabled(current => { const next = new Set(current); const key = calendar.name + "/" + item; if (next.has(key)) next.delete(key); else next.add(key); return next })}>
                           <div
-                            data-active={index < 2}
+                            data-active={enabled.has(calendar.name + "/" + item)}
                             className="group/calendar-item flex aspect-square size-4 shrink-0 items-center justify-center rounded-sm border border-sidebar-border text-sidebar-primary-foreground data-[active=true]:border-sidebar-primary data-[active=true]:bg-sidebar-primary"
                           >
                             <Check className="hidden size-3 group-data-[active=true]/calendar-item:block" />

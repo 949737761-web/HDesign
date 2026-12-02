@@ -146,9 +146,12 @@ node scripts/hdesign-ui.mjs upstream add all --cwd ../your-app
 ```bash
 node scripts/hdesign-ui.mjs init --cwd ../your-app
 node scripts/hdesign-ui.mjs add login-03 signup-04 --cwd ../your-app
+node scripts/hdesign-ui.mjs add dashboard-01 sidebar-07 --cwd ../your-app
 ```
 
 CLI 同时复制共享 UI、变量、许可证及图片，配置 Tailwind/PostCSS 依赖。安装依赖后，在应用入口导入 `./styles/tokens.css` 和 `./styles/upstream.css`，不要将旧 `components.css` 的全局规则作为这些上游区块的样式依赖。
+
+Dashboard 的数值编辑、审核人、收藏、抽屉修改、新增 / 复制 / 删除与拖动排序更新当前组件状态；翻页会保留这些修改，重新加载会重置。Sidebar 邮件示例支持搜索和未读筛选，日历示例支持选择日期与勾选日历源。业务路由、数据库保存和邮件服务由接入项目实现。New York 区块以 `--hd-block-radius` 独立控制圆角，默认 10px，对应官方 Card 的 14px 圆角；不会修改现有 HDesign 组件的圆角变量。
 
 ```tsx
 import LoginPage from "./blocks/login-03/page"
