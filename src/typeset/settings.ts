@@ -94,6 +94,23 @@ export function writeSettings(settings: Settings, params = new URLSearchParams()
   return params
 }
 
+export function typesetPreviewPath(item: Settings["item"]) {
+  return `/preview/typeset/${item}/`
+}
+
+export function typesetPreviewHref(settings: Settings) {
+  const params = writeSettings(settings)
+  params.delete("item")
+  const query = params.toString()
+  return typesetPreviewPath(settings.item) + (query ? `?${query}` : "")
+}
+
+export function readTypesetPreviewSettings(pathname: string, params: URLSearchParams): Settings {
+  const settings = readSettings(params)
+  const fixture = fixtures.find(({ value }) => typesetPreviewPath(value) === pathname.replace(/\/?$/, "/"))
+  return fixture ? { ...settings, item: fixture.value } : settings
+}
+
 export function shuffleSettings(settings: Settings, locks: ReadonlySet<SettingKey>) {
   const result = { ...settings }
   const unlocked = controls.filter((key) => !locks.has(key))
@@ -162,6 +179,7 @@ export function shortcut(event: KeyboardEvent) {
   if (event.defaultPrevented || event.altKey || event.isComposing || event.repeat) return
   if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input, textarea, select, [role=menu], [role=dialog]"))) return
   const key = event.key.toLowerCase()
+  if (event.ctrlKey && key === "y") return "redo"
   if (event.metaKey || event.ctrlKey) return key === "z" ? (event.shiftKey ? "redo" : "undo") : undefined
   if (key === "d") return "theme"
   if (key === "r") return event.shiftKey ? "reset" : "shuffle"

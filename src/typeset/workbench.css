@@ -109,6 +109,15 @@
 .hd-ts-toolbar button:hover, .hd-ts-toolbar button[aria-pressed="true"], .hd-ts-toolbar a:hover { color: #fff; background: #383838; }
 .hd-ts-toolbar > a { justify-content: center; min-height: 36px; min-width: 40px; padding-inline: 10px; text-decoration: none; }
 .hd-ts-toolbar a > svg { display: none; }
+.abc-tooltip-content.hd-ts-toolbar-tooltip {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #fafafa;
+  background: #262626;
+  font-family: "Noto Sans SC Variable", var(--hd-font-family);
+  font-size: 12px;
+  line-height: 16px;
+}
 
 .hd-ts-docs { display: none; min-width: 0; flex-direction: column; gap: 12px; }
 .hd-ts-docs > a { display: flex; align-items: center; gap: 6px; padding: 3px 0; color: var(--hd-color-text-secondary); font-size: 14px; }

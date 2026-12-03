@@ -4,8 +4,9 @@ import { Button } from "../components/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "../components/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/tabs"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../components/tooltip"
 import { siteUrl } from "../site-url"
-import { controls, defaults, fixtures, fontGroups, fonts, frameworks, readSettings, settingOptions, shortcut, shuffleSettings, typesetExport, writeSettings, type Framework, type SettingKey, type Settings } from "./settings"
+import { controls, defaults, fixtures, fontGroups, fonts, frameworks, readSettings, settingOptions, shortcut, shuffleSettings, typesetExport, typesetPreviewHref, writeSettings, type Framework, type SettingKey, type Settings } from "./settings"
 import stylesheet from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css?raw"
 import "@fontsource-variable/noto-sans-sc"
 import "./font-assets"
@@ -185,7 +186,7 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
   const [history, setHistory] = React.useState<{ undo: Settings[]; redo: Settings[] }>({ undo: [], redo: [] })
   const [hovered, setHovered] = React.useState<Partial<Settings>>({})
   const frame = React.useRef<HTMLIFrameElement>(null)
-  const source = React.useRef(siteUrl("/typeset-preview.html?" + writeSettings(settings)))
+  const [source] = React.useState(() => siteUrl(typesetPreviewHref(settings)))
   const sendPreview = () => frame.current?.contentWindow?.postMessage(
     { type: "hdesign:typeset-preview", settings: writeSettings({ ...settings, ...hovered }).toString(), theme },
     location.origin,
@@ -261,7 +262,7 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
               <DropdownMenuItem onSelect={() => runAction("theme")}>切换明暗主题<DropdownMenuShortcut>D</DropdownMenuShortcut></DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem disabled={!history.undo.length} onSelect={() => restore("undo")}>撤销<DropdownMenuShortcut>Ctrl/⌘ Z</DropdownMenuShortcut></DropdownMenuItem>
-              <DropdownMenuItem disabled={!history.redo.length} onSelect={() => restore("redo")}>重做<DropdownMenuShortcut>⇧ Z</DropdownMenuShortcut></DropdownMenuItem>
+              <DropdownMenuItem disabled={!history.redo.length} onSelect={() => restore("redo")}>重做<DropdownMenuShortcut>Ctrl+Y / ⇧⌘Z</DropdownMenuShortcut></DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => runAction("reset")}>重置<DropdownMenuShortcut>⇧ R</DropdownMenuShortcut></DropdownMenuItem>
             </DropdownMenuContent>
@@ -302,15 +303,26 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
         </footer>
       </aside>
       <section className="hd-ts-preview" aria-label="实时排版预览">
-        <iframe ref={frame} title="字样预览" src={source.current} onLoad={sendPreview} />
+        <iframe ref={frame} title="字样预览" src={source} onLoad={sendPreview} />
         <div className="hd-ts-toolbar">
           <div role="group" aria-label="预览样例">
-            {fixtures.map((fixture, index) => (
-              <button key={fixture.value} type="button" aria-label={fixture.label} title={fixture.label} aria-pressed={settings.item === fixture.value}
-                onClick={() => commit({ ...settings, item: fixture.value })}>{String(index + 1).padStart(2, "0")}</button>
-            ))}
+            <TooltipProvider delayDuration={250}>
+              {fixtures.map((fixture, index) => (
+                <Tooltip key={fixture.value}>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label={fixture.label}
+                      aria-pressed={settings.item === fixture.value}
+                      onClick={() => commit({ ...settings, item: fixture.value })}
+                    >{String(index + 1).padStart(2, "0")}</button>
+                  </TooltipTrigger>
+                  <TooltipContent className="hd-ts-toolbar-tooltip" side="top" sideOffset={10}>{fixture.label}</TooltipContent>
+                </Tooltip>
+              ))}
+            </TooltipProvider>
           </div>
-          <a href={"/typeset-preview.html?" + writeSettings(settings)} target="_blank" rel="noreferrer" aria-label="在新标签页打开预览">
+          <a href={typesetPreviewHref(settings)} target="_blank" rel="noreferrer" aria-label="在新标签页打开预览">
             <IconExternalLink size={14} aria-hidden /><span>在新标签页打开</span>
           </a>
         </div>

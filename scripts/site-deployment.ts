@@ -4,9 +4,11 @@ import ts from "typescript"
 import { normalizePath, type Plugin } from "vite"
 import chartCatalog from "../src/charts/catalog.json"
 import project from "../package.json"
+import { fixtures, typesetPreviewPath } from "../src/typeset/settings"
 
 const urlModule = normalizePath(fileURLToPath(new URL("../src/site-url.ts", import.meta.url)))
 const typesetCss = new URL("../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css", import.meta.url)
+const typesetPreviewPaths = fixtures.map(({ value }) => typesetPreviewPath(value))
 
 // Apply deployment paths only to rendered JSX. Raw downloadable component source
 // and the complete upstream snapshot must not acquire our website's basename.
@@ -39,7 +41,15 @@ export function siteDeployment(): Plugin {
     configResolved(config) { base = config.base },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
-        if (request.url?.split("?")[0] !== "/typeset.css") return next()
+        const [pathname = "", query] = request.url?.split(/\?(.*)/s) ?? []
+        if (!pathname.startsWith(base)) return next()
+        const path = "/" + pathname.slice(base.length)
+        // Rewrite only known preview routes. The browser keeps its original URL.
+        if (typesetPreviewPaths.includes(path.replace(/\/?$/, "/"))) {
+          request.url = base + "typeset-preview.html" + (query ? `?${query}` : "")
+          return next()
+        }
+        if (path !== "/typeset.css") return next()
         response.setHeader("Content-Type", "text/css; charset=utf-8")
         response.end(fs.readFileSync(typesetCss))
       })
@@ -74,6 +84,12 @@ export function siteDeployment(): Plugin {
         if (index?.type === "asset") {
           for (const route of ["typeset", "docs/typeset", "charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
             this.emitFile({ type: "asset", fileName: route + "/index.html", source: index.source })
+          }
+        }
+        const preview = bundle["typeset-preview.html"]
+        if (preview?.type === "asset") {
+          for (const route of typesetPreviewPaths) {
+            this.emitFile({ type: "asset", fileName: route.slice(1) + "index.html", source: preview.source })
           }
         }
       },

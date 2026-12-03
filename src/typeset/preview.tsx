@@ -5,7 +5,8 @@ import { CHANGELOG_HTML } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typese
 import { CHAT_HTML, CHAT_QUESTION } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/lib/fixtures/chat"
 import { DOCS_HTML } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/lib/fixtures/docs"
 import { NOTES_HTML } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/lib/fixtures/notes"
-import { fonts, measureWidths, readSettings, shortcut } from "./settings"
+import { sitePath } from "../site-url"
+import { fixtures, fonts, measureWidths, readSettings, readTypesetPreviewSettings, shortcut } from "./settings"
 import "@fontsource-variable/noto-sans-sc"
 import "./font-assets"
 import "../styles/tokens.css"
@@ -19,11 +20,17 @@ const markup = {
 const embedded = window.parent !== window
 
 function Preview() {
-  const [settings, setSettings] = React.useState(() => readSettings(new URLSearchParams(location.search)))
+  const [settings, setSettings] = React.useState(() => readTypesetPreviewSettings(sitePath(location.pathname), new URLSearchParams(location.search)))
   const [theme, setTheme] = React.useState(() => localStorage.getItem("hdesign-theme") === "dark" ? "dark" : "light")
   React.useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   React.useEffect(() => {
-    if (!embedded) return
+    if (!embedded) {
+      const syncTheme = (event: StorageEvent) => {
+        if (event.key === "hdesign-theme") setTheme(event.newValue === "dark" ? "dark" : "light")
+      }
+      window.addEventListener("storage", syncTheme)
+      return () => window.removeEventListener("storage", syncTheme)
+    }
     function onMessage(event: MessageEvent) {
       if (event.origin !== location.origin || event.source !== window.parent) return
       if (event.data?.type !== "hdesign:typeset-preview" || typeof event.data.settings !== "string") return
@@ -45,6 +52,10 @@ function Preview() {
     }
   }, [])
   React.useEffect(() => { window.scrollTo(0, 0) }, [settings.item])
+  React.useEffect(() => {
+    const label = fixtures.find(fixture => fixture.value === settings.item)?.label
+    document.title = `HDesign · 字样预览 · ${label}`
+  }, [settings.item])
 
   const body = fonts[settings.body].family
   const styles = {
