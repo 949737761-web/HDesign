@@ -5,6 +5,7 @@ import { normalizePath, type Plugin } from "vite"
 import chartCatalog from "../src/charts/catalog.json"
 
 const urlModule = normalizePath(fileURLToPath(new URL("../src/site-url.ts", import.meta.url)))
+const typesetCss = new URL("../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css", import.meta.url)
 
 // Apply deployment paths only to rendered JSX. Raw downloadable component source
 // and the complete upstream snapshot must not acquire our website's basename.
@@ -35,6 +36,13 @@ export function siteDeployment(): Plugin {
     name: "hdesign-site-deployment",
     enforce: "pre",
     configResolved(config) { base = config.base },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (request.url?.split("?")[0] !== "/typeset.css") return next()
+        response.setHeader("Content-Type", "text/css; charset=utf-8")
+        response.end(fs.readFileSync(typesetCss))
+      })
+    },
     transform(code, id) {
       if (base === "/" || id.includes("?") || !id.endsWith(".tsx") || !normalizePath(id).includes("/src/")) return null
       return rebaseJsxUrls(code, id)
@@ -50,12 +58,13 @@ export function siteDeployment(): Plugin {
       order: "post",
       handler(_options, bundle) {
         this.emitFile({ type: "asset", fileName: ".nojekyll", source: "" })
+        this.emitFile({ type: "asset", fileName: "typeset.css", source: fs.readFileSync(typesetCss) })
         this.emitFile({ type: "asset", fileName: "registry/official-docs.json", source: fs.readFileSync(new URL("../src/official/docs.json", import.meta.url), "utf8") })
         this.emitFile({ type: "asset", fileName: "404.html", source: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>HDesign · 正在打开页面</title><script>const base=${JSON.stringify(base)};const path=location.pathname.slice(base.length-1)+location.search+location.hash;if(location.pathname.startsWith(base))location.replace(base+"?__hdesign_route="+encodeURIComponent(path));</script></head><body><p>正在打开 HDesign… <a href="${base}">返回首页</a></p></body></html>` })
-        // Serve chart deep links directly on static hosts, including GitHub Pages.
+        // Serve direct links on static hosts, including GitHub Pages.
         const index = bundle["index.html"]
         if (index?.type === "asset") {
-          for (const route of ["charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
+          for (const route of ["typeset", "charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
             this.emitFile({ type: "asset", fileName: route + "/index.html", source: index.source })
           }
         }

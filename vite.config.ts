@@ -24,7 +24,7 @@ export default defineConfig({
     include: [...new Set(["react", "react-dom", "react/jsx-runtime", "react-day-picker/locale", "react-day-picker/persian", "chrono-node", "react-textarea-autosize", ...Object.values(officialSources.items).flatMap((item) => item.imports.filter((name) => !name.startsWith(".")))])],
   },
   css: { postcss: { plugins: [tailwindcss()] } },
-  build: { rollupOptions: { input: { main: "index.html", blockPreview: "block-preview.html", createPreview: "create-preview.html", docExample: "doc-example.html" } } },
+  build: { rollupOptions: { input: { main: "index.html", blockPreview: "block-preview.html", createPreview: "create-preview.html", docExample: "doc-example.html", typesetPreview: "typeset-preview.html" } } },
   server: {
     watch: {
       ignored: ["**/dist/**", "**/dist-lib/**", "**/output/**", "**/.tmp/**"],

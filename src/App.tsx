@@ -88,6 +88,7 @@ type Page = "home" | "docs" | "components" | "blocks" | "charts" | "directory" |
 type Theme = "light" | "dark"
 const OfficialComponentDoc = React.lazy(() => import("./OfficialComponentDoc").then((module) => ({ default: module.OfficialComponentDoc })))
 const ChartGallery = React.lazy(() => import("./ChartGallery"))
+const TypesetWorkbench = React.lazy(() => import("./typeset/Workbench"))
 
 const pageLinks: Array<{ id: Page; label: string }> = [
   { id: "home", label: "首页" }, { id: "docs", label: "文档" }, { id: "components", label: "组件" }, { id: "blocks", label: "区块" },
@@ -1200,7 +1201,7 @@ function Shell({ page, navigate, children, theme, onToggleTheme, onOpenSearch }:
     window.addEventListener("hdesign:toast", onToast)
     return () => window.removeEventListener("hdesign:toast", onToast)
   }, [])
-  return <div className={`hd-site${page === "create" ? " hd-site-create" : ""}${withDocsNavigation ? " hd-site-docs" : ""}`}>
+  return <div className={`hd-site${page === "create" ? " hd-site-create" : ""}${page === "typeset" ? " hd-site-typeset" : ""}${withDocsNavigation ? " hd-site-docs" : ""}`}>
     <header className="hd-header">
       <Popover open={menuOpen} onOpenChange={setMenuOpen}><PopoverTrigger asChild><button className="hd-mobile-menu-trigger" aria-label="打开导航菜单"><HDesignIcon name={menuOpen ? "close" : "menu"} size={18} /><span>菜单</span></button></PopoverTrigger><PopoverContent className="hd-mobile-navigation" aria-label="网站导航" align="start" sideOffset={14}><nav aria-label="主导航">{pageLinks.map((link) => <a key={link.id} href={pathFor(link.id)} onClick={(event) => { event.preventDefault(); mobileNavigate(pathFor(link.id)) }}>{link.label}</a>)}</nav><DocsSidebar navigate={mobileNavigate} page={page} /></PopoverContent></Popover>
       <a className="hd-logo" href="/" onClick={(event) => { event.preventDefault(); navigate("/") }} aria-label="返回 HDesign 首页"><img className="hd-logo-image" src="/assets/hdesign-logo.png?v=20261201" alt="HDesign" /></a>
@@ -1657,14 +1658,14 @@ function SecondaryPageLegacy({ page, navigate }: { page: Exclude<Page, "home" | 
   return <main className="hd-secondary-page"><p className="hd-eyebrow">{config.eyebrow}</p><h1>{config.title}</h1><p className="hd-lead">{config.description}</p>{page === "typeset" ? <div className="hd-typeset"><div><span>Display / 48</span><strong>HDesign</strong></div><div><span>Heading / 24</span><h2>Composable interfaces</h2></div><div><span>Body / 14</span><p>Figma variables map to semantic CSS tokens for consistent text, control, and content hierarchy.</p></div><div><span>Small / 12</span><small>Secondary metadata and helper text</small></div></div> : page === "medical" ? <div className="hd-medical-notice"><HDesignIcon name="stethoscope" size={24} /><div><h2>Foundation first</h2><p>Clinical components will be added here using neutral placeholder data, audited states, and the same source-owned distribution model.</p></div><Button variant="outline" onClick={() => navigate("/docs/components")}>Review primitives</Button></div> : <div className="hd-secondary-grid">{Array.from({ length: page === "charts" ? 6 : 8 }).map((_, index) => <article key={index}><div className="hd-secondary-art"><HDesignIcon name={page === "charts" ? "activity" : page === "blocks" ? "dashboard" : page === "create" ? "settings" : "copy"} size={22} /></div><h2>{page === "charts" ? `Chart ${index + 1}` : page === "blocks" ? `Block ${index + 1}` : `Extension ${index + 1}`}</h2><p>Source-owned example ready to customize.</p><Button variant="ghost" size="sm" onClick={() => navigate("/docs/components")}>Explore <HDesignIcon name="arrow-right" size={14} /></Button></article>)}</div>}</main>
 }
 
-function SecondaryPage({ page, navigate, theme }: { page: Exclude<Page, "home" | "docs" | "components">; navigate: (next: string) => void; theme: Theme }) {
+function SecondaryPage({ page, navigate, theme, onToggleTheme }: { page: Exclude<Page, "home" | "docs" | "components">; navigate: (next: string) => void; theme: Theme; onToggleTheme: () => void }) {
   if (page === "blocks") return <BlocksGallery navigate={navigate} />
   if (page === "charts") return <React.Suspense fallback={<main className="hd-secondary-page" role="status">正在加载图表…</main>}><ChartGallery navigate={navigate} theme={theme} /></React.Suspense>
+  if (page === "typeset") return <React.Suspense fallback={<main className="hd-secondary-page" role="status">正在加载字样…</main>}><TypesetWorkbench theme={theme} onToggleTheme={onToggleTheme} /></React.Suspense>
   const configs: Record<string, { eyebrow: string; title: string; description: string }> = {
     blocks: { eyebrow: "区块", title: "构建区块", description: "面向仪表盘、表单、导航和产品页面的组合模式。" },
     charts: { eyebrow: "图表", title: "数据图表", description: "使用同一套可访问基础组件和变量契约构建的数据可视化示例。" },
     directory: { eyebrow: "目录", title: "源码目录", description: "查看实际收录的 HDesign 注册表、上游源码和可安装区块。" },
-    typeset: { eyebrow: "字样", title: "字体与字样", description: "查看完整的 HDesign 字体层级与 Figma 变量映射。" },
     create: { eyebrow: "创建", title: "创建你的样式", description: "从 HDesign 语义化变量契约开始创建组件主题。" },
     medical: { eyebrow: "医疗实验室", title: "医疗模式，下一步", description: "在基础组件稳定后，逐步加入受控的医疗工作流。" },
   }
@@ -1672,7 +1673,6 @@ function SecondaryPage({ page, navigate, theme }: { page: Exclude<Page, "home" |
   let content: React.ReactNode
   if (page === "directory") content = <DirectoryShowcase navigate={navigate} />
   else if (page === "create") content = <CreateShowcase />
-  else if (page === "typeset") content = <div className="hd-typeset"><div><span>展示 / 48</span><strong>HDesign</strong></div><div><span>标题 / 24</span><h2>可组合的界面</h2></div><div><span>正文 / 14</span><p>Figma 变量映射为语义化 CSS Token，保持文字、控件和内容层级一致。</p></div><div><span>辅助 / 12</span><small>次要元数据和辅助说明</small></div></div>
   else content = <div className="hd-medical-notice"><HDesignIcon name="stethoscope" size={24} /><div><h2>先稳定基础</h2><p>医疗组件将在这里逐步加入，使用中性占位数据、完整状态和同一套源码分发模式。</p></div><Button variant="outline" onClick={() => navigate("/docs/components")}>查看基础组件</Button></div>
   return <main className={`hd-secondary-page${page === "create" ? " hd-create-page" : ""}`}><p className="hd-eyebrow">{config.eyebrow}</p><h1>{config.title}</h1><p className="hd-lead">{config.description}</p>{content}</main>
 }
@@ -1691,6 +1691,6 @@ export default function App() {
   React.useEffect(() => { const onPopState = () => setRoute(routeFromPath(window.location.pathname)); window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState) }, [])
   React.useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   React.useEffect(() => { const onKeyDown = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearchOpen(true) } }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown) }, [])
-  return <><Shell page={route.page} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} onOpenSearch={() => setSearchOpen(true)}>{route.page === "home" ? <HomeLanding navigate={navigate} /> : route.page === "docs" ? (route.docPath ? <DocsTopic path={route.docPath} navigate={navigate} /> : <DocsExact navigate={navigate} />) : route.page === "components" ? <Components navigate={navigate} initialComponent={route.component} /> : <SecondaryPage page={route.page} navigate={navigate} theme={theme} />}</Shell><CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} navigate={navigate} /></>
+  return <><Shell page={route.page} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} onOpenSearch={() => setSearchOpen(true)}>{route.page === "home" ? <HomeLanding navigate={navigate} /> : route.page === "docs" ? (route.docPath ? <DocsTopic path={route.docPath} navigate={navigate} /> : <DocsExact navigate={navigate} />) : route.page === "components" ? <Components navigate={navigate} initialComponent={route.component} /> : <SecondaryPage page={route.page} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />}</Shell><CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} navigate={navigate} /></>
 }
 
