@@ -7,7 +7,7 @@ import { DOCS_HTML } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/li
 import { NOTES_HTML } from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/lib/fixtures/notes"
 import { fonts, measureWidths, readSettings, shortcut } from "./settings"
 import "@fontsource-variable/noto-sans-sc"
-import "@fontsource-variable/geist-mono"
+import "./font-assets"
 import "../styles/tokens.css"
 import "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css"
 import "./preview.css"

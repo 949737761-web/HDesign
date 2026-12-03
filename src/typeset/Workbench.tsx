@@ -1,13 +1,14 @@
 import * as React from "react"
-import { IconArrowsHorizontal, IconCheck, IconCode, IconCopy, IconDice, IconExternalLink, IconLineHeight, IconLock, IconLockOpen, IconMenu2, IconSpacingVertical, IconTypography } from "@tabler/icons-react"
+import { IconArrowsHorizontal, IconCheck, IconCopy, IconDice, IconExternalLink, IconLineHeight, IconLock, IconLockOpen, IconMenu2, IconSpacingVertical, IconTypography } from "@tabler/icons-react"
 import { Button } from "../components/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "../components/drawer"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "../components/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "../components/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/tabs"
 import { siteUrl } from "../site-url"
-import { controls, defaults, fixtures, frameworks, readSettings, settingOptions, shortcut, shuffleSettings, typesetExport, writeSettings, type Framework, type SettingKey, type Settings } from "./settings"
+import { controls, defaults, fixtures, fontGroups, fonts, frameworks, readSettings, settingOptions, shortcut, shuffleSettings, typesetExport, writeSettings, type Framework, type SettingKey, type Settings } from "./settings"
 import stylesheet from "../../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css?raw"
 import "@fontsource-variable/noto-sans-sc"
+import "./font-assets"
 import "./workbench.css"
 
 const fieldLabels = {
@@ -15,38 +16,67 @@ const fieldLabels = {
   scale: "字号", leading: "行高", flow: "段距",
 }
 const fieldIcons = {
-  measure: IconArrowsHorizontal, heading: IconTypography, body: IconTypography,
-  mono: IconCode, scale: IconTypography, leading: IconLineHeight, flow: IconSpacingVertical,
+  measure: IconArrowsHorizontal, scale: IconTypography, leading: IconLineHeight, flow: IconSpacingVertical,
 }
 
-function SettingPicker({ name, selected, locked, onChange, onPreview, onLock }: {
+function SettingPicker({ name, settings, mobile, locked, onChange, onPreview, onLock }: {
   name: SettingKey
-  selected: string
+  settings: Settings
+  mobile: boolean
   locked: boolean
   onChange: (value: string) => void
   onPreview: (value?: string) => void
   onLock: () => void
 }) {
-  const options = settingOptions(name)
-  const Icon = fieldIcons[name]
+  const selected = settings[name]
+  const isFont = name === "heading" || name === "body" || name === "mono"
+  const font = isFont ? fonts[settings[name] === "inherit" ? settings.body : settings[name]] : null
+  const options = isFont ? [] : settingOptions(name)
+  const Icon = isFont ? null : fieldIcons[name]
   const label = fieldLabels[name]
+  const selectedLabel = font?.label ?? options.find((option) => option.value === selected)?.label
+  const timer = React.useRef<number | undefined>(undefined)
+  React.useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function preview(value?: string) {
+    window.clearTimeout(timer.current)
+    if (!value || mobile) onPreview()
+    else timer.current = window.setTimeout(() => onPreview(value), 50)
+  }
+
+  function radio(value: string, text: string) {
+    return (
+      <DropdownMenuRadioItem
+        key={value}
+        value={value}
+        onFocus={() => preview(value)}
+        onPointerMove={(event) => { if (event.pointerType === "mouse") preview(value) }}
+      >{text}</DropdownMenuRadioItem>
+    )
+  }
+
   return (
     <div className="hd-ts-field" data-field={name}>
-      <DropdownMenu onOpenChange={(open) => { if (!open) onPreview() }}>
-        <DropdownMenuTrigger className="hd-ts-picker" aria-label={label + "：" + selected}>
-          <span><small>{label}</small><strong>{options.find((option) => option.value === selected)?.label}</strong></span>
-          <Icon size={18} aria-hidden />
+      <DropdownMenu onOpenChange={(open) => { if (!open) preview() }}>
+        <DropdownMenuTrigger className="hd-ts-picker" aria-label={label + "：" + selectedLabel} title={selectedLabel}>
+          <span><small>{label}</small><strong>{selectedLabel}</strong></span>
+          {font && <span className="hd-ts-font-specimen" style={{ fontFamily: font.family }} aria-hidden>Aa</span>}
+          {Icon && <Icon size={18} aria-hidden />}
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="hd-ts-menu" side="right" collisionPadding={12} sideOffset={16} onPointerLeave={() => onPreview()}>
+        <DropdownMenuContent className={`hd-ts-menu hd-ts-setting-menu${isFont ? " hd-ts-font-menu" : ""}`}
+          side={mobile ? "top" : "right"} align={mobile ? "center" : "start"}
+          alignOffset={mobile ? 0 : 8} collisionPadding={mobile ? 16 : 12} sideOffset={mobile ? 20 : 19} onPointerLeave={() => preview()}>
           <DropdownMenuRadioGroup value={selected} onValueChange={onChange}>
-            {options.map((option) => (
-              <DropdownMenuRadioItem
-                key={option.value}
-                value={option.value}
-                onFocus={() => onPreview(option.value)}
-                onPointerEnter={(event) => { if (event.pointerType === "mouse") onPreview(option.value) }}
-              >{option.label}</DropdownMenuRadioItem>
-            ))}
+            {name === "heading" && <>
+              {radio("inherit", fonts[settings.body].label + "（跟随正文）")}
+              <DropdownMenuSeparator />
+            </>}
+            {isFont ? fontGroups.map((group) => (
+              <DropdownMenuGroup key={group.label} aria-label={group.label}>
+                <DropdownMenuLabel>{group.label}</DropdownMenuLabel>
+                {group.ids.map((id) => radio(id, fonts[id].label))}
+              </DropdownMenuGroup>
+            )) : options.map((option) => radio(option.value, option.label))}
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -83,7 +113,9 @@ function ExportPanel({ settings }: { settings: Settings }) {
   const [framework, setFramework] = React.useState<Framework>("Next.js")
   const [manager, setManager] = React.useState<"pnpm" | "npm" | "yarn" | "bun">("pnpm")
   const output = typesetExport(settings, framework)
-  const command = manager + (manager === "npm" ? " install " : " add ") + output.install
+  const command = output.install
+    ? manager + (manager === "npm" ? " install " : " add ") + output.install
+    : "当前预设使用系统等宽字体，无需安装依赖。"
   const cssUrl = new URL(siteUrl("/typeset.css"), location.origin).href
   const fontSetup = framework === "Next.js" ? output.nextFontCode : command
   const prompt = [
@@ -116,7 +148,7 @@ function ExportPanel({ settings }: { settings: Settings }) {
           <section>
             <h2>2. 配置字体</h2>
             {framework === "Next.js" && <p>在根布局中使用 <code>next/font</code> 加载字体。</p>}
-            {framework !== "Next.js" && <div className="hd-ts-managers" aria-label="包管理器">
+            {framework !== "Next.js" && output.install && <div className="hd-ts-managers" aria-label="包管理器">
               {(["pnpm", "npm", "yarn", "bun"] as const).map((name) => (
                 <button key={name} type="button" aria-pressed={name === manager} onClick={() => setManager(name)}>{name}</button>
               ))}
@@ -235,7 +267,7 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
           {controls.map((name) => (
             <React.Fragment key={name}>
               {(name === "heading" || name === "scale") && <hr />}
-              <SettingPicker name={name} selected={settings[name]} locked={locks.has(name)}
+              <SettingPicker name={name} settings={settings} mobile={mobile} locked={locks.has(name)}
                 onChange={(value) => commit({ ...settings, [name]: value })}
                 onPreview={(value) => setHovered(value ? { [name]: value } : {})}
                 onLock={() => setLocks((current) => {

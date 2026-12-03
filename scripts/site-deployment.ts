@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url"
 import ts from "typescript"
 import { normalizePath, type Plugin } from "vite"
 import chartCatalog from "../src/charts/catalog.json"
+import project from "../package.json"
 
 const urlModule = normalizePath(fileURLToPath(new URL("../src/site-url.ts", import.meta.url)))
 const typesetCss = new URL("../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css", import.meta.url)
@@ -59,6 +60,13 @@ export function siteDeployment(): Plugin {
       handler(_options, bundle) {
         this.emitFile({ type: "asset", fileName: ".nojekyll", source: "" })
         this.emitFile({ type: "asset", fileName: "typeset.css", source: fs.readFileSync(typesetCss) })
+        for (const dependency of Object.keys(project.dependencies).filter((name) => name.startsWith("@fontsource-variable/"))) {
+          this.emitFile({
+            type: "asset",
+            fileName: `fonts/licenses/${dependency.split("/")[1]}.txt`,
+            source: fs.readFileSync(new URL(`../node_modules/${dependency}/LICENSE`, import.meta.url)),
+          })
+        }
         this.emitFile({ type: "asset", fileName: "registry/official-docs.json", source: fs.readFileSync(new URL("../src/official/docs.json", import.meta.url), "utf8") })
         this.emitFile({ type: "asset", fileName: "404.html", source: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>HDesign · 正在打开页面</title><script>const base=${JSON.stringify(base)};const path=location.pathname.slice(base.length-1)+location.search+location.hash;if(location.pathname.startsWith(base))location.replace(base+"?__hdesign_route="+encodeURIComponent(path));</script></head><body><p>正在打开 HDesign… <a href="${base}">返回首页</a></p></body></html>` })
         // Serve direct links on static hosts, including GitHub Pages.
