@@ -2,6 +2,7 @@
 @import "../official/style-rhea.css" layer(components);
 @import "../official/style-additions.css" layer(components);
 @source "../official/**/*.{ts,tsx}";
+@source "../guide-examples/*.tsx";
 @source "../official/docs.json";
 @source "./main.tsx";
 :root { --canvas: transparent; --primary: #1c8da0; --primary-foreground: #fff; --chart-1: #1c8da0; --chart-2: #737373; --chart-3: #525252; --chart-4: #a3a3a3; --chart-5: #d4d4d4; }

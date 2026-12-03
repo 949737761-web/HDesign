@@ -10,13 +10,14 @@ import { I18nProvider } from "react-aria-components"
 import "./style.css"
 
 const modules = import.meta.glob<Record<string, React.ComponentType>>("../official/*/examples/*.tsx")
+const guideModules = import.meta.glob<Record<string, React.ComponentType>>("../guide-examples/*.tsx")
 const params = new URLSearchParams(window.location.search)
 const source = params.get("source") ?? "base"
 const name = params.get("name") ?? "dialog-demo"
 const direction = params.get("dir") === "rtl" ? "rtl" : "ltr"
 document.documentElement.classList.replace("style-nova", params.get("style") === "rhea" ? "style-rhea" : "style-nova")
 const key = `../official/${source}/examples/${name}.tsx`
-const load = modules[key]
+const load = source === "guide" ? guideModules[`../guide-examples/${name}.tsx`] : modules[key]
 let pointerPressed = false
 const Example = React.lazy(async () => {
   if (!load) throw new Error(`Unknown official example: ${source}/${name}`)

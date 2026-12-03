@@ -5,6 +5,7 @@ import { CopyPageMenu } from "./components/copy-page-menu"
 import { HDesignIcon } from "./icons"
 import { InstallCommand } from "./InstallationPage"
 import { markdownTableCells } from "./doc-markdown"
+import { siteUrl } from "./site-url"
 import { componentSources, sourceLabels, componentSourceFromPath, type ComponentSource } from "./component-source"
 
 type Source = ComponentSource
@@ -47,7 +48,7 @@ function DocInline({ text }: { text: string }) {
     if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>
     if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (link && /^(?:https?:\/\/|\/|#)/.test(link[2])) return <a key={index} href={link[2]} target={link[2].startsWith("http") ? "_blank" : undefined} rel={link[2].startsWith("http") ? "noreferrer" : undefined}>{link[1]}</a>
+    if (link && /^(?:https?:\/\/|\/|#)/.test(link[2])) return <a key={index} href={siteUrl(link[2])} target={link[2].startsWith("http") ? "_blank" : undefined} rel={link[2].startsWith("http") ? "noreferrer" : undefined}>{link[1]}</a>
     return part
   })}</>
 }
@@ -67,7 +68,7 @@ export function SourceCode({ code, label = "复制源码", filename }: { code: s
   const displayed = code.replace(/^\/\/ Adapted from shadcn\/ui MIT[^\n]*\n/, "")
   return <div className="hd-official-code">{filename && <div className="hd-official-code-filename">{filename}</div>}<button type="button" aria-label={label} disabled={!code} onClick={() => copy(code)}><HDesignIcon name="copy" size={16} /></button><pre tabIndex={0}><code>{displayed.split("\n").map((line, index) => <span className="hd-code-line" key={index}><i aria-hidden="true">{index + 1}</i><span>{line.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:import|from|export|default|function|return|const|let|type|interface|true|false|null)\b|\/\/.*$)/g).map((part, token) => <span key={token} className={/^["']/.test(part) ? "hd-syntax-string" : /^(import|from|export|default|function|return|const|let|type|interface|true|false|null)$/.test(part) ? "hd-syntax-keyword" : part.startsWith("//") ? "hd-syntax-comment" : undefined}>{part}</span>)}</span></span>)}</code></pre></div>
 }
-function LivePreview({ source, example }: { source: Source; example: Example }) {
+function LivePreview({ source, example }: { source: Source | "guide"; example: Example }) {
   const frame = React.useRef<HTMLIFrameElement>(null)
   const space = React.useRef<HTMLDivElement>(null)
   const [height, setHeight] = React.useState(288)
@@ -123,7 +124,28 @@ function LivePreview({ source, example }: { source: Source; example: Example }) 
     document.body.style.overflow = "hidden"
     return () => { document.body.style.overflow = previous }
   }, [modal])
-  return <div ref={space} className="hd-official-frame-space" style={{ height }}><iframe ref={frame} title={`${example.title} · ${example.name}`} className={`hd-official-example-frame${expanded ? " is-expanded" : ""}`} src={loaded ? `/doc-example.html?source=${source}&name=${example.name}&dir=${example.direction}&align=${example.align}&style=${example.style}&block=${example.block}&class=${encodeURIComponent(example.previewClassName)}` : undefined} style={{ clipPath: expanded ? undefined : clip, visibility: loaded && clip && (visible || expanded) ? undefined : "hidden" }} onLoad={() => send()} loading="lazy" /></div>
+  return <div ref={space} className="hd-official-frame-space" style={{ height }}><iframe ref={frame} title={`${example.title} · ${example.name}`} className={`hd-official-example-frame${expanded ? " is-expanded" : ""}`} src={loaded ? siteUrl(`/doc-example.html?source=${source}&name=${example.name}&dir=${example.direction}&align=${example.align}&style=${example.style}&block=${example.block}&class=${encodeURIComponent(example.previewClassName)}`) : undefined} style={{ clipPath: expanded ? undefined : clip, visibility: loaded && clip && (visible || expanded) ? undefined : "hidden" }} onLoad={() => send()} loading="lazy" /></div>
+}
+
+export function GuideExample({ name, title }: { name: string; title: string }) {
+  const [show, setShow] = React.useState(false)
+  const [code, setCode] = React.useState("")
+  React.useEffect(() => {
+    if (!show) return
+    let active = true
+    const files = import.meta.glob<string>("./guide-examples/*.tsx", { query: "?raw", import: "default" })
+    files[`./guide-examples/${name}.tsx`]?.().then(source => {
+      if (active) setCode(source.replaceAll("../official/base/ui/", "@/components/ui/"))
+    })
+    return () => { active = false }
+  }, [name, show])
+  return <div className="hd-component-doc-preview" role="region" aria-label={title}>
+    <LivePreview source="guide" example={{ name, title, description: "", direction: "ltr", align: "center", style: "nova", previewClassName: "", block: false, hideCode: false, file: "" }} />
+    <div className="hd-official-source-preview is-expanded">
+      <Button className="hd-official-expand-code" variant="outline" size="sm" onClick={() => setShow(value => !value)} aria-expanded={show}>{show ? "隐藏代码" : "查看代码"}</Button>
+      {show && <SourceCode code={code} filename={`${name}.tsx`} />}
+    </div>
+  </div>
 }
 function ExampleBlock({ source, example, main = false, heading = true }: { source: Source; example: Example; main?: boolean; heading?: boolean }) {
   const code = useSource(example.file)
@@ -131,7 +153,7 @@ function ExampleBlock({ source, example, main = false, heading = true }: { sourc
   return <section id={main ? "preview" : example.name} className={main ? "hd-official-main-preview" : "hd-doc-section hd-official-example"}>
     {!main && heading && <><h2>{example.title}</h2>{example.description && <DocParagraph text={example.description} />}</>}
     {show && example.style === "rhea" && <p className="hd-official-local-install">此示例使用官方 Rhea 样式；在示例容器上添加 <code>className="style-rhea"</code>。安装器已包含对应样式文件。</p>}
-    <div className="hd-component-doc-preview" role="region" aria-label={`${example.title} 示例`}><LivePreview source={source} example={example} />{!example.hideCode && <div className={`hd-official-source-preview${show ? " is-expanded" : ""}`}>{show && <InstallCommand command={`npx hdesign-medical-ui source add ${example.name} --base ${source}`} />}<SourceCode code={code} label={`复制${example.title}示例源码`} filename={`components/examples/${example.name}.tsx`} /><Button size="sm" variant="outline" className="hd-official-expand-code" onClick={() => setShow((value) => !value)} aria-expanded={show}>{show ? "隐藏代码" : "查看代码"}</Button></div>}</div>
+    <div className="hd-component-doc-preview" role="region" aria-label={`${example.title} 示例`}><LivePreview source={source} example={example} />{!example.hideCode && <div className={`hd-official-source-preview${show ? " is-expanded" : ""}`}>{show && <InstallCommand command={`node scripts/hdesign-ui.mjs source add ${example.name} --base ${source} --cwd ../my-app`} />}<SourceCode code={code} label={`复制${example.title}示例源码`} filename={`components/examples/${example.name}.tsx`} /><Button size="sm" variant="outline" className="hd-official-expand-code" onClick={() => setShow((value) => !value)} aria-expanded={show}>{show ? "隐藏代码" : "查看代码"}</Button></div>}</div>
   </section>
 }
 export function OfficialComponentDoc({ name, navigate }: { name: string; navigate: (path: string) => void }) {
@@ -164,7 +186,7 @@ function ComponentDocContent({ name, source, navigate }: { name: string; source:
     <div className="hd-doc-title-row"><div><h1>{doc.title}</h1><p className="hd-lead">{doc.description}</p></div><div className="hd-doc-actions"><CopyPageMenu title={doc.title} /><Button variant="outline" size="icon" aria-label="上一个组件" disabled={!previous} onClick={() => navigate(`/docs/components/${source}/${previous}`)}><HDesignIcon name="chevron-left" size={16} /></Button><Button variant="outline" size="icon" aria-label="下一个组件" disabled={!next} onClick={() => navigate(`/docs/components/${source}/${next}`)}><HDesignIcon name="chevron-right" size={16} /></Button></div></div>
     <SourceTabs name={name} source={source} navigate={navigate} />
     {doc.examples[0] && <ExampleBlock key={`${source}-${doc.examples[0].name}`} source={source} example={doc.examples[0]} main />}
-    <section id="installation" className="hd-doc-section"><h2>安装</h2>{doc.kind === "composition" && <p>此组件由 {doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}`}>{primitive}</a></React.Fragment>)} 组合而成。先安装这些基础组件，再复制示例源码。</p>}{doc.kind === "example" && <p>此页面展示工具类的组合用法，没有独立的根组件。安装下方完整示例，或复制源码到项目。</p>}<div className="hd-install-method-tabs" role="tablist" aria-label="安装方式">{[false, true].map((item) => <button type="button" key={String(item)} role="tab" aria-selected={manual === item} tabIndex={manual === item ? 0 : -1} className={manual === item ? "is-active" : ""} onClick={() => setManual(item)} onKeyDown={(event) => { if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); setManual(!manual); (event.currentTarget.parentElement?.children[item ? 0 : 1] as HTMLElement)?.focus() } }}>{item ? "手动" : "命令"}</button>)}</div>{manual ? <><p>安装依赖后，将源码和 Nova 样式添加到项目；下方代码对应当前实现。</p><InstallCommand command={`npm install ${doc.dependencies.join(" ")}`} /><SourceCode code={componentSource} filename={sourceFilename} /></> : <InstallCommand command={`npx hdesign-medical-ui source add ${installNames} --base ${source}`} />}<p className="hd-official-local-install">当前可在本地运行 <code>node scripts/hdesign-ui.mjs source add {installNames} --base {source} --cwd &lt;项目目录&gt;</code>。公共 npm 发布仍待配置。</p></section>
+    <section id="installation" className="hd-doc-section"><h2>安装</h2>{doc.kind === "composition" && <p>此组件由 {doc.installNames.map((primitive, index) => <React.Fragment key={primitive}>{index > 0 && "、"}<a href={`/docs/components/${source}/${primitive}`}>{primitive}</a></React.Fragment>)} 组合而成。先安装这些基础组件，再复制示例源码。</p>}{doc.kind === "example" && <p>此页面展示工具类的组合用法，没有独立的根组件。安装下方完整示例，或复制源码到项目。</p>}<div className="hd-install-method-tabs" role="tablist" aria-label="安装方式">{[false, true].map((item) => <button type="button" key={String(item)} role="tab" aria-selected={manual === item} tabIndex={manual === item ? 0 : -1} className={manual === item ? "is-active" : ""} onClick={() => setManual(item)} onKeyDown={(event) => { if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); setManual(!manual); (event.currentTarget.parentElement?.children[item ? 0 : 1] as HTMLElement)?.focus() } }}>{item ? "手动" : "命令"}</button>)}</div>{manual ? <><p>安装依赖后，将源码和 Nova 样式添加到项目；下方代码对应当前实现。</p><InstallCommand command={`npm install ${doc.dependencies.join(" ")}`} /><SourceCode code={componentSource} filename={sourceFilename} /></> : <InstallCommand command={`node scripts/hdesign-ui.mjs source add ${installNames} --base ${source} --cwd ../my-app`} />}<p className="hd-official-local-install">当前可在本地运行 <code>node scripts/hdesign-ui.mjs source add {installNames} --base {source} --cwd &lt;项目目录&gt;</code>。公共 npm 发布仍待配置。</p></section>
     {!manual && doc.extraDependencies.length > 0 && <div className="hd-doc-section hd-official-extra-dependencies"><p>此组合示例还需要以下依赖：</p><InstallCommand command={`npm install ${doc.extraDependencies.join(" ")}`} /></div>}
     {doc.usage.length > 0 && <section id="usage" className="hd-doc-section"><h2>用法</h2>{doc.usage.map((code, part) => <SourceCode key={part} code={code} label={`复制用法 ${part + 1}`} />)}</section>}
     {doc.sections.map((section) => <section key={section.id} id={section.id} className="hd-doc-section"><h2>{section.title}</h2>{section.blocks.map((block, index) => {

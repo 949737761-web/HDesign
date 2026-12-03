@@ -2,7 +2,7 @@ export type GuideTopic = {
   eyebrow: string
   title: string
   description: string
-  sections: Array<{ title: string; body: string; code?: string }>
+  sections: Array<{ title: string; body: string; code?: string; example?: string; link?: { label: string; href: string } }>
 }
 
 const cli = "node scripts/hdesign-ui.mjs"

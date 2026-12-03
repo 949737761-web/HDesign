@@ -67,7 +67,7 @@ node scripts/hdesign-ui.mjs apply --cwd ../my-app --only font --font geist
 
 `apply` 更新配置和独立 CSS 区段，保留组件源码；完整预设切换组件库会停止，避免混装 API。对生成的项目，样式切换同步根元素的 `style-*` 类。Monorepo 从 `packages/ui` 执行预设与组件源码命令。需要自行接入的现有项目按 CLI 输出设置根类和全局样式。
 
-`npm run test:create` 验证 30 组模板生成和修改保护；实际独立安装、生产构建与浏览器点击目前验证了 Vite + Base UI 单项目。其余框架和 Monorepo 的全套依赖安装、SSR 与运行构建仍需继续验收；生成成功不等于这些组合都已运行验证。
+`npm run test:create` 验证 30 组模板生成和修改保护。Vite（Base UI、React Aria）、React Router、Next.js、Astro 和 TanStack Start 的单项目已完成独立安装、生产构建及浏览器点击验证；Vite + Base UI Monorepo 也已验证工作区构建与浏览器运行。生成通过不等于所有实现组合均完成运行验证，具体边界见 [还原核验](docs/parity-audit.md)。
 
 ## 官方组件源码接入
 
