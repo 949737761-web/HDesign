@@ -9,11 +9,12 @@ page.on('console', message => {
   if (message.type() === 'error') errors.push(message.text())
 })
 page.on('response', response => {
-  if (response.status() >= 400 && !response.request().isNavigationRequest()) errors.push(response.status() + ' ' + response.url())
+  if (response.status() >= 400) errors.push(response.status() + ' ' + response.url())
 })
 const groups = { area: 10, bar: 10, line: 10, pie: 11, radar: 14, radial: 6, tooltip: 9 }
 const open = async (category) => {
-  await page.goto(origin + '/charts/' + category, { waitUntil: 'domcontentloaded' })
+  const response = await page.goto(origin + '/charts/' + category, { waitUntil: 'domcontentloaded' })
+  assert(response?.ok(), category + ' route HTTP ' + response?.status())
   await page.locator('.hd-chart-frame').first().waitFor()
 }
 const frameFor = name => page.locator('#' + name + ' .hd-chart-frame').contentFrame()
@@ -90,7 +91,7 @@ const mobileSeries = bar.getByRole('button', { name: /移动端/ })
 await mobileSeries.click()
 assert(await mobileSeries.getAttribute('data-active') === 'true', 'Bar series did not switch')
 await page.goBack()
-await page.waitForURL('**/charts/area')
+await page.waitForURL(/\/charts\/area\/?$/)
 await page.getByRole('button', { name: '切换到深色主题' }).click()
 await firstChart.locator('html[data-theme="dark"]').waitFor({ state: 'attached' })
 await svg('chart-area-interactive').waitFor()

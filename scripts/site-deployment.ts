@@ -2,6 +2,7 @@ import fs from "node:fs"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 import { normalizePath, type Plugin } from "vite"
+import chartCatalog from "../src/charts/catalog.json"
 
 const urlModule = normalizePath(fileURLToPath(new URL("../src/site-url.ts", import.meta.url)))
 
@@ -45,10 +46,20 @@ export function siteDeployment(): Plugin {
         return [{ tag: "script", injectTo: "head-prepend", children: `(() => { const route = new URLSearchParams(location.search).get("__hdesign_route"); if (route && route.startsWith("/") && !route.startsWith("//")) history.replaceState(null, "", ${JSON.stringify(base.replace(/\/$/, ""))} + route); })();` }]
       },
     },
-    generateBundle() {
-      this.emitFile({ type: "asset", fileName: ".nojekyll", source: "" })
-      this.emitFile({ type: "asset", fileName: "registry/official-docs.json", source: fs.readFileSync(new URL("../src/official/docs.json", import.meta.url), "utf8") })
-      this.emitFile({ type: "asset", fileName: "404.html", source: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>HDesign · 正在打开页面</title><script>const base=${JSON.stringify(base)};const path=location.pathname.slice(base.length-1)+location.search+location.hash;if(location.pathname.startsWith(base))location.replace(base+"?__hdesign_route="+encodeURIComponent(path));</script></head><body><p>正在打开 HDesign… <a href="${base}">返回首页</a></p></body></html>` })
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        this.emitFile({ type: "asset", fileName: ".nojekyll", source: "" })
+        this.emitFile({ type: "asset", fileName: "registry/official-docs.json", source: fs.readFileSync(new URL("../src/official/docs.json", import.meta.url), "utf8") })
+        this.emitFile({ type: "asset", fileName: "404.html", source: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>HDesign · 正在打开页面</title><script>const base=${JSON.stringify(base)};const path=location.pathname.slice(base.length-1)+location.search+location.hash;if(location.pathname.startsWith(base))location.replace(base+"?__hdesign_route="+encodeURIComponent(path));</script></head><body><p>正在打开 HDesign… <a href="${base}">返回首页</a></p></body></html>` })
+        // Serve chart deep links directly on static hosts, including GitHub Pages.
+        const index = bundle["index.html"]
+        if (index?.type === "asset") {
+          for (const route of ["charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
+            this.emitFile({ type: "asset", fileName: route + "/index.html", source: index.source })
+          }
+        }
+      },
     },
   }
 }
