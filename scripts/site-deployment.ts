@@ -72,7 +72,7 @@ export function siteDeployment(): Plugin {
         // Serve direct links on static hosts, including GitHub Pages.
         const index = bundle["index.html"]
         if (index?.type === "asset") {
-          for (const route of ["typeset", "charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
+          for (const route of ["typeset", "docs/typeset", "charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
             this.emitFile({ type: "asset", fileName: route + "/index.html", source: index.source })
           }
         }

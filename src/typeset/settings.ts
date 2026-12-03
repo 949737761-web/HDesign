@@ -142,13 +142,17 @@ export function typesetExport(settings: Settings, framework: Framework) {
   max-width: ${measureWidths[settings.measure]};
 }`
   const fallbacks = framework === "Next.js" ? fontVars.filter((line) => line.startsWith("  --hd-typeset-system:")) : fontVars
-  const css = [[...fontImports, '@import "./typeset.css";'].join("\n"), fallbacks.length ? `:root {\n${fallbacks.join("\n")}\n}` : "", preset].filter(Boolean).join("\n\n")
+  const variables = fallbacks.length ? `:root {\n${fallbacks.join("\n")}\n}` : ""
+  const fontCss = [fontImports.join("\n"), variables].filter(Boolean).join("\n\n")
+  const css = [[...fontImports, '@import "./typeset.css";'].join("\n"), variables, preset].filter(Boolean).join("\n\n")
   const attribute = framework === "Astro" || framework === "Laravel" ? "class" : "className"
   const content = attribute === "className" ? "{content}" : "<!-- 在此处渲染内容 -->"
   const usage = `<div ${attribute}="typeset typeset-${settings.item}">\n  ${content}\n</div>`
   return {
     install: installed.map((id) => fonts[id].package).join(" "),
     nextFontCode: installed.length ? nextFontCode : "// 当前预设使用系统等宽字体，无需加载字体。",
+    fontCss,
+    preset,
     css,
     usage,
   }

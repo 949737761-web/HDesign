@@ -117,6 +117,7 @@ function ExportPanel({ settings }: { settings: Settings }) {
     ? manager + (manager === "npm" ? " install " : " add ") + output.install
     : "当前预设使用系统等宽字体，无需安装依赖。"
   const cssUrl = new URL(siteUrl("/typeset.css"), location.origin).href
+  const guideUrl = new URL(siteUrl("/docs/typeset/"), location.origin).href
   const fontSetup = framework === "Next.js" ? output.nextFontCode : command
   const prompt = [
     "将 HDesign 字样预设接入项目。",
@@ -125,6 +126,7 @@ function ExportPanel({ settings }: { settings: Settings }) {
     "3. 在全局 CSS 中导入样式并加入以下预设。\n" + output.css,
     "4. 将目标 Markdown 或富文本内容包在下方容器中。\n" + output.usage,
     "对子树使用 not-typeset 或 data-not-typeset 可以排除排版样式。",
+    "接入文档 " + guideUrl,
   ].join("\n\n")
   return (
     <Tabs defaultValue="docs" className="hd-ts-export">
@@ -154,10 +156,12 @@ function ExportPanel({ settings }: { settings: Settings }) {
               ))}
             </div>}
             <pre><code>{fontSetup}</code></pre>
+            {framework !== "Next.js" && <><p>在全局样式中配置字体。所有 <code>@import</code> 位于普通 CSS 规则之前。</p><pre><code>{output.fontCss}</code></pre></>}
           </section>
           <section>
             <h2>3. 添加字样预设</h2>
-            <pre><code>{output.css}</code></pre>
+            {framework === "Next.js" && output.fontCss && <pre><code>{output.fontCss}</code></pre>}
+            <pre><code>{output.preset}</code></pre>
             <CopyButton label="复制预设 CSS" value={output.css} />
           </section>
           <section>
@@ -286,7 +290,10 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
             <DrawerContent side={mobile ? "bottom" : "right"} className="hd-ts-code-drawer">
               <DrawerHeader><DrawerTitle>获取代码</DrawerTitle><DrawerDescription>使用当前参数配置字样样式。</DrawerDescription></DrawerHeader>
               <ExportPanel settings={settings} />
-              <DrawerFooter><DrawerClose asChild><Button variant="outline">完成</Button></DrawerClose></DrawerFooter>
+              <DrawerFooter>
+                <a className="hd-ts-guide-link" href="/docs/typeset/">阅读字样文档</a>
+                <DrawerClose asChild><Button variant="outline">完成</Button></DrawerClose>
+              </DrawerFooter>
             </DrawerContent>
           </Drawer>
           <button type="button" className="hd-ts-shuffle" onClick={() => runAction("shuffle")}>
@@ -310,7 +317,7 @@ export default function Workbench({ theme, onToggleTheme }: { theme: string; onT
       </section>
       <aside className="hd-ts-docs" aria-label="字样接入">
         <ExportPanel settings={settings} />
-        <a href="https://ui.shadcn.com/docs/typeset" target="_blank" rel="noreferrer">阅读字样文档<IconExternalLink size={14} aria-hidden /></a>
+        <a href="/docs/typeset/">阅读字样文档</a>
       </aside>
     </main>
   )

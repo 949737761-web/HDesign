@@ -89,6 +89,7 @@ type Theme = "light" | "dark"
 const OfficialComponentDoc = React.lazy(() => import("./OfficialComponentDoc").then((module) => ({ default: module.OfficialComponentDoc })))
 const ChartGallery = React.lazy(() => import("./ChartGallery"))
 const TypesetWorkbench = React.lazy(() => import("./typeset/Workbench"))
+const TypesetGuide = React.lazy(() => import("./typeset/Guide"))
 
 const pageLinks: Array<{ id: Page; label: string }> = [
   { id: "home", label: "首页" }, { id: "docs", label: "文档" }, { id: "components", label: "组件" }, { id: "blocks", label: "区块" },
@@ -1173,17 +1174,17 @@ function DocsSidebar({ navigate, page }: { navigate: (next: string) => void; pag
   const componentNames = upstreamComponentOrder
   const getTitle = (name: string) => pendingUpstreamComponents.find((item) => item.name === name)?.title ?? componentAliases[name]?.title ?? localTitles[name] ?? name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ")
   const sections = [
-    { title: "章节", links: [{ label: "介绍", path: "/docs" }, { label: "组件", path: "/docs/components" }, { label: "安装", path: "/docs/installation" }, { label: "主题", path: "/docs/theming" }, { label: "CLI", path: "/docs/cli" }, { label: "字样", path: "/typeset" }, { label: "技能", path: "/docs/skills" }, { label: "注册表", path: "/docs/registry" }, { label: "更新日志", path: "/docs/changelog" }] },
+    { title: "章节", links: [{ label: "介绍", path: "/docs" }, { label: "组件", path: "/docs/components" }, { label: "安装", path: "/docs/installation" }, { label: "主题", path: "/docs/theming" }, { label: "CLI", path: "/docs/cli" }, { label: "字样", path: "/docs/typeset" }, { label: "技能", path: "/docs/skills" }, { label: "注册表", path: "/docs/registry" }, { label: "更新日志", path: "/docs/changelog" }] },
     { title: "组件", links: componentNames.map((name) => ({ label: getTitle(name), path: `${pendingUpstreamComponents.some((item) => item.name === name) ? "https://ui.shadcn.com" : ""}/docs/components/${componentSourceFromPath(window.location.pathname)}/${name}` })) },
     { title: "HDesign 扩展", links: hdesignExtensionOrder.map((name) => ({ label: getTitle(name), path: `/docs/components/base/${name}` })) },
-    { title: "开始使用", links: [{ label: "安装", path: "/docs/installation" }, { label: "components.json", path: "/docs/components-json" }, { label: "包导入", path: "/docs/package-imports" }, { label: "主题", path: "/docs/theming" }, { label: "字样", path: "/typeset" }, { label: "深色模式", path: "/docs/dark-mode" }, { label: "CLI", path: "/docs/cli" }, { label: "单体仓库", path: "/docs/monorepo" }, { label: "技能", path: "/docs/skills" }, { label: "JavaScript", path: "/docs/javascript" }, { label: "Figma", path: "/docs/figma" }, { label: "llms.txt", path: "/llms.txt" }, { label: "旧版文档", path: "/docs/legacy" }] },
+    { title: "开始使用", links: [{ label: "安装", path: "/docs/installation" }, { label: "components.json", path: "/docs/components-json" }, { label: "包导入", path: "/docs/package-imports" }, { label: "主题", path: "/docs/theming" }, { label: "字样", path: "/docs/typeset" }, { label: "深色模式", path: "/docs/dark-mode" }, { label: "CLI", path: "/docs/cli" }, { label: "单体仓库", path: "/docs/monorepo" }, { label: "技能", path: "/docs/skills" }, { label: "JavaScript", path: "/docs/javascript" }, { label: "Figma", path: "/docs/figma" }, { label: "llms.txt", path: "/llms.txt" }, { label: "旧版文档", path: "/docs/legacy" }] },
     { title: "@shadcn/react", links: [{ label: "消息滚动器", path: "/docs/components/message-scroller" }, { label: "问卷", path: "/docs/components/questionnaire" }] },
     { title: "@shadcn/helpers", links: [{ label: "AI SDK", path: "/docs/helpers/ai-sdk" }, { label: "TanStack AI", path: "/docs/helpers/tanstack-ai" }] },
     { title: "表单", links: [{ label: "React Hook Form", path: "/docs/forms/react-hook-form" }, { label: "TanStack Form", path: "/docs/forms/tanstack-form" }, { label: "Formisch", path: "/docs/forms/formisch" }] },
     { title: "工具", links: [{ label: "scroll-fade", path: "/docs/utils/scroll-fade" }, { label: "shimmer", path: "/docs/utils/shimmer" }] },
     { title: "注册表", links: [{ label: "介绍", path: "/docs/registry" }, { label: "开始使用", path: "/docs/registry/getting-started" }, { label: "GitHub 注册表", path: "/docs/registry/github" }, { label: "注册表目录", path: "/docs/registry/registry-index" }, { label: "注册表健康度", path: "/docs/registry/health" }, { label: "示例", path: "/docs/registry/examples" }, { label: "命名空间", path: "/docs/registry/namespace" }, { label: "身份验证", path: "/docs/registry/authentication" }, { label: "动态搜索", path: "/docs/registry/dynamic-search" }, { label: "MCP 服务", path: "/docs/registry/mcp" }, { label: "在生成器中打开", path: "/docs/registry/open-in-v0" }, { label: "API 参考", path: "/docs/registry/api-reference" }, { label: "registry.json", path: "/docs/registry/registry-json" }, { label: "registry-item.json", path: "/docs/registry/registry-item-json" }] },
   ]
-  const currentPath = sitePath(window.location.pathname)
+  const currentPath = sitePath(window.location.pathname).replace(/\/$/, "") || "/"
   return <aside className="hd-docs-sidebar" aria-label="文档导航">{sections.map((section) => <div className="hd-docs-sidebar-section" key={section.title}><p>{section.title}</p>{section.links.map((link) => { const active = currentPath === link.path || (link.path === "/docs" && page === "docs" && currentPath === "/docs"); if (link.path.startsWith("https:")) return <a key={link.path} href={link.path} target="_blank" rel="noreferrer" title="上游新增组件，HDesign 尚未同步源码">{link.label}<small>待同步 ↗</small></a>; return <button key={`${section.title}-${link.label}-${link.path}`} className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => navigate(link.path)}>{link.label}</button> })}</div>)}</aside>
 }
 
@@ -1266,6 +1267,7 @@ const docsTopicConfigs: Record<string, DocsTopicConfig> = {
 }
 
 function DocsTopic({ path, navigate }: { path: string; navigate: (next: string) => void }) {
+  if (path === "/docs/typeset") return <React.Suspense fallback={<main className="hd-docs-page" role="status">正在加载字样文档…</main>}><TypesetGuide navigate={navigate} /></React.Suspense>
   const framework = installationFrameworks.find((item) => path === `/docs/installation/${item.id}`)
   if (framework) return <FrameworkGuide framework={framework} navigate={navigate} />
   const fallbackTitle = path.split("/").filter(Boolean).pop()?.replace(/[-_]/g, " ") ?? "文档"

@@ -144,6 +144,7 @@
 .hd-ts-managers button[aria-pressed="true"] { color: var(--hd-color-text-primary); background: var(--hd-color-background-hover); }
 .abc-drawer.hd-ts-code-drawer { display: flex; flex-direction: column; }
 .hd-ts-code-drawer .hd-ts-export { flex: 1; }
+.hd-ts-code-drawer .hd-ts-guide-link { align-self: center; margin-inline-end: auto; font-size: 14px; color: var(--hd-color-text-secondary); }
 .abc-drawer-bottom.hd-ts-code-drawer { height: min(760px, 85dvh); border-radius: 16px 16px 0 0; }
 
 @media (min-width: 1280px) {
