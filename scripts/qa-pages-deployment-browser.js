@@ -7,7 +7,8 @@ page.on('response', response => { if (response.status() >= 400 && !response.requ
 await page.setViewportSize({ width: 1440, height: 1080 })
 await page.goto(base + '/')
 await page.getByRole('link', { name: '返回 HDesign 首页' }).waitFor()
-assert(await page.locator('.hd-logo-image').evaluate(img => img.complete && img.naturalWidth > 0), 'Logo failed to load')
+await page.locator('.hd-logo-image').evaluate(img => img.decode())
+assert(await page.locator('.hd-logo-image').evaluate(img => img.naturalWidth > 0), 'Logo failed to load')
 const unbased = await page.locator('[href], [src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src')).filter(url => url?.startsWith('/') && !url.startsWith('/HDesign/') && !url.startsWith('//')))
 assert(!unbased.length, 'Root URLs escaped deployment prefix: ' + unbased.join(', '))
 for (const path of ['docs/components/', 'docs/installation/vite/', 'docs/components/base/dialog/', 'docs/components/aria/select/', 'create/', 'blocks/', 'blocks/login/', 'charts/area/', 'docs/typeset/', 'preview/typeset/chat/']) {
