@@ -43,7 +43,7 @@
     "sync:create-catalog": "node scripts/sync-create-catalog.mjs",
     "sync:component-docs": "node scripts/sync-component-docs.mjs",
     "sync:upstream-additions": "node scripts/sync-upstream-additions.mjs",
-    "sync:blocks": "node scripts/sync-auth-blocks.mjs && node scripts/sync-workspace-blocks.mjs",
+    "sync:blocks": "node scripts/sync-auth-blocks.mjs && node scripts/sync-workspace-blocks.mjs && node scripts/sync-chart-gallery.mjs",
     "prepack": "npm run sync:shadcn && npm run validate:registry && npm run build:lib"
   },
   "main": "./dist-lib/hdesign-medical-ui.js",

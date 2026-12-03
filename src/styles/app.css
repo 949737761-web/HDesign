@@ -390,26 +390,6 @@ body { background: var(--hd-color-background-page); }
 .hd-block-copy code { color: var(--hd-color-text-tertiary); font: 10px ui-monospace, Consolas, monospace; }
 .hd-block-card > button { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; color: var(--hd-color-text-tertiary); background: transparent; border: 0; border-radius: var(--hd-radius-sm); }
 .hd-block-card > button:hover { color: var(--hd-color-brand); background: var(--hd-color-background-hover); }
-.hd-charts-showcase { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
-.hd-chart-card { min-height: 246px; padding: 18px; background: var(--hd-color-background-surface); border: 1px solid var(--hd-color-border); border-radius: var(--hd-radius-lg); box-shadow: var(--hd-shadow-card); }
-.hd-chart-wide { grid-column: 1 / -1; min-height: 300px; }
-.hd-chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.hd-chart-heading > div { display: flex; flex-direction: column; gap: 5px; }
-.hd-chart-heading span { color: var(--hd-color-text-secondary); font-size: var(--hd-font-size-xs); }
-.hd-chart-heading strong { color: var(--hd-color-text-primary); font-size: var(--hd-font-size-xl); line-height: 1.1; }
-.hd-chart-heading > svg { color: var(--hd-color-text-tertiary); }
-.hd-line-chart { margin-top: 24px; color: var(--hd-color-brand); }
-.hd-line-chart svg { display: block; width: 100%; height: 170px; overflow: visible; }
-.hd-line-chart > div { display: flex; justify-content: space-between; color: var(--hd-color-text-tertiary); font-size: 10px; }
-.hd-donut { position: relative; display: grid; width: 140px; height: 140px; margin: 24px auto 14px; place-items: center; isolation: isolate; }
-.hd-donut::before { position: absolute; inset: 0; z-index: -2; border-radius: 50%; background: conic-gradient(var(--hd-color-brand) 0 86%, var(--hd-color-background-container) 86% 100%); content: ""; }
-.hd-donut::after { position: absolute; inset: 14px; z-index: -1; border-radius: 50%; background: var(--hd-color-background-surface); content: ""; }
-.hd-donut strong { grid-area: 1 / 1; margin: 0; color: var(--hd-color-text-primary); font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
-.hd-donut > i { display: none; }
-.hd-chart-card > p { margin: 0; color: var(--hd-color-text-tertiary); text-align: center; font-size: var(--hd-font-size-xs); }
-.hd-horizontal-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
-.hd-horizontal-bars span { position: relative; display: block; color: var(--hd-color-text-secondary); font-size: 12px; }
-.hd-horizontal-bars span::after { content: ""; display: block; width: var(--bar); height: 8px; margin-top: 5px; background: var(--hd-color-brand); border-radius: var(--hd-radius-round); }
 .hd-directory-list { display: flex; flex-direction: column; gap: 8px; }
 .hd-directory-list article { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--hd-color-background-surface); border: 1px solid var(--hd-color-border); border-radius: var(--hd-radius-lg); }
 .hd-directory-mark { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; color: var(--hd-color-brand); background: var(--hd-color-brand-light); border-radius: var(--hd-radius-md); }
@@ -453,7 +433,7 @@ body { background: var(--hd-color-background-page); }
 .hd-doc-checklist span { display: flex; align-items: center; gap: 8px; color: var(--hd-color-text-secondary); font-size: var(--hd-font-size-xs); }
 .hd-doc-checklist svg { color: var(--hd-color-success); }
 @media (max-width: 760px) { .hd-doc-intro { grid-template-columns: 1fr; }.hd-doc-checklist { padding: 16px 0 0; border-top: 1px solid var(--hd-color-border-subtle); border-left: 0; } }
-@media (max-width: 760px) { .hd-blocks-showcase, .hd-charts-showcase, .hd-create-layout { grid-template-columns: 1fr; }.hd-chart-wide { grid-column: auto; }.hd-block-card { min-height: 118px; } }
+@media (max-width: 760px) { .hd-blocks-showcase, .hd-create-layout { grid-template-columns: 1fr; }.hd-block-card { min-height: 118px; } }
 
 /* Create workbench: a direct structural match for shadcn/ui Create. */
 .hd-site-create { background: var(--hd-color-background-page); }

@@ -116,13 +116,19 @@ try {
   blocksFixture = fs.mkdtempSync(path.join(tempRoot, "hdesign-blocks-"))
   fs.writeFileSync(path.join(blocksFixture, "package.json"), `${JSON.stringify({ name: "hdesign-blocks-fixture", private: true, version: "0.0.0", type: "module", dependencies: {} }, null, 2)}\n`)
   const blocks = JSON.parse(fs.readFileSync(path.join(root, "src/blocks/catalog.json"), "utf8"))
+  const chartGroups = JSON.parse(fs.readFileSync(path.join(root, "src/charts/catalog.json"), "utf8"))
+  const charts = Object.values(chartGroups).flat()
   run(["init", "--cwd", blocksFixture])
+  run(["add", ...charts.map(chart => chart.name), "--cwd", blocksFixture])
   run(["add", ...blocks.map(block => block.name), "auth-http", "--cwd", blocksFixture])
   // A second installation is idempotent: shared primitives must not cause
   // conflicting copies, and the user's files must not be overwritten.
   run(["add", "login-03", "--cwd", blocksFixture])
   for (const required of ["postcss.config.mjs", "src/styles/upstream.css", "src/blocks/LICENSE.md", "public/hdesign-block-placeholder.svg", ...blocks.flatMap(block => block.files)]) {
     if (!fs.existsSync(path.join(blocksFixture, required))) throw new Error(`block installation missing: ${required}`)
+  }
+  for (const chart of charts) {
+    if (!fs.existsSync(path.join(blocksFixture, "src/charts/examples", chart.name + ".tsx"))) throw new Error("Missing chart " + chart.name)
   }
   const blocksManifest = JSON.parse(fs.readFileSync(path.join(blocksFixture, "package.json"), "utf8"))
   for (const dependency of ["radix-ui", "@tabler/icons-react", "tailwindcss", "@tailwindcss/postcss", "tw-animate-css"]) {
@@ -136,13 +142,14 @@ import LoginPage from "./blocks/login-03/page"
 import SignupPage from "./blocks/signup-04/page"
 import DashboardPage from "./blocks/dashboard-01/page"
 import SidebarPage from "./blocks/sidebar-07/page"
+import Chart from "./charts/examples/chart-area-interactive"
 import { createHttpAuthClient } from "./auth/http-auth"
 import { AuthFormBoundary } from "./auth/auth-form-boundary"
 import "./styles/tokens.css"
 import "./styles/upstream.css"
 const onSubmit: React.FormEventHandler<HTMLElement> = event => { event.preventDefault(); const form = event.target as HTMLFormElement; new FormData(form) }
 const client = createHttpAuthClient({ endpoints: { signIn: "/api/login", signUp: "/api/register", session: "/api/session", signOut: "/api/logout" } })
-createRoot(document.getElementById("root")!).render(<><AuthFormBoundary client={client} action="signIn" onAuthenticated={() => {}}><LoginPage /></AuthFormBoundary><SignupPage onSubmit={onSubmit} /><DashboardPage /><SidebarPage /></>)
+createRoot(document.getElementById("root")!).render(<><AuthFormBoundary client={client} action="signIn" onAuthenticated={() => {}}><LoginPage /></AuthFormBoundary><SignupPage onSubmit={onSubmit} /><DashboardPage /><SidebarPage /><Chart /></>)
 `)
   typecheck(blocksFixture)
   const blocksBuild = spawnSync(process.execPath, [viteScript, "build"], { cwd: blocksFixture, encoding: "utf8" })
@@ -153,7 +160,7 @@ createRoot(document.getElementById("root")!).render(<><AuthFormBoundary client={
     if (!blocksCss.includes(expected)) throw new Error(`blocks consumer CSS missing: ${expected}`)
   }
 
-  console.log(`Install validation passed: ${components.length} HDesign source components, ${upstreamFiles.length} shadcn/ui source components, ${blocks.length} page blocks, authentication adapter, Create theme output, dependencies, aliases, TypeScript imports, and consumer CSS builds`)
+  console.log(`Install validation passed: ${components.length} HDesign source components, ${upstreamFiles.length} shadcn/ui source components, ${blocks.length} page blocks, ${charts.length} chart examples, authentication adapter, Create theme output, dependencies, aliases, TypeScript imports, and consumer CSS builds`)
 } finally {
   fs.rmSync(fixture, { recursive: true, force: true })
   if (upstreamFixture) fs.rmSync(upstreamFixture, { recursive: true, force: true })

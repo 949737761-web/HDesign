@@ -2,22 +2,26 @@ import * as React from "react"
 import { siteUrl } from "./site-url"
 import { createRoot } from "react-dom/client"
 import catalog from "./blocks/catalog.json"
+import chartCatalog from "./charts/catalog.json"
 import { Toaster } from "./blocks/ui/sonner"
 import "./styles/tokens.css"
 import "./styles/upstream.css"
 
 const pages = import.meta.glob<{ default: React.ComponentType<Record<string, unknown>> }>("./blocks/*/page.tsx")
+const charts = import.meta.glob<{ default: React.ComponentType<Record<string, unknown>> }>("./charts/examples/*.tsx")
 const params = new URLSearchParams(location.search)
 const name = params.get("name") ?? "login-03"
+const chart = Object.values(chartCatalog).flat().find(item => item.name === name)
 document.documentElement.dataset.theme = params.get("theme") === "dark" ? "dark" : "light"
-document.title = `HDesign · ${catalog.find(item => item.name === name)?.title ?? "区块预览"}`
+document.documentElement.classList.toggle("dark", document.documentElement.dataset.theme === "dark")
+document.title = `HDesign · ${chart?.title ?? catalog.find(item => item.name === name)?.title ?? "区块预览"}`
 
 function Preview() {
   const [Page, setPage] = React.useState<React.ComponentType<Record<string, unknown>>>()
   const [message, setMessage] = React.useState("")
   const [error, setError] = React.useState(false)
   React.useEffect(() => {
-    const load = pages[`./blocks/${name}/page.tsx`]
+    const load = chart ? charts[`./charts/examples/${name}.tsx`] : pages[`./blocks/${name}/page.tsx`]
     if (!load) { setError(true); return }
     void load().then(module => setPage(() => module.default), () => setError(true))
   }, [])
@@ -37,6 +41,7 @@ function Preview() {
 
   if (error) return <p className="p-8" role="alert">未找到此区块。</p>
   if (!Page) return <p className="p-8 text-muted-foreground" role="status">正在加载区块…</p>
+  if (chart) return <Page />
   return <div onSubmit={event => {
     if (!isAuth) return
     event.preventDefault()

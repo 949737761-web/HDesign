@@ -87,6 +87,7 @@ import { CashierWorkspace } from "./templates/cashier-workspace"
 type Page = "home" | "docs" | "components" | "blocks" | "charts" | "directory" | "typeset" | "create" | "medical"
 type Theme = "light" | "dark"
 const OfficialComponentDoc = React.lazy(() => import("./OfficialComponentDoc").then((module) => ({ default: module.OfficialComponentDoc })))
+const ChartGallery = React.lazy(() => import("./ChartGallery"))
 
 const pageLinks: Array<{ id: Page; label: string }> = [
   { id: "home", label: "首页" }, { id: "docs", label: "文档" }, { id: "components", label: "组件" }, { id: "blocks", label: "区块" },
@@ -953,7 +954,7 @@ function routeFromPath(pathname: string): Route {
   if (path.startsWith("/docs/")) return { page: "docs", docPath: path }
   if (path === "/llms.txt") return { page: "docs", docPath: path }
   if (path === "/blocks" || path.startsWith("/blocks/")) return { page: "blocks" }
-  if (path.startsWith("/charts")) return { page: "charts" }
+  if (path === "/charts" || path.startsWith("/charts/")) return { page: "charts" }
   if (path === "/directory") return { page: "directory" }
   if (path === "/typeset") return { page: "typeset" }
   if (path === "/create") return { page: "create" }
@@ -1469,10 +1470,6 @@ function Components({ navigate, initialComponent }: { navigate: (next: string) =
 return <main className="hd-docs-page hd-docs-article hd-components-index"><article className="hd-doc-article"><div className="hd-doc-title-row"><div><h1>组件</h1><p className="hd-lead">这里汇总了组件库当前提供的全部组件。我们会在保持源码兼容的前提下持续补充。</p></div><div className="hd-doc-actions"><CopyPageMenu title="组件" /><Button variant="outline" size="icon" aria-label="下一页" onClick={() => navigate("/docs/components/base/accordion")}><HDesignIcon name="chevron-right" size={16} /></Button></div></div><section id="new-components" className="hd-doc-section hd-components-list-section"><h2>新增组件</h2><div className="hd-components-new-grid">{newUpstreamComponents.map((item) => <a key={item.name} href={`/docs/components/base/${item.name}`} onClick={(event) => { event.preventDefault(); navigate(`/docs/components/base/${item.name}`) }}><span>{item.title}</span><small>官方源码 · 已接入</small><HDesignIcon name="arrow-right" size={14} /></a>)}</div></section><section id="all-components" className="hd-doc-section hd-components-list-section"><h2>全部组件</h2><div className="hd-components-text-grid">{upstreamComponentOrder.map((name) => { const item = componentEntries.find((entry) => entry.name === name); if (!item) { const pending = pendingUpstreamComponents.find((entry) => entry.name === name); return pending ? <a key={name} href={`https://ui.shadcn.com/docs/components/base/${name}`} target="_blank" rel="noreferrer" title="上游新增组件，HDesign 尚未同步源码">{pending.title}<i className="hd-upstream-pending-dot" /></a> : null; } return <a key={item.name} href={`/docs/components/base/${item.name}`} onClick={(event) => { event.preventDefault(); navigate(`/docs/components/base/${item.name}`) }}>{item.title}</a> })}</div></section><section id="hdesign-extensions" className="hd-doc-section hd-components-list-section"><h2>HDesign 扩展</h2><div className="hd-components-text-grid">{hdesignExtensionOrder.map((name) => { const item = componentEntries.find((entry) => entry.name === name); return item ? <a key={name} href={`/docs/components/base/${name}`} onClick={(event) => { event.preventDefault(); navigate(`/docs/components/base/${name}`) }}>{item.title}</a> : null })}</div></section><div className="hd-components-directory-note">没有找到需要的组件？可以前往<a href="/directory" onClick={(event) => { event.preventDefault(); navigate("/directory") }}>注册表目录</a>查看社区扩展。</div><nav className="hd-doc-pagination" aria-label="组件分页"><button onClick={() => navigate("/docs/installation")}><small>上一页</small><strong>安装</strong></button><button onClick={() => navigate("/docs/components/base/accordion")}><small>下一页</small><strong>手风琴</strong></button></nav></article><aside className="hd-doc-aside"><div className="hd-on-this-page"><p>本页内容</p><a href="#new-components">新增组件</a><a href="#all-components">全部组件</a><a href="#hdesign-extensions">HDesign 扩展</a></div><section className="hd-deploy-card"><HDesignIcon name="world" size={20} /><h2>构建 HDesign 应用</h2><p>组合组件、配置主题，把可编辑源码接入你的项目。</p><Button size="sm" variant="outline" onClick={() => navigate("/create")}>创建项目</Button></section></aside></main>
 }
 
-function ChartsShowcase() {
-  return <div className="hd-charts-showcase"><article className="hd-chart-card hd-chart-wide"><div className="hd-chart-heading"><div><span>月度预约量</span><strong>1,284</strong></div><Badge tone="success">+12.8%</Badge></div><div className="hd-line-chart"><svg viewBox="0 0 560 180" role="img" aria-label="月度预约量趋势"><path d="M0 140 C55 128 78 145 118 112 S186 90 228 112 S295 70 337 78 S402 30 452 52 S514 26 560 38" fill="none" stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" /><path d="M0 140 C55 128 78 145 118 112 S186 90 228 112 S295 70 337 78 S402 30 452 52 S514 26 560 38 V180 H0 Z" fill="currentColor" opacity=".08" /></svg><div><span>1 月</span><span>2 月</span><span>3 月</span><span>4 月</span><span>5 月</span><span>6 月</span></div></div></article><article className="hd-chart-card"><div className="hd-chart-heading"><div><span>就诊完成率</span><strong>86%</strong></div><HDesignIcon name="more" size={16} /></div><div className="hd-donut"><i /><strong>86%</strong></div><p>在目标时间内完成</p></article><article className="hd-chart-card"><div className="hd-chart-heading"><div><span>科室排队人数</span><strong>248</strong></div><HDesignIcon name="more" size={16} /></div><div className="hd-horizontal-bars"><span style={{ "--bar": "78%" } as React.CSSProperties}>全科</span><span style={{ "--bar": "58%" } as React.CSSProperties}>口腔</span><span style={{ "--bar": "42%" } as React.CSSProperties}>儿科</span><span style={{ "--bar": "28%" } as React.CSSProperties}>影像</span></div></article></div>
-}
-
 function DirectoryShowcase({ navigate }: { navigate: (next: string) => void }) {
   const entries = [
     { name: "HDesign 源码注册表", description: "实际收录的基础组件、区块与模板，按需复制源码到你的项目。", tag: "HDesign", count: `${hdesignRegistry.items.length} 个源码条目`, path: "/docs/registry" },
@@ -1660,8 +1657,9 @@ function SecondaryPageLegacy({ page, navigate }: { page: Exclude<Page, "home" | 
   return <main className="hd-secondary-page"><p className="hd-eyebrow">{config.eyebrow}</p><h1>{config.title}</h1><p className="hd-lead">{config.description}</p>{page === "typeset" ? <div className="hd-typeset"><div><span>Display / 48</span><strong>HDesign</strong></div><div><span>Heading / 24</span><h2>Composable interfaces</h2></div><div><span>Body / 14</span><p>Figma variables map to semantic CSS tokens for consistent text, control, and content hierarchy.</p></div><div><span>Small / 12</span><small>Secondary metadata and helper text</small></div></div> : page === "medical" ? <div className="hd-medical-notice"><HDesignIcon name="stethoscope" size={24} /><div><h2>Foundation first</h2><p>Clinical components will be added here using neutral placeholder data, audited states, and the same source-owned distribution model.</p></div><Button variant="outline" onClick={() => navigate("/docs/components")}>Review primitives</Button></div> : <div className="hd-secondary-grid">{Array.from({ length: page === "charts" ? 6 : 8 }).map((_, index) => <article key={index}><div className="hd-secondary-art"><HDesignIcon name={page === "charts" ? "activity" : page === "blocks" ? "dashboard" : page === "create" ? "settings" : "copy"} size={22} /></div><h2>{page === "charts" ? `Chart ${index + 1}` : page === "blocks" ? `Block ${index + 1}` : `Extension ${index + 1}`}</h2><p>Source-owned example ready to customize.</p><Button variant="ghost" size="sm" onClick={() => navigate("/docs/components")}>Explore <HDesignIcon name="arrow-right" size={14} /></Button></article>)}</div>}</main>
 }
 
-function SecondaryPage({ page, navigate }: { page: Exclude<Page, "home" | "docs" | "components">; navigate: (next: string) => void }) {
+function SecondaryPage({ page, navigate, theme }: { page: Exclude<Page, "home" | "docs" | "components">; navigate: (next: string) => void; theme: Theme }) {
   if (page === "blocks") return <BlocksGallery navigate={navigate} />
+  if (page === "charts") return <React.Suspense fallback={<main className="hd-secondary-page" role="status">正在加载图表…</main>}><ChartGallery navigate={navigate} theme={theme} /></React.Suspense>
   const configs: Record<string, { eyebrow: string; title: string; description: string }> = {
     blocks: { eyebrow: "区块", title: "构建区块", description: "面向仪表盘、表单、导航和产品页面的组合模式。" },
     charts: { eyebrow: "图表", title: "数据图表", description: "使用同一套可访问基础组件和变量契约构建的数据可视化示例。" },
@@ -1672,8 +1670,7 @@ function SecondaryPage({ page, navigate }: { page: Exclude<Page, "home" | "docs"
   }
   const config = configs[page]
   let content: React.ReactNode
-  if (page === "charts") content = <ChartsShowcase />
-  else if (page === "directory") content = <DirectoryShowcase navigate={navigate} />
+  if (page === "directory") content = <DirectoryShowcase navigate={navigate} />
   else if (page === "create") content = <CreateShowcase />
   else if (page === "typeset") content = <div className="hd-typeset"><div><span>展示 / 48</span><strong>HDesign</strong></div><div><span>标题 / 24</span><h2>可组合的界面</h2></div><div><span>正文 / 14</span><p>Figma 变量映射为语义化 CSS Token，保持文字、控件和内容层级一致。</p></div><div><span>辅助 / 12</span><small>次要元数据和辅助说明</small></div></div>
   else content = <div className="hd-medical-notice"><HDesignIcon name="stethoscope" size={24} /><div><h2>先稳定基础</h2><p>医疗组件将在这里逐步加入，使用中性占位数据、完整状态和同一套源码分发模式。</p></div><Button variant="outline" onClick={() => navigate("/docs/components")}>查看基础组件</Button></div>
@@ -1684,11 +1681,16 @@ export default function App() {
   const [route, setRoute] = React.useState(() => routeFromPath(window.location.pathname))
   const [theme, setTheme] = React.useState<Theme>(() => (window.localStorage.getItem("hdesign-theme") as Theme) || "light")
   const [searchOpen, setSearchOpen] = React.useState(false)
-  function navigate(next: string) { const parsed = routeFromPath(next); window.history.pushState({}, "", siteUrl(next)); setRoute(parsed); window.scrollTo({ top: 0, behavior: "smooth" }) }
+  function navigate(next: string) {
+    const parsed = routeFromPath(next)
+    window.history.pushState({}, "", siteUrl(next))
+    setRoute(parsed)
+    if (window.location.hash !== "#charts") window.scrollTo({ top: 0, behavior: "smooth" })
+  }
   function toggleTheme() { setTheme((current) => { const next = current === "light" ? "dark" : "light"; window.localStorage.setItem("hdesign-theme", next); return next }) }
   React.useEffect(() => { const onPopState = () => setRoute(routeFromPath(window.location.pathname)); window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState) }, [])
   React.useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   React.useEffect(() => { const onKeyDown = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearchOpen(true) } }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown) }, [])
-  return <><Shell page={route.page} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} onOpenSearch={() => setSearchOpen(true)}>{route.page === "home" ? <HomeLanding navigate={navigate} /> : route.page === "docs" ? (route.docPath ? <DocsTopic path={route.docPath} navigate={navigate} /> : <DocsExact navigate={navigate} />) : route.page === "components" ? <Components navigate={navigate} initialComponent={route.component} /> : <SecondaryPage page={route.page} navigate={navigate} />}</Shell><CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} navigate={navigate} /></>
+  return <><Shell page={route.page} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} onOpenSearch={() => setSearchOpen(true)}>{route.page === "home" ? <HomeLanding navigate={navigate} /> : route.page === "docs" ? (route.docPath ? <DocsTopic path={route.docPath} navigate={navigate} /> : <DocsExact navigate={navigate} />) : route.page === "components" ? <Components navigate={navigate} initialComponent={route.component} /> : <SecondaryPage page={route.page} navigate={navigate} theme={theme} />}</Shell><CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} navigate={navigate} /></>
 }
 

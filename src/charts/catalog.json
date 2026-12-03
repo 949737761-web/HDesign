@@ -1,0 +1,366 @@
+{
+  "area": [
+    {
+      "name": "chart-area-interactive",
+      "title": "面积图 · 交互式",
+      "wide": true
+    },
+    {
+      "name": "chart-area-default",
+      "title": "面积图",
+      "wide": false
+    },
+    {
+      "name": "chart-area-linear",
+      "title": "面积图 · 直线",
+      "wide": false
+    },
+    {
+      "name": "chart-area-step",
+      "title": "面积图 · 阶梯",
+      "wide": false
+    },
+    {
+      "name": "chart-area-legend",
+      "title": "面积图 · 图例",
+      "wide": false
+    },
+    {
+      "name": "chart-area-stacked",
+      "title": "面积图 · 堆叠",
+      "wide": false
+    },
+    {
+      "name": "chart-area-stacked-expand",
+      "title": "面积图 · 百分比堆叠",
+      "wide": false
+    },
+    {
+      "name": "chart-area-icons",
+      "title": "面积图 · 图标",
+      "wide": false
+    },
+    {
+      "name": "chart-area-gradient",
+      "title": "面积图 · 渐变",
+      "wide": false
+    },
+    {
+      "name": "chart-area-axes",
+      "title": "面积图 · 坐标轴",
+      "wide": false
+    }
+  ],
+  "bar": [
+    {
+      "name": "chart-bar-interactive",
+      "title": "柱状图 · 交互式",
+      "wide": true
+    },
+    {
+      "name": "chart-bar-default",
+      "title": "柱状图",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-horizontal",
+      "title": "柱状图 · 横向",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-multiple",
+      "title": "柱状图 · 多系列",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-stacked",
+      "title": "柱状图 · 堆叠与图例",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-label",
+      "title": "柱状图 · 标签",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-label-custom",
+      "title": "柱状图 · 自定义标签",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-mixed",
+      "title": "柱状图 · 混合",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-active",
+      "title": "柱状图 · 高亮",
+      "wide": false
+    },
+    {
+      "name": "chart-bar-negative",
+      "title": "柱状图 · 正负值",
+      "wide": false
+    }
+  ],
+  "line": [
+    {
+      "name": "chart-line-interactive",
+      "title": "折线图 · 交互式",
+      "wide": true
+    },
+    {
+      "name": "chart-line-default",
+      "title": "折线图",
+      "wide": false
+    },
+    {
+      "name": "chart-line-linear",
+      "title": "折线图 · 直线",
+      "wide": false
+    },
+    {
+      "name": "chart-line-step",
+      "title": "折线图 · 阶梯",
+      "wide": false
+    },
+    {
+      "name": "chart-line-multiple",
+      "title": "折线图 · 多系列",
+      "wide": false
+    },
+    {
+      "name": "chart-line-dots",
+      "title": "折线图 · 数据点",
+      "wide": false
+    },
+    {
+      "name": "chart-line-dots-custom",
+      "title": "折线图 · 自定义数据点",
+      "wide": false
+    },
+    {
+      "name": "chart-line-dots-colors",
+      "title": "折线图 · 彩色数据点",
+      "wide": false
+    },
+    {
+      "name": "chart-line-label",
+      "title": "折线图 · 标签",
+      "wide": false
+    },
+    {
+      "name": "chart-line-label-custom",
+      "title": "折线图 · 自定义标签",
+      "wide": false
+    }
+  ],
+  "pie": [
+    {
+      "name": "chart-pie-simple",
+      "title": "饼图",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-separator-none",
+      "title": "饼图 · 无分隔线",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-label",
+      "title": "饼图 · 标签",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-label-custom",
+      "title": "饼图 · 自定义标签",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-label-list",
+      "title": "饼图 · 标签列表",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-legend",
+      "title": "饼图 · 图例",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-donut",
+      "title": "饼图 · 环形",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-donut-active",
+      "title": "饼图 · 高亮环形",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-donut-text",
+      "title": "饼图 · 带中心文字",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-stacked",
+      "title": "饼图 · 堆叠",
+      "wide": false
+    },
+    {
+      "name": "chart-pie-interactive",
+      "title": "饼图 · 交互式",
+      "wide": false
+    }
+  ],
+  "radar": [
+    {
+      "name": "chart-radar-default",
+      "title": "雷达图",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-dots",
+      "title": "雷达图 · 数据点",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-lines-only",
+      "title": "雷达图 · 线框",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-label-custom",
+      "title": "雷达图 · 自定义标签",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-custom",
+      "title": "雷达图 · 自定义网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-none",
+      "title": "雷达图 · 无网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-circle",
+      "title": "雷达图 · 圆形网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-circle-no-lines",
+      "title": "雷达图 · 无径向线",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-circle-fill",
+      "title": "雷达图 · 填充圆形网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-grid-fill",
+      "title": "雷达图 · 填充网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-multiple",
+      "title": "雷达图 · 多系列",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-legend",
+      "title": "雷达图 · 图例",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-icons",
+      "title": "雷达图 · 图标",
+      "wide": false
+    },
+    {
+      "name": "chart-radar-radius",
+      "title": "雷达图 · 径向坐标轴",
+      "wide": false
+    }
+  ],
+  "radial": [
+    {
+      "name": "chart-radial-simple",
+      "title": "径向图",
+      "wide": false
+    },
+    {
+      "name": "chart-radial-label",
+      "title": "径向图 · 标签",
+      "wide": false
+    },
+    {
+      "name": "chart-radial-grid",
+      "title": "径向图 · 网格",
+      "wide": false
+    },
+    {
+      "name": "chart-radial-text",
+      "title": "径向图 · 中心文字",
+      "wide": false
+    },
+    {
+      "name": "chart-radial-shape",
+      "title": "径向图 · 自定义形状",
+      "wide": false
+    },
+    {
+      "name": "chart-radial-stacked",
+      "title": "径向图 · 堆叠",
+      "wide": false
+    }
+  ],
+  "tooltip": [
+    {
+      "name": "chart-tooltip-default",
+      "title": "图表提示 · 基础",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-indicator-line",
+      "title": "图表提示 · 线型指示器",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-indicator-none",
+      "title": "图表提示 · 无指示器",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-label-custom",
+      "title": "图表提示 · 自定义标签",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-label-formatter",
+      "title": "图表提示 · 格式化标题",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-label-none",
+      "title": "图表提示 · 无标题",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-formatter",
+      "title": "图表提示 · 格式化",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-icons",
+      "title": "图表提示 · 图标",
+      "wide": false
+    },
+    {
+      "name": "chart-tooltip-advanced",
+      "title": "图表提示 · 高级",
+      "wide": false
+    }
+  ]
+}

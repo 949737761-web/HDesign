@@ -29,12 +29,12 @@ await page.getByRole('button', { name: '新建', exact: true }).evaluate((el) =>
   const box = el.getBoundingClientRect(); const content = el.querySelector('.abc-button-content').getBoundingClientRect()
   if (Math.abs(box.y + box.height / 2 - content.y - content.height / 2) > 1) throw new Error('Header button content is not vertically centered')
 })
-await page.goto(`${origin}/charts`)
-const donut = await page.locator('.hd-donut').evaluate((el) => {
-  const box = el.getBoundingClientRect(); const label = el.querySelector('strong').getBoundingClientRect()
-  return { dx: box.x + box.width / 2 - label.x - label.width / 2, dy: box.y + box.height / 2 - label.y - label.height / 2 }
+await page.goto(`${origin}/block-preview.html?name=chart-pie-donut-text`)
+const donut = await page.locator('.recharts-surface text:has(tspan.fill-foreground)').evaluate((el) => {
+  const { width, height } = el.ownerSVGElement.viewBox.baseVal
+  return { dx: width / 2 - Number(el.getAttribute('x')), dy: height / 2 - Number(el.getAttribute('y')) }
 })
-assert(Math.abs(donut.dx) < 1 && Math.abs(donut.dy) < 1, 'Donut percentage is not centered')
+assert(Math.abs(donut.dx) < 1 && Math.abs(donut.dy) < 1, 'Donut center label anchor is not centered')
 await page.setViewportSize({ width: 390, height: 844 })
 await page.goto(`${origin}/create`)
 await page.screenshot({ path: 'output/playwright/parity-create-mobile-final-390.png' })

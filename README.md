@@ -11,7 +11,7 @@
 - Radix headless primitives 封装
 - 基础组件：Button、Input、Textarea、Field、Form、Select、Tabs、Accordion、Card、Badge、Dialog、Drawer、Popover、Tooltip、Checkbox、Radio、Switch、Empty、Pagination、Search Field
 - 医疗组件：Patient Summary、Charge Item Row、Charge Items Card、Recommendation Drawer、Charge Project List、Charge Detail Panel、Cashier Patient Editor、Cashier Benefits Panel
-- Registry 元数据和本地校验脚本（当前 97 个 HDesign 条目，含区块与内部基础条目）
+- Registry 元数据和本地校验脚本（当前 168 个 HDesign 条目，含图表、区块与内部基础条目）
 - 登录 / 注册各 5 个、仪表盘 1 个、侧边栏 16 个上游适配区块，支持真实响应式预览、源码浏览、CLI 安装
 - `vendor/shadcn-ui` 完整上游源码快照与适配说明
 - shadcn/ui `new-york-v4` 官方核心 UI 源码清单（61 个组件文件）与复制命令
@@ -138,6 +138,16 @@ node scripts/hdesign-ui.mjs upstream add all --cwd ../your-app
 这些文件保持 shadcn/ui 官方行为和 Tailwind 类结构，默认写入消费者项目的 `src/components/ui`。CLI 会根据源码导入自动补充外部依赖、递归复制内部 UI 依赖，并把仓库内部别名规范化为消费者可用的 `@/components/ui`、`@/lib` 和 `@/hooks` 路径；HDesign 覆盖组件则继续使用本项目的 Token、Tabler Icons 和医疗交互约束。
 
 `upstream add` 同时生成 `src/styles/upstream.css` 和 `postcss.config.mjs`，补充 Tailwind v4、PostCSS 及浮层动效依赖。Vite 应用需在入口依次导入 `./styles/tokens.css`、`./styles/upstream.css`，并在执行应用构建前安装依赖。若项目已有 PostCSS 配置，CLI 不会覆盖，需确认其中启用了 `@tailwindcss/postcss`。当前上游源文件仍沿用 shadcn/ui 的 Lucide 图标；Tabler 图标约束适用于 HDesign 覆盖组件，不能把上游源码直接宣称为全量 Tabler 适配。
+
+## 图表目录
+
+`/charts/area` 提供面积图、柱状图、折线图、饼图、雷达图、径向图和图表提示，共 70 个 Recharts 示例。每张卡片提供可交互预览、语法高亮和源码复制。可在 HDesign 源码目录安装单个示例。
+
+```bash
+node scripts/hdesign-ui.mjs add chart-area-interactive --cwd ../your-app
+```
+
+在消费项目中导入 `src/charts/examples/chart-area-interactive.tsx` 的默认导出，在应用入口导入 `src/styles/tokens.css` 和 `src/styles/upstream.css`。示例数据、系列配置和渲染在复制的源码中可直接修改。
 
 ## 页面区块
 

@@ -1,6 +1,14 @@
 # HDesign / shadcn/ui 还原核验
 
-更新日期：2026-12-02。npm 配置与发布按用户要求暂停。
+更新日期：2026-12-03。npm 配置与发布按用户要求暂停。
+
+## 2026-12-03 第九批：Charts
+
+- 接入 MIT 快照的 7 个分类和 70 个 Recharts 示例，保留官方顺序与全宽示例，适配中文、Tabler 图标与 HDesign 主色。雷达分类保留源码中全部 14 个示例，官网画廊当前展示前 12 个。移动端保留时间筛选操作。
+- 实测 1920px 下全宽预览为 1472×460px，普通预览列宽 464px，工具栏高 44px，与官网一致。第一张预览起点相差 1px。桌面源码面板宽 700px，移动端从底部打开，支持 Escape、焦点恢复、语法高亮和源码复制。
+- Chart Gallery 和源码按需加载。示例可通过 `node scripts/hdesign-ui.mjs add chart-area-interactive --cwd ../your-app` 接入。生成入口为 `scripts/sync-chart-gallery.mjs`。
+- `qa-chart-gallery-browser.js` 覆盖 70 个实际图形、14 组平板与手机布局和 9 组交互，包括时间段、图表提示、柱状图系列、源码复制与浅深主题。23 项单元测试、168 / 61 项注册表校验、生产构建和 70 个图表示例的消费端源码安装通过。构建仍有既有大文件和 Zod 注释提示。
+- 1920×1080 官网及 HDesign 对照截图保存在 `output/playwright/`，文件名为 `reference-charts-area-1920-1203.png` 和 `hdesign-charts-area-1920-1203.png`。还有深色、源码面板和 390px 手机截图。后续核验范围包括 Typeset、首页和文档页面。
 
 ## 2026-12-02 第八批：Dashboard / Sidebar 尺寸与状态
 
