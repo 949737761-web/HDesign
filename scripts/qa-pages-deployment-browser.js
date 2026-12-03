@@ -1,5 +1,4 @@
-const origin = 'http://127.0.0.1:5176'
-const base = origin + '/HDesign'
+const base = new URL('/HDesign', page.url().startsWith('http') ? page.url() : 'http://127.0.0.1:5176').href
 const assert = (value, message) => { if (!value) throw new Error(message) }
 const errors = []
 const failed = []
@@ -11,12 +10,17 @@ await page.getByRole('link', { name: '返回 HDesign 首页' }).waitFor()
 assert(await page.locator('.hd-logo-image').evaluate(img => img.complete && img.naturalWidth > 0), 'Logo failed to load')
 const unbased = await page.locator('[href], [src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src')).filter(url => url?.startsWith('/') && !url.startsWith('/HDesign/') && !url.startsWith('//')))
 assert(!unbased.length, 'Root URLs escaped deployment prefix: ' + unbased.join(', '))
-await page.goto(base + '/docs/components/base/dialog?test=refresh#usage')
-await page.waitForURL(base + '/docs/components/base/dialog?test=refresh#usage')
+for (const path of ['docs/components/', 'docs/installation/vite/', 'docs/components/base/dialog/', 'docs/components/aria/select/', 'create/', 'blocks/', 'blocks/login/', 'charts/area/', 'docs/typeset/', 'preview/typeset/chat/']) {
+  const response = await page.request.get(base + '/' + path, { maxRedirects: 0 })
+  assert(response.ok() && response.headers()['content-type']?.includes('text/html'), 'Static entry failed: ' + path + ' (' + response.status() + ')')
+}
+await page.goto(base + '/docs/components/base/dialog/?test=refresh#usage')
+await page.waitForURL(base + '/docs/components/base/dialog/?test=refresh#usage')
 await page.getByRole('heading', { name: '对话框', exact: true }).waitFor()
-await page.reload()
+const refreshed = await page.reload()
+assert(refreshed.ok(), 'Refreshing the component doc did not return 2xx')
 await page.getByRole('heading', { name: '对话框', exact: true }).waitFor()
-assert(page.url().endsWith('?test=refresh#usage'), '404 redirect lost query/hash')
+assert(page.url().endsWith('?test=refresh#usage'), 'Refresh lost query/hash')
 await page.evaluate(() => window.scrollTo(0, 0))
 const example = page.locator('.hd-official-example-frame').first().contentFrame()
 await example.getByRole('button', { name: '打开对话框', exact: true }).click()
@@ -27,7 +31,8 @@ await page.waitForURL('**/HDesign/docs/components/radix/dialog')
 await page.locator('.hd-official-example-frame').first().contentFrame().getByRole('button', { name: '打开对话框', exact: true }).waitFor()
 await page.goto(base + '/create?preset=b1')
 await page.locator('.hd-create-official-preview').contentFrame().getByText('贡献记录', { exact: true }).waitFor()
-assert(page.url().startsWith(base + '/create?'), 'Create history lost prefix')
+const createUrl = new URL(page.url())
+assert(createUrl.pathname.replace(/\/$/, '') === '/HDesign/create' && createUrl.searchParams.get('preset') === 'b1', 'Create history lost its route or preset')
 await page.getByRole('button', { name: '切换到深色主题', exact: true }).click()
 await page.locator('.hd-create-official-preview').contentFrame().locator('html.dark').waitFor({ state: 'attached' })
 await page.screenshot({ path: 'output/playwright/github-pages-create-dark.png' })

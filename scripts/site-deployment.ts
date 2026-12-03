@@ -2,9 +2,9 @@ import fs from "node:fs"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 import { normalizePath, type Plugin } from "vite"
-import chartCatalog from "../src/charts/catalog.json"
 import project from "../package.json"
 import { fixtures, typesetPreviewPath } from "../src/typeset/settings"
+import { staticAppRoutes } from "./site-routes"
 
 const urlModule = normalizePath(fileURLToPath(new URL("../src/site-url.ts", import.meta.url)))
 const typesetCss = new URL("../vendor/shadcn-ui/apps/v4/app/(app)/(typeset)/typeset.css", import.meta.url)
@@ -82,7 +82,7 @@ export function siteDeployment(): Plugin {
         // Serve direct links on static hosts, including GitHub Pages.
         const index = bundle["index.html"]
         if (index?.type === "asset") {
-          for (const route of ["typeset", "docs/typeset", "charts", ...Object.keys(chartCatalog).map(category => "charts/" + category)]) {
+          for (const route of staticAppRoutes) {
             this.emitFile({ type: "asset", fileName: route + "/index.html", source: index.source })
           }
         }

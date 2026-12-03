@@ -13,8 +13,16 @@ http.createServer(async (request, response) => {
   if (!url.pathname.startsWith(base)) { response.writeHead(404); response.end("Not found"); return }
   try {
     const relative = decodeURIComponent(url.pathname.slice(base.length)) || "index.html"
-    const target = path.resolve(root, relative)
+    let target = path.resolve(root, relative)
     if (!target.startsWith(root + path.sep)) throw new Error("Invalid path")
+    if ((await fs.stat(target)).isDirectory()) {
+      if (!url.pathname.endsWith("/")) {
+        response.writeHead(301, { Location: url.pathname + "/" + url.search })
+        response.end()
+        return
+      }
+      target = path.join(target, "index.html")
+    }
     const body = await fs.readFile(target)
     response.writeHead(200, { "Content-Type": types[path.extname(target)] || "application/octet-stream" })
     response.end(body)
