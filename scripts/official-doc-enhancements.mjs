@@ -1,5 +1,14 @@
 // Local demo state only. Library primitives retain their official contracts.
 export function enhanceOfficialDoc(file, source) {
+  if (file.endsWith('/examples/message-scroller-visibility.tsx')) {
+    source = source
+      .replace('className="absolute top-1/2 -right-12 -translate-y-1/2"', 'className="absolute end-2 top-2 sm:top-1/2 sm:-end-12 sm:-translate-y-1/2"')
+      .replace('<CardHeader className="gap-1 border-b">', '<CardHeader className="gap-1 border-b max-sm:pe-12">')
+      .replace('aria-label="Open transcript outline"', 'aria-label="打开对话目录"')
+      .replace('Transcript Outline', '对话目录')
+      .replace('Track the current anchored turn.', '跟踪当前显示的对话轮次。')
+      .replace('Open the outline to jump between anchored turns as you read.', '打开目录即可跳转到对应对话。')
+  }
   if (file.startsWith('aria/')) return enhanceAriaDoc(file, source)
   if (file.includes('/examples/trace-')) source = source.replace(/(\{sources.length\}) sources/g, '$1 条来源')
   if (file.includes('/examples/navigation-menu-')) source = source.replaceAll('/docs/primitives/', `/docs/components/${file.split('/')[0]}/`)

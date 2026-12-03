@@ -13,6 +13,7 @@ const params = new URLSearchParams(location.search)
 const name = params.get("name") ?? "login-03"
 const chart = Object.values(chartCatalog).flat().find(item => item.name === name)
 document.documentElement.dataset.theme = params.get("theme") === "dark" ? "dark" : "light"
+document.documentElement.dataset.hdesignBlockPreview = "true"
 document.documentElement.classList.toggle("dark", document.documentElement.dataset.theme === "dark")
 document.title = `HDesign · ${chart?.title ?? catalog.find(item => item.name === name)?.title ?? "区块预览"}`
 

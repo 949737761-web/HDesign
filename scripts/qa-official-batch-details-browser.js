@@ -1,4 +1,4 @@
-const origin = 'http://127.0.0.1:5174'
+const origin = new URL(".", page.url()).href.replace(/\/$/, "")
 const assert = (value, message) => { if (!value) throw new Error(message) }
 const results = [], errors = []
 page.on('pageerror', (error) => errors.push(String(error)))

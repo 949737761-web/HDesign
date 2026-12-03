@@ -1,5 +1,5 @@
 // Run with scripts/run-browser-qa.mjs against the production preview.
-const origin = 'http://127.0.0.1:5174'
+const origin = new URL(".", page.url()).href.replace(/\/$/, "")
 const assert = (condition, message) => { if (!condition) throw new Error(message) }
 const errors = []
 const failed = []
@@ -155,7 +155,7 @@ for (const width of [1920, 615, 390]) for (const theme of ['light', 'dark']) for
   await page.waitForTimeout(name === 'sidebar-10' || name === 'sidebar-13' ? 350 : 50)
   const geometry = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth, font: getComputedStyle(document.body).fontSize, theme: document.documentElement.dataset.theme }))
   assert(geometry.overflow <= 1, `${name}/${width}/${theme}: horizontal page overflow`)
-  assert(geometry.font === '16px' && geometry.theme === theme, `${name}: font/theme baseline failed`)
+  assert(geometry.font === '16px' && geometry.theme === theme, `${name}/${width}/${theme}: font/theme baseline failed ${JSON.stringify(geometry)}`)
   if (name === 'dashboard-01') {
     const card = await page.locator('[data-slot="card"]').first().evaluate(el => ({ radius: getComputedStyle(el).borderRadius, width: el.getBoundingClientRect().width }))
     assert(card.radius === '14px', `Card radius differs from official: ${card.radius}`)

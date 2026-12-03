@@ -145,7 +145,7 @@ function dependencyName(specifier) {
   return specifier.split("/")[0]
 }
 
-function ensureDependencies(targetRoot, resolvedItems, upstream = false) {
+function ensureDependencies(targetRoot, resolvedItems, upstream = false, sharedVersions = {}) {
   const manifestPath = path.join(targetRoot, "package.json")
   if (!fs.existsSync(manifestPath)) return
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"))
@@ -167,7 +167,8 @@ function ensureDependencies(targetRoot, resolvedItems, upstream = false) {
     // peer dependencies in the published manifest. The CLI still needs a
     // usable version range when installing source into an application, so
     // resolve versions from all package sections in priority order.
-    const version = packageManifest.dependencies?.[name]
+    const version = sharedVersions[name]
+      ?? packageManifest.dependencies?.[name]
       ?? packageManifest.devDependencies?.[name]
       ?? packageManifest.peerDependencies?.[name]
       ?? (upstream && (name === "tailwindcss" || name === "@tailwindcss/postcss") ? "^4.1.0" : undefined)

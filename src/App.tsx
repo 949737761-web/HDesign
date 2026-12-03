@@ -1319,7 +1319,6 @@ function ComponentDetailLegacy({ selected, navigate }: { selected: ComponentEntr
 }
 
 function ComponentDetail({ selected, navigate }: { selected: ComponentEntry; navigate: (next: string) => void }) {
-  const [installTab, setInstallTab] = React.useState<"pnpm" | "npm" | "yarn" | "bun">("pnpm")
   const [source, setSource] = React.useState<SourceId>("HDesign")
   const [installMode, setInstallMode] = React.useState("命令")
   const [showCode, setShowCode] = React.useState(false)
@@ -1328,7 +1327,6 @@ function ComponentDetail({ selected, navigate }: { selected: ComponentEntry; nav
     setSource("HDesign")
     setShowCode(false)
     setInstallMode("命令")
-    setInstallTab("pnpm")
   }, [selected.name])
 
   const importName = selected.name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("")
@@ -1336,12 +1334,7 @@ function ComponentDetail({ selected, navigate }: { selected: ComponentEntry; nav
   const examples = getDocExamples(selected.name, docConfig)
   const usage = selected.source === "hdesign" ? docConfig.usage.replaceAll("@/components/ui/", "@/components/") : docConfig.usage
   const addCommand = selected.source === "hdesign" ? "add" : "upstream add"
-  const installCommands = {
-    pnpm: `pnpm dlx hdesign-medical-ui ${addCommand} ${selected.name}`,
-    npm: `npx hdesign-medical-ui ${addCommand} ${selected.name}`,
-    yarn: `yarn dlx hdesign-medical-ui ${addCommand} ${selected.name}`,
-    bun: `bunx hdesign-medical-ui ${addCommand} ${selected.name}`,
-  }
+  const installCommand = `node scripts/hdesign-ui.mjs ${addCommand} ${selected.name} --cwd ../my-app`
   const registryItem = getRegistryItem(selected.name)
   const importPath = getImportPath(selected, registryItem)
   const anatomy = getComponentAnatomy(selected.name, importName, docConfig)
@@ -1389,7 +1382,7 @@ function ComponentDetail({ selected, navigate }: { selected: ComponentEntry; nav
             {["命令", "手动"].map((item) => <button role="tab" aria-selected={installMode === item} key={item} className={installMode === item ? "is-active" : ""} onClick={() => setInstallMode(item)}>{item}</button>)}
           </div>
           {installMode === "命令" ? (
-            <InstallCommand key={selected.name} command={installCommands.npm} label="复制安装命令" />
+            <><p>从 HDesign 仓库运行，将目标目录替换为你的项目。</p><InstallCommand key={selected.name} command={installCommand} label="复制安装命令" /></>
           ) : (
             <div className="hd-code-panel"><button onClick={() => copy(usage)} aria-label="复制手动安装"><HDesignIcon name="copy" size={15} /></button><pre><code>{usage}</code></pre></div>
           )}

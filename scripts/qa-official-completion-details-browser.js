@@ -1,4 +1,4 @@
-const origin = page.url().startsWith('http://127.0.0.1:5174') ? 'http://127.0.0.1:5174' : 'http://127.0.0.1:5176'
+const origin = new URL(".", page.url()).href.replace(/\/$/, "")
 const assert = (value, message) => { if (!value) throw new Error(message) }
 const errors = [], checks = [], layouts = []
 page.on('pageerror', (error) => errors.push(String(error)))

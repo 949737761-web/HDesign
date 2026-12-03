@@ -23,12 +23,12 @@
 
 ## 作为组件库使用
 
-当前已验证本地构建、CLI 源码安装与消费项目构建；尚未验证 npm 公共发布。下面的包名命令需要先安装本地打包产物，不能据此推断该名称已可从 npm 下载。
+当前已验证本地构建、CLI 源码安装与消费项目构建；公共 npm 发布仍暂停。可在本地通过打包产物消费：
 
-在本仓库执行 `npm pack` 后，将生成的 `.tgz` 包路径交给消费项目的 `npm install <本地包路径>`，或直接使用下文的本地 CLI。
+在本仓库执行 `npm pack` 后，在消费项目安装生成的 `.tgz` 文件（替换为实际文件路径），或直接使用下文的本地 CLI。
 
 ```bash
-npm install hdesign-medical-ui
+npm install ../HDesign/hdesign-medical-ui-0.1.0.tgz
 ```
 
 ```tsx
@@ -67,7 +67,7 @@ node scripts/hdesign-ui.mjs apply --cwd ../my-app --only font --font geist
 
 `apply` 更新配置和独立 CSS 区段，保留组件源码；完整预设切换组件库会停止，避免混装 API。对生成的项目，样式切换同步根元素的 `style-*` 类。Monorepo 从 `packages/ui` 执行预设与组件源码命令。需要自行接入的现有项目按 CLI 输出设置根类和全局样式。
 
-`npm run test:create` 验证 30 组模板生成和修改保护。Vite（Base UI、React Aria）、React Router、Next.js、Astro 和 TanStack Start 的单项目已完成独立安装、生产构建及浏览器点击验证；Vite + Base UI Monorepo 也已验证工作区构建与浏览器运行。生成通过不等于所有实现组合均完成运行验证，具体边界见 [还原核验](docs/parity-audit.md)。
+`npm run test:create` 验证 30 组模板生成和修改保护。五种框架的 Base UI 单项目与 Monorepo 均已实际安装、生产构建及浏览器点击；Vite 的 React Aria 和 Radix 单项目同样通过。生成通过不等于所有实现组合均完成运行验证，Laravel 目前只验证了既有 React Starter Kit 结构的源码写入。具体边界见 [还原核验](docs/parity-audit.md)。
 
 ## 官方组件源码接入
 
@@ -100,8 +100,8 @@ import { Button } from "@/components/ui/button"
 以下为既有 HDesign 封装及旧上游源码的安装入口，API 与上述官方 Nova 入口分别维护。
 
 ```bash
-npx hdesign-medical-ui init --preset b0
-npx hdesign-medical-ui add button input select
+node scripts/hdesign-ui.mjs init --preset b0 --cwd ../my-app
+node scripts/hdesign-ui.mjs add button input select --cwd ../my-app
 ```
 
 `init` 会生成可编辑的 `components.json` 和 `src/styles/tokens.css`。Create 页选择的颜色、圆角、字体等配置会成为 CLI 参数，写入语义变量；已有同名文件时默认停止，只有明确传入 `--overwrite` 才会覆盖。字体选项使用系统字体回退，若选择 Inter 或 Geist，消费项目需自行加载对应字体文件。
@@ -111,7 +111,7 @@ Create 支持 Base UI / React Aria / Radix 三套官方画布，每套包含 01 
 Create 配置也可以直接在命令行传入，例如：
 
 ```bash
-npx hdesign-medical-ui init --preset b1 --library aria --style sera --base olive --theme violet --chart amber --heading noto-sans-sc --font inter --radius large --menu inverted --accent bold
+node scripts/hdesign-ui.mjs init --preset b1 --library aria --style sera --base olive --theme violet --chart amber --heading noto-sans-sc --font inter --radius large --menu inverted --accent bold --cwd ../my-app
 ```
 
 可用参数：`--style vega|nova|maia|lyra|mira|luma|sera|rhea`；基础色为 `neutral|stone|zinc|mauve|olive|mist|taupe`；主题包含 HDesign 品牌色和 24 种官方配色，图表色支持同一套 24 种官方配色；`--heading` / `--font noto-sans-sc|inter|geist`；`--radius default|none|small|medium|large`；`--menu default|inverted|default-translucent|inverted-translucent`；`--accent subtle|bold`。半透明菜单自动使用 `subtle`，与官方约束一致。旧链接中的 gray / compact / rounded / soft / solid 等值会迁移到当前配置。

@@ -1,4 +1,4 @@
-const origin = 'http://127.0.0.1:5174'
+const origin = new URL(".", page.url()).href.replace(/\/$/, "")
 const assert = (value, message) => { if (!value) throw new Error(message) }
 await page.setViewportSize({ width: 1920, height: 1080 })
 await page.goto(`${origin}/create`)
@@ -25,10 +25,13 @@ await page.screenshot({ path: 'output/playwright/parity-dialog-top-final-615.png
 await page.setViewportSize({ width: 1920, height: 1080 })
 const copyButton = page.getByRole('button', { name: '复制页面，打开复制选项', exact: true })
 const copyMetrics = await copyButton.evaluate((el) => ({ box: el.getBoundingClientRect().toJSON(), content: el.querySelector('.abc-button-content').getBoundingClientRect().toJSON(), color: getComputedStyle(el).color }))
-await page.getByRole('button', { name: '新建', exact: true }).evaluate((el) => {
+await page.setViewportSize({ width: 615, height: 603 })
+await page.goto(`${origin}/blocks/`)
+const newButtonOffset = await page.getByRole('button', { name: '新建', exact: true }).evaluate((el) => {
   const box = el.getBoundingClientRect(); const content = el.querySelector('.abc-button-content').getBoundingClientRect()
-  if (Math.abs(box.y + box.height / 2 - content.y - content.height / 2) > 1) throw new Error('Header button content is not vertically centered')
+  return Math.abs(box.y + box.height / 2 - content.y - content.height / 2)
 })
+assert(newButtonOffset <= 1, 'Header button content is not vertically centered')
 await page.goto(`${origin}/block-preview.html?name=chart-pie-donut-text`)
 const donut = await page.locator('.recharts-surface text:has(tspan.fill-foreground)').evaluate((el) => {
   const { width, height } = el.ownerSVGElement.viewBox.baseVal
@@ -41,4 +44,4 @@ await page.screenshot({ path: 'output/playwright/parity-create-mobile-final-390.
 await page.setViewportSize({ width: 1920, height: 1080 })
 await page.goto(`${origin}/docs/components`)
 await page.screenshot({ path: 'output/playwright/parity-components-final-1920.png' })
-return { result: 'passed', fonts, create, copyMetrics, donut }
+return { result: 'passed', fonts, create, copyMetrics, newButtonOffset, donut }

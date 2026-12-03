@@ -83,7 +83,7 @@
 
 /* tokens.css also supplies the original HDesign body size outside CSS layers.
    Restore the upstream block baseline without changing the docs application. */
-body { font-size: var(--hd-font-size-md, 16px); line-height: 1.5; }
+html[data-hdesign-block-preview] body { font-size: var(--hd-font-size-md, 16px); line-height: 1.5; }
 
 @layer components {
   [data-preview-active="true"] { background: var(--hd-color-background-hover); color: var(--hd-color-text-primary); }

@@ -60,10 +60,10 @@ export function MessageScrollerVisibility() {
       <div className="relative flex flex-col gap-4">
         <div className="relative mx-auto w-full max-w-sm">
           <Card className="h-140 w-full gap-0">
-            <CardHeader className="gap-1 border-b">
-              <CardTitle>Transcript Outline</CardTitle>
+            <CardHeader className="gap-1 border-b max-sm:pe-12">
+              <CardTitle>对话目录</CardTitle>
               <CardDescription>
-                Track the current anchored turn.
+                跟踪当前显示的对话轮次。
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-1 overflow-hidden p-0">
@@ -111,12 +111,12 @@ export function MessageScrollerVisibility() {
               </MessageScroller>
             </CardContent>
           </Card>
-          <div className="absolute top-1/2 -right-12 -translate-y-1/2">
+          <div className="absolute end-2 top-2 sm:top-1/2 sm:-end-12 sm:-translate-y-1/2">
             <TranscriptOutline />
           </div>
         </div>
         <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-muted-foreground">
-          Open the outline to jump between anchored turns as you read.
+          打开目录即可跳转到对应对话。
         </div>
       </div>
     </MessageScrollerProvider>
@@ -130,7 +130,7 @@ function TranscriptOutline() {
   return (
     <HoverCardTrigger>
       <Button
-        aria-label="Open transcript outline"
+        aria-label="打开对话目录"
         className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {userMessages.map((message) => (

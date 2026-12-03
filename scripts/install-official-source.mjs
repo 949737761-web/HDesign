@@ -86,7 +86,21 @@ export function installOfficialSource({ cwd, names, base, overwrite = false }, e
     const target = path.join(cwd, relative)
     if (fs.existsSync(target) && fs.readFileSync(target, "utf8") !== source && !overwrite) throw new Error(`target exists: ${relative}; inspect it before using --overwrite`)
   }
-  ensureDependencies(cwd, [{ dependencies: [...dependencies] }], true)
+  const item = { dependencies: [...dependencies] }
+  ensureDependencies(cwd, [item], true)
+  if (selected?.monorepo && alias === "@workspace/ui" && path.basename(cwd) === "ui" && path.basename(path.dirname(cwd)) === "packages") {
+    const appRoot = path.resolve(cwd, "../../apps/web")
+    const appManifestPath = path.join(appRoot, "package.json")
+    const uiManifestPath = path.join(cwd, "package.json")
+    if (fs.existsSync(appManifestPath) && fs.existsSync(uiManifestPath)) {
+      const app = JSON.parse(fs.readFileSync(appManifestPath, "utf8"))
+      if (app.dependencies?.[alias]?.startsWith("workspace:")) {
+        const ui = JSON.parse(fs.readFileSync(uiManifestPath, "utf8"))
+        // SSR output resolves external imports from apps/web, not packages/ui.
+        ensureDependencies(appRoot, [item], true, ui.dependencies)
+      }
+    }
+  }
   for (const [relative, source] of writes) {
     const target = path.join(cwd, relative)
     fs.mkdirSync(path.dirname(target), { recursive: true })

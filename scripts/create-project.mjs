@@ -31,7 +31,25 @@ export function scaffoldProject({ cwd, name, theme, project }, install) {
   const config = { $schema: "https://ui.shadcn.com/schema.json", style: `${theme.library}-${theme.style}`, rsc: options.template === "next", tsx: true, rtl: options.rtl, iconLibrary: "tabler", tailwind: { css: `${directory}/styles/hdesign-official.css`, baseColor: theme.base, cssVariables: true }, aliases: { components: `${alias}/components`, ui: `${alias}/components/ui`, utils: `${alias}/lib/hdesign-utils`, lib: `${alias}/lib`, hooks: `${alias}/hooks` }, hdesign: { ...theme, ...options, sourceDirectory: directory, sourceAlias: alias } }
   json(uiRoot, "components.json", config)
   if (options.monorepo) {
+    if (options.template === "next") {
+      // The source styles and workspace tooling pull in esbuild. pnpm 11
+      // requires explicit approval for its binary setup, even if Next uses Turbopack.
+      const workspace = fs.readFileSync(path.join(target, "pnpm-workspace.yaml"), "utf8")
+      if (!/^\s+esbuild:/m.test(workspace)) {
+        write(target, "pnpm-workspace.yaml", workspace.replace(/(^allowBuilds:\s*\r?\n)/m, "$1  esbuild: true\n"))
+      }
+    }
+    if (options.template === "start") {
+      const turbo = JSON.parse(fs.readFileSync(path.join(target, "turbo.json"), "utf8"))
+      turbo.tasks.build.outputs = [...new Set([...turbo.tasks.build.outputs, "dist/**"])]
+      json(target, "turbo.json", turbo)
+    }
     const uiPackage = JSON.parse(fs.readFileSync(path.join(uiRoot, "package.json"), "utf8"))
+    const appPackage = JSON.parse(fs.readFileSync(path.join(appRoot, "package.json"), "utf8"))
+    // A linked UI package must use the same React runtime as the app renderer.
+    for (const dependency of ["react", "react-dom"]) {
+      if (appPackage.dependencies?.[dependency]) uiPackage.dependencies[dependency] = appPackage.dependencies[dependency]
+    }
     uiPackage.exports["./icons/*"] = "./src/icons/*.tsx"
     json(uiRoot, "package.json", uiPackage)
     const uiTs = path.join(uiRoot, "tsconfig.json")
@@ -47,7 +65,7 @@ export function scaffoldProject({ cwd, name, theme, project }, install) {
   const componentImport = `import { ComponentExample } from "${options.monorepo ? '@workspace/ui' : alias}/components/component-example"\n`
   if (options.template === "vite") write(appRoot, "src/App.tsx", `${componentImport}export function App() { return <ComponentExample /> }\nexport default App\n`)
   if (options.template === "next") write(appRoot, "app/page.tsx", `${componentImport}export default function Page() { return <ComponentExample /> }\n`)
-  if (options.template === "react-router") write(appRoot, "app/routes/home.tsx", `${componentImport}export default function Home() { return <ComponentExample /> }\n`)
+  if (options.template === "react-router") write(appRoot, "app/routes/home.tsx", `${componentImport}export const meta = () => [{ title: "HDesign" }]\nexport default function Home() { return <ComponentExample /> }\n`)
   if (options.template === "start") write(appRoot, "src/routes/index.tsx", `import { createFileRoute } from "@tanstack/react-router"\n${componentImport}export const Route = createFileRoute("/")({ component: ComponentExample })\n`)
   if (options.template === "astro") write(appRoot, "src/pages/index.astro", `---\nimport Layout from "@/layouts/main.astro"\n${componentImport}---\n<Layout><ComponentExample client:load /></Layout>\n`)
   const cssFile = options.monorepo ? "src/styles/globals.css" : ({ vite: "src/index.css", next: "app/globals.css", "react-router": "app/app.css", start: "src/styles.css", astro: "src/styles/global.css" })[options.template]
@@ -62,7 +80,10 @@ export function scaffoldProject({ cwd, name, theme, project }, install) {
     if (options.template === "next") {
       content = content.replace(/^import \{ Geist, Geist_Mono \} from "next\/font\/google"\r?\n/m, "").replace(/const fontSans = Geist\([\s\S]*?\)\r?\n\r?\nconst fontMono = Geist_Mono\([\s\S]*?\)\r?\n/, "")
       content = content.replace('className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}', `className="style-${theme.style} font-sans antialiased"`)
+      content = content.replace(/(export default function RootLayout)/, 'export const metadata = { title: "HDesign", description: "HDesign 前端组件项目" }\n\n$1')
     }
+    if (options.template === "start") content = content.replace('title: "TanStack Start Starter"', 'title: "HDesign"')
+    if (options.template === "astro") content = content.replace(/<title>[^<]*<\/title>/, '<title>HDesign</title>')
     content = content.replace('lang="en"', `lang="${options.rtl ? 'ar' : 'zh-CN'}" dir="${options.rtl ? 'rtl' : 'ltr'}"`)
     if (options.template !== "next") content = content.replace(/<html\b/, `<html class${options.template === "astro" ? '' : 'Name'}="style-${theme.style}"`)
     write(appRoot, entry, content)
@@ -70,6 +91,11 @@ export function scaffoldProject({ cwd, name, theme, project }, install) {
   if (options.template === "vite") {
     const html = fs.readFileSync(path.join(appRoot, "index.html"), "utf8").replace(/<html[^>]*>/, `<html lang="${options.rtl ? 'ar' : 'zh-CN'}" dir="${options.rtl ? 'rtl' : 'ltr'}" class="style-${theme.style}">`).replace(/<title>[^<]*<\/title>/, '<title>HDesign</title>')
     write(appRoot, "index.html", html)
+    if (options.monorepo) {
+      const file = "vite.config.ts"
+      const configuration = fs.readFileSync(path.join(appRoot, file), "utf8")
+      write(appRoot, file, configuration.replaceAll("__dirname", "import.meta.dirname"))
+    }
   }
   // Explicitly retain MIT attribution for templates copied from shadcn/ui.
   write(target, "HDesign-UPSTREAM-LICENSE.md", fs.readFileSync(path.join(packageRoot, "vendor/shadcn-ui/LICENSE.md")))
@@ -99,6 +125,8 @@ export function applyProject({ cwd, theme, only = "full" }) {
   const matcher = /\/\* HDesign applied preset: start \*\/[\s\S]*?\/\* HDesign applied preset: end \*\//
   const css = matcher.test(previousCss) ? previousCss.replace(matcher, applied) : previousCss + "\n" + applied + "\n"
   config.hdesign = next
+  if (only === "full" && current.template) config.style = `${next.library}-${next.style}`
+  if (only !== "font" && config.tailwind) config.tailwind.baseColor = next.base
   if (only === "full" && current.template && current.style !== next.style) {
     const appRoot = current.monorepo ? path.resolve(cwd, "../../apps/web") : cwd
     const entries = { next: "app/layout.tsx", vite: "index.html", start: "src/routes/__root.tsx", "react-router": "app/root.tsx", astro: "src/layouts/main.astro" }

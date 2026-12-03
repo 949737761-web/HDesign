@@ -1,4 +1,4 @@
-const origin = 'http://127.0.0.1:5174'
+const origin = new URL(".", page.url()).href.replace(/\/$/, "")
 const assert = (value, message) => { if (!value) throw new Error(message) }
 await page.setViewportSize({ width: 1920, height: 1080 })
 await page.goto(`${origin}/docs/components/base/calendar`)
@@ -15,7 +15,7 @@ assert(selected.background === 'rgb(28, 141, 160)' && selected.color === 'rgb(25
 assert(selected.font.includes('Noto Sans SC'), 'Calendar font family mismatch')
 await page.screenshot({ path: 'output/playwright/official-calendar-dark-1920-1201.png' })
 await page.getByRole('button', { name: '切换到浅色主题', exact: true }).click()
-await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
+await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(origin).origin })
 await page.goto(`${origin}/docs/components/base/drawer`)
 await page.getByRole('button', { name: '查看代码', exact: true }).first().click()
 await page.getByRole('button', { name: '复制预览示例源码', exact: true }).click()
@@ -34,5 +34,6 @@ const install = await page.locator('#installation').innerText()
 assert(install.includes('source add button calendar popover --base base') && !install.includes('source add date-picker --base'), 'Date Picker composition install mismatch')
 assert((await page.locator('.hd-official-extra-dependencies').innerText()).includes('date-fns'), 'Date Picker extra dependency missing')
 await page.locator('#installation').getByRole('tab', { name: '手动', exact: true }).click()
+await page.locator('#installation .hd-official-code button:not([disabled])').waitFor()
 assert((await page.locator('#installation .hd-official-code').innerText()).includes('DatePickerDemo'), 'Composition manual source empty')
 return { result: 'passed', selected, copiedSources: ['drawer-demo', 'item-image'], composition: 'button calendar popover + date-fns' }
