@@ -22,7 +22,7 @@ import {
 } from "../ui/trace"
 
 const chat = createChat()
-  .user("已安装哪些包管理器？")
+  .user("安装了哪些包管理器？")
   .assistant(({ writer }) => {
     writer
       .tool("runCommand", {
@@ -65,7 +65,7 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? "运行失败：" : "已运行"} {command}
+              {failed ? "执行失败" : "已执行"} {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -99,7 +99,7 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {live ? "正在运行" : "运行失败："} {command}
+        {live ? "正在运行" : "执行失败"} {command}
       </TraceTitle>
     </TraceLine>
   )

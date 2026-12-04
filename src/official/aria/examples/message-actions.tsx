@@ -39,7 +39,7 @@ export function MessageActionsDemo() {
           </Bubble>
           <MessageFooter className="gap-2">
             <span className="font-normal text-destructive">Failed to send</span>
-            <Button variant="ghost" size="icon-xs" aria-label="Retry">
+            <Button variant="ghost" size="icon-xs" aria-label="重试">
               <RefreshCcwIcon />
             </Button>
           </MessageFooter>

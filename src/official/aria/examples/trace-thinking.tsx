@@ -21,10 +21,10 @@ import {
 } from "../ui/trace"
 
 const chat = createChat()
-  .user("Why is the checkout deploy so slow?")
+  .user("为什么结算页面部署这么慢？")
   .assistant(({ writer }) => {
     writer.reasoning(
-      "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
+      "构建日志显示安装与编译不到一分钟，图片优化接近四分钟。缓存键包含提交哈希，导致每次部署都会重新执行。",
       { delayMs: 60 }
     )
     writer.sleep(400)
@@ -44,7 +44,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
       <TraceIcon>
         <BrainIcon />
       </TraceIcon>
-      <TraceTitle>{running ? "正在思考" : "思考过程"}</TraceTitle>
+      <TraceTitle>{running ? "正在思考" : "思考完成"}</TraceTitle>
     </TraceLine>
   )
 

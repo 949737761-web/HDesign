@@ -21221,7 +21221,7 @@
         },
         {
           "name": "trace-sources",
-          "title": "参考来源",
+          "title": "来源",
           "description": "A collapsible row whose detail is a `Trace` of link rows.",
           "direction": "ltr",
           "style": "rhea",
@@ -21233,7 +21233,7 @@
         },
         {
           "name": "trace-steps",
-          "title": "步骤链",
+          "title": "思考链",
           "description": "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
           "direction": "ltr",
           "style": "rhea",
@@ -21407,7 +21407,7 @@
             },
             {
               "type": "prose",
-              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n| none        | Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
+              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n|不设置| Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
             }
           ]
         },
@@ -21492,7 +21492,7 @@
             "Wrap the `TraceLine` in an anchor. For a new tab, use an arrow-up-right icon and sr-only \"(opens in a new tab)\"."
           ],
           "code": [
-            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
+            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页中打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
           ],
           "examples": [
             "trace-link"
@@ -21583,7 +21583,7 @@
         },
         {
           "id": "sources",
-          "title": "参考来源",
+          "title": "来源",
           "paragraphs": [
             "A collapsible row whose detail is a `Trace` of link rows.",
             "See [Sources](/docs/ai-elements/base/sources) for more examples."
@@ -21609,7 +21609,7 @@
         },
         {
           "id": "chain-of-thought",
-          "title": "步骤链",
+          "title": "思考链",
           "paragraphs": [
             "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
             "See [Chain of Thought](/docs/ai-elements/base/chain-of-thought) and [Task](/docs/ai-elements/base/task) for more examples."
@@ -25253,7 +25253,7 @@
           "blocks": [
             {
               "type": "prose",
-              "text": "To create a button group, use the `ButtonGroup` component. See the [Button Group](/docs/components/radix/button-group) documentation for more details."
+              "text": "通过 `ButtonGroup` 组合相邻按钮。"
             },
             {
               "type": "example",
@@ -43079,7 +43079,7 @@
         },
         {
           "name": "trace-sources",
-          "title": "参考来源",
+          "title": "来源",
           "description": "A collapsible row whose detail is a `Trace` of link rows.",
           "direction": "ltr",
           "style": "rhea",
@@ -43091,7 +43091,7 @@
         },
         {
           "name": "trace-steps",
-          "title": "步骤链",
+          "title": "思考链",
           "description": "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
           "direction": "ltr",
           "style": "rhea",
@@ -43265,7 +43265,7 @@
             },
             {
               "type": "prose",
-              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n| none        | Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
+              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n|不设置| Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
             }
           ]
         },
@@ -43350,7 +43350,7 @@
             "Wrap the `TraceLine` in an anchor. For a new tab, use an arrow-up-right icon and sr-only \"(opens in a new tab)\"."
           ],
           "code": [
-            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
+            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页中打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
           ],
           "examples": [
             "trace-link"
@@ -43441,7 +43441,7 @@
         },
         {
           "id": "sources",
-          "title": "参考来源",
+          "title": "来源",
           "paragraphs": [
             "A collapsible row whose detail is a `Trace` of link rows.",
             "See [Sources](/docs/ai-elements/radix/sources) for more examples."
@@ -43467,7 +43467,7 @@
         },
         {
           "id": "chain-of-thought",
-          "title": "步骤链",
+          "title": "思考链",
           "paragraphs": [
             "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
             "See [Chain of Thought](/docs/ai-elements/radix/chain-of-thought) and [Task](/docs/ai-elements/radix/task) for more examples."
@@ -47104,7 +47104,7 @@
           "blocks": [
             {
               "type": "prose",
-              "text": "To create a button group, use the `ButtonGroup` component. See the [Button Group](/docs/components/aria/button-group) documentation for more details."
+              "text": "通过 `ButtonGroup` 组合相邻按钮。"
             },
             {
               "type": "example",
@@ -64516,7 +64516,7 @@
         },
         {
           "name": "trace-sources",
-          "title": "参考来源",
+          "title": "来源",
           "description": "A collapsible row whose detail is a `Trace` of link rows.",
           "direction": "ltr",
           "style": "rhea",
@@ -64528,7 +64528,7 @@
         },
         {
           "name": "trace-steps",
-          "title": "步骤链",
+          "title": "思考链",
           "description": "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
           "direction": "ltr",
           "style": "rhea",
@@ -64702,7 +64702,7 @@
             },
             {
               "type": "prose",
-              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n| none        | Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
+              "text": "|状态|适用场景|\n| ----------- | ----------------------------------------------------------------------------- |\n|不设置| Work that is done: \"Ran pnpm install\".                                        |\n| `\"error\"`   | Work that failed. Say so in the title: \"Failed to run pnpm lint\".             |\n| `\"running\"` | Work in progress. Write the title in the present tense: \"Running pnpm build\". |\n| `\"pending\"` | Work that has not started, such as a plan step: \"Run pnpm test\".              |"
             }
           ]
         },
@@ -64787,7 +64787,7 @@
             "Wrap the `TraceLine` in an anchor. For a new tab, use an arrow-up-right icon and sr-only \"(opens in a new tab)\"."
           ],
           "code": [
-            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
+            "<a href=\"https://docs.astro.build\" target=\"_blank\" rel=\"noreferrer\">\n  <TraceLine>\n    <TraceTitle>\n      Install Astro\n      <span className=\"sr-only\"> （在新标签页中打开）</span>\n    </TraceTitle>\n    <TraceIcon>\n      <ArrowUpRightIcon />\n    </TraceIcon>\n  </TraceLine>\n</a>"
           ],
           "examples": [
             "trace-link"
@@ -64883,7 +64883,7 @@
         },
         {
           "id": "sources",
-          "title": "参考来源",
+          "title": "来源",
           "paragraphs": [
             "A collapsible row whose detail is a `Trace` of link rows.",
             "See [Sources](/docs/ai-elements/aria/sources) for more examples."
@@ -64909,7 +64909,7 @@
         },
         {
           "id": "chain-of-thought",
-          "title": "步骤链",
+          "title": "思考链",
           "paragraphs": [
             "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
             "See [Chain of Thought](/docs/ai-elements/aria/chain-of-thought) and [Task](/docs/ai-elements/aria/task) for more examples."

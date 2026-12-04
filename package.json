@@ -38,6 +38,7 @@
     "test:package-imports": "node scripts/validate-package-imports.mjs",
     "test:create": "node scripts/validate-project-create.mjs",
     "validate:registry": "node scripts/validate-registry.mjs",
+    "test:doc-pages": "node scripts/validate-doc-pages.mjs",
     "sync:shadcn": "node scripts/sync-shadcn-source.mjs",
     "sync:reference-assets": "node scripts/sync-reference-assets.mjs",
     "sync:preview-fonts": "node scripts/sync-preview-fonts.mjs",

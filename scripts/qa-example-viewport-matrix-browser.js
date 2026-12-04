@@ -3,7 +3,8 @@ const start = new URL(page.url())
 const root = new URL(".", start)
 const sourceFilter = start.searchParams.get("scan")
 const nameFilter = start.searchParams.get("example")
-const catalog = await (await page.request.get(new URL("registry/official-docs.json", root).href)).json()
+const catalogFile = start.searchParams.get("catalog") === "ai" ? "ai-docs.json" : "official-docs.json"
+const catalog = await (await page.request.get(new URL("registry/" + catalogFile, root).href)).json()
 const matrix = [...new Map(Object.entries(catalog).filter(([source]) => !sourceFilter || source === sourceFilter)
   .flatMap(([source, docs]) => Object.values(docs).flatMap(doc =>
     doc.examples.map(example => [source + "/" + example.name, { ...example, source }])))).values()]
@@ -25,7 +26,7 @@ try {
         const url = new URL("doc-example.html", root)
         url.search = new URLSearchParams({ source: example.source, name: example.name,
           dir: example.direction, style: example.style, align: example.align,
-          block: String(example.block), class: example.previewClassName }).toString()
+          block: String(example.block), class: example.previewClassName, minHeight: catalogFile === "ai-docs.json" ? "240" : "288" }).toString()
         const response = await worker.goto(url.href, { waitUntil: "domcontentloaded", timeout: 20000 })
         if (!response?.ok()) throw new Error("Example HTTP " + response?.status())
         const live = worker.locator(".hd-live-example")

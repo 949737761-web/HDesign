@@ -30,7 +30,7 @@ export function TraceTurn() {
                   <TraceIcon>
                     <BrainIcon />
                   </TraceIcon>
-                  <TraceTitle>思考过程</TraceTitle>
+                  <TraceTitle>思考完成</TraceTitle>
                   <TraceDescription>12s</TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>

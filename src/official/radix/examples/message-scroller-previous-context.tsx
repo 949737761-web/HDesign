@@ -185,7 +185,7 @@ export function MessageScrollerPreviousContext() {
                     >
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        添加图片与文件
+                        添加图片和文件
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
@@ -194,7 +194,7 @@ export function MessageScrollerPreviousContext() {
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        深入研究
+                        深度研究
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />

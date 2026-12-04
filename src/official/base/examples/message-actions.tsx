@@ -47,8 +47,8 @@ export function MessageActionsDemo() {
             <Button
               variant="ghost"
               size="icon-xs"
-              title="Retry"
-              aria-label="Retry"
+              title="重试"
+              aria-label="重试"
             >
               <RefreshCcwIcon />
             </Button>

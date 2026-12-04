@@ -10,6 +10,9 @@ import completionTranslations from "./component-doc-completion-translations.json
 import { enhanceOfficialDoc } from "./official-doc-enhancements.mjs"
 import postcss from "postcss"
 import additionTranslations from "./component-doc-addition-translations.json" with { type: "json" }
+import aiTranslations from "./ai-element-translations.json" with { type: "json" }
+import aiProse from "./ai-element-prose.json" with { type: "json" }
+import { writeDocPages } from "./split-component-docs.mjs"
 
 const root = process.cwd()
 const vendor = path.join(root, "vendor/shadcn-ui/apps/v4")
@@ -30,13 +33,19 @@ function collectTranslations(node) {
   ts.forEachChild(node, collectTranslations)
 }
 collectTranslations(createAst)
-const words = { ...common, ...translations, ...proseTranslations, ...batchTranslations, ...completionTranslations, ...additionTranslations }
+const words = { ...common, ...translations, ...proseTranslations, ...batchTranslations, ...completionTranslations, ...additionTranslations, ...aiTranslations }
 const translate = (value) => words[value] ?? value
 function localizeProse(value) {
+  const source = value.match(/\/docs\/(?:components|ai-elements)\/(base|radix|aria)\//)?.[1] ?? "base"
+  const canonical = value.replace(/(\/docs\/(?:components|ai-elements)\/)(?:base|radix|aria)\//g, "$1base/")
+  const localized = words[canonical.replace(/\s+/g, " ").trim()] ?? words[canonical]
+  if (localized) return localized.replace(/(\/docs\/(?:components|ai-elements)\/)base\//g, `$1${source}/`)
+  const migration = value.match(/^If you added (.+?) from \[AI SDK Elements\]\(https:\/\/elements.ai-sdk.dev\), your project has a `([^`]+)` wrapper\. Paste this prompt into your coding agent to rebuild it on (.+?)\. Every export keeps its name and props, so the code that uses it keeps working\.$/)
+  if (migration) return `如果之前从 [AI SDK Elements](https://elements.ai-sdk.dev) 添加过 ${migration[1]}，项目中会有 \`${migration[2]}\` 包装组件。将下方提示词交给代码助手，使用 ${migration[3]} 重建。保留所有导出名称与属性，让现有调用继续兼容。`
   const exact = words[value.replace(/\s+/g, " ").trim()]
   if (exact) return exact
   return value.split("\n").map((line) => {
-    if (/^\s*\|/.test(line)) return line.split(/(?<!\\)\|/).map(cell => words[cell.trim()] ?? cell).join("|")
+    if (/^\s*\|/.test(line)) return line.split(/(?<!\\)\|/).map(cell => aiProse[cell.trim()] ?? words[cell.trim()] ?? cell).join("|")
     const heading = line.match(/^(#{3,6} )(.+)$/)
     return heading ? heading[1] + translate(heading[2]) : words[line.trim()] ?? line
   }).join("\n")
@@ -107,12 +116,14 @@ function collect(relative) {
     if (module.startsWith("@/") && !target) throw new Error(`Unhandled official alias ${module} in ${relative}`)
   }
 }
-const docs = {}
+const docs = {}, aiDocs = {}
 for (const base of ["base", "radix", "aria"]) {
   docs[base] = {}
-  for (const name of components) {
+  aiDocs[base] = {}
+  for (const { name, namespace } of [...components.map(name => ({ name, namespace: "components" })), ...(additionManifest.patterns ?? []).map(name => ({ name, namespace: "ai-elements" }))]) {
+    const targetDocs = namespace === "components" ? docs : aiDocs
     const mdxName = base !== "base" && name === "toast" ? "sonner" : name
-    const mdxPath = vendorFile(`content/docs/components/${base}/${mdxName}.mdx`)
+    const mdxPath = vendorFile(`content/docs/${namespace}/${base}/${mdxName}.mdx`)
     if (!fs.existsSync(mdxPath)) continue
     const mdx = fs.readFileSync(mdxPath, "utf8")
     const sections = []
@@ -154,17 +165,22 @@ for (const base of ["base", "radix", "aria"]) {
     const sectionIds = new Map()
     for (const section of contentSections) { const count = (sectionIds.get(section.id) ?? 0) + 1; sectionIds.set(section.id, count); if (count > 1) section.id += `-${count}` }
     const apiContent = (mdx.split(/^## API Reference\r?$/m)[1] ?? "").trim().split(/\r?\n\s*\r?\n/).map((paragraph) => localizeProse(paragraph.trim())).filter(Boolean)
-    docs[base][name] = { title: translate(mdx.match(/^title: (.+)$/m)?.[1] ?? name), description: translate(mdx.match(/^description: (.+)$/m)?.[1] ?? ""), api: mdx.match(/^  api: (.+)$/m)?.[1] ?? mdx.match(/^  doc: (.+)$/m)?.[1], apiContent, usage, examples: sections, sections: contentSections }
+    targetDocs[base][name] = { title: translate(mdx.match(/^title: (.+)$/m)?.[1] ?? name), description: translate(mdx.match(/^description: (.+)$/m)?.[1] ?? ""), api: mdx.match(/^  api: (.+)$/m)?.[1] ?? mdx.match(/^  doc: (.+)$/m)?.[1], apiContent, usage, examples: sections, sections: contentSections }
+    if (namespace === "ai-elements") {
+      const introduction = mdx.replace(/^---[\s\S]*?---\s*/, "").split(/^## /m)[0].replace(/<ComponentPreview\b[\s\S]*?\/>/g, "").trim()
+      targetDocs[base][name].introduction = introduction.split(/\r?\n\s*\r?\n/).filter(Boolean).map(localizeProse)
+    }
     const composition = mdx.match(/<ComponentSource[\s\S]*?name="([^\"]+)"/)?.[1]
-    const sourceName = [mdxName, composition].find((candidate) => candidate && fs.existsSync(vendorFile(`registry/bases/${base}/ui/${candidate}.tsx`)))
+    const sourceName = namespace === "ai-elements" ? null : [mdxName, composition].find((candidate) => candidate && fs.existsSync(vendorFile(`registry/bases/${base}/ui/${candidate}.tsx`)))
     if (sourceName) collect(`${base}/ui/${sourceName}.tsx`)
     if (name === "code-block") collect(`${base}/hooks/use-highlighted-code.ts`)
-    docs[base][name].sourceName = sourceName ?? null
+    targetDocs[base][name].sourceName = sourceName ?? null
     const sourceFile = sourceName ? `${base}/ui/${sourceName}.tsx` : sections[0]?.file
-    docs[base][name].sourceFile = sourceFile
-    docs[base][name].installNames = sourceName ? [sourceName] : [...new Set([...read(sourceFile).matchAll(/from "@\/(?:registry\/bases\/[a-z]+|styles\/[a-z]+-[^/]+)\/ui\/([^\"]+)"/g)].map((match) => match[1]))]
-    docs[base][name].kind = sourceName ? "primitive" : docs[base][name].installNames.length ? "composition" : "example"
-    if (docs[base][name].kind === "example") docs[base][name].installNames = [sections[0].name]
+    const doc = targetDocs[base][name]
+    doc.sourceFile = sourceFile
+    doc.installNames = sourceName ? [sourceName] : [...new Set([...read(sourceFile).matchAll(/from "@\/(?:registry\/bases\/[a-z]+|styles\/[a-z]+-[^/]+)\/ui\/([^\"]+)"/g)].map((match) => match[1]))]
+    doc.kind = sourceName ? "primitive" : doc.installNames.length ? "composition" : "example"
+    if (doc.kind === "example") doc.installNames = [sections[0].name]
     const dependencies = new Set()
     const visited = new Set()
     function dependenciesOf(relative) {
@@ -182,12 +198,20 @@ for (const base of ["base", "radix", "aria"]) {
     }
     dependenciesOf(sourceFile)
     if (name === "code-block") dependenciesOf(`${base}/hooks/use-highlighted-code.ts`)
-    docs[base][name].dependencies = [...new Set([...dependencies, "@tabler/icons-react", "class-variance-authority", "clsx", "tailwind-merge"])].sort()
+    doc.dependencies = [...new Set([...dependencies, "@tabler/icons-react", "class-variance-authority", "clsx", "tailwind-merge"])].sort()
     const exampleDependencies = [...dependencies]
     dependencies.clear()
     visited.clear()
-    for (const primitive of docs[base][name].installNames) dependenciesOf(docs[base][name].kind === "example" ? sourceFile : `${base}/ui/${primitive}.tsx`)
-    docs[base][name].extraDependencies = sourceName ? [] : exampleDependencies.filter((dependency) => !dependencies.has(dependency))
+    for (const primitive of doc.installNames) dependenciesOf(doc.kind === "example" ? sourceFile : `${base}/ui/${primitive}.tsx`)
+    doc.extraDependencies = sourceName ? [] : exampleDependencies.filter((dependency) => !dependencies.has(dependency))
+    if (namespace === "ai-elements") {
+      // Pattern examples also import app helpers. Install the complete entry
+      // rather than telling consumers to copy only its UI primitives.
+      doc.primitives = [...doc.installNames]
+      doc.installNames = [sections[0].name]
+      doc.kind = "example"
+      doc.extraDependencies = []
+    }
   }
 }
 
@@ -196,6 +220,7 @@ iconMap.ListFilter = "IconFilter"
 Object.assign(iconMap, { CheckCircle2: "IconCircleCheck", BadgeCheck: "IconRosetteDiscountCheck", Dot: "IconPoint", UserRoundX: "IconUserX", ChevronsUpDown: "IconSelector", ClipboardPaste: "IconClipboard", RotateCw: "IconRotateClockwise", LogOut: "IconLogout", MessageSquare: "IconMessage", Building2: "IconBuilding", Languages: "IconLanguage", Monitor: "IconDeviceDesktop", RefreshCcw: "IconRefresh", ShieldAlert: "IconShieldExclamation" })
 Object.assign(iconMap, { FileWarning: "IconFileAlert", Lucide: "Icon", Smile: "IconMoodSmile", Image: "IconPhoto", ArrowUpDown: "IconArrowsSort", BookOpenCheck: "IconBook2", RotateCcw: "IconRotate", ThumbsDown: "IconThumbDown", ThumbsUp: "IconThumbUp", MessageCircleDashed: "IconMessageCircle", CircleAlert: "IconAlertCircle", AudioWaveform: "IconWaveSine", BookOpen: "IconBook", Forward: "IconArrowForward", GalleryVerticalEnd: "IconLayoutCards", PieChart: "IconChartPie", SquareTerminal: "IconTerminal2" })
 Object.assign(iconMap, { WrapText: "IconTextWrap", FileCode: "IconFileCode", FolderSearch: "IconFolderSearch", GitCommitHorizontal: "IconGitCommit", FileDiff: "IconFileDiff", FilePen: "IconFilePencil", ListTodo: "IconListCheck", LoaderCircle: "IconLoader2" })
+Object.assign(iconMap, { ListChecks: "IconListCheck", Layers: "IconLayersIntersect", FlaskConical: "IconFlask" })
 const tabler = await import("@tabler/icons-react")
 const missingIcons = new Set()
 for (const [relative, record] of records) {
@@ -275,7 +300,7 @@ function adaptSnippet(source) {
     return `import { ${imports.join(", ")} } from "@tabler/icons-react"`
   })
 }
-for (const base of Object.values(docs)) for (const doc of Object.values(base)) {
+for (const base of [...Object.values(docs), ...Object.values(aiDocs)]) for (const doc of Object.values(base)) {
   doc.usage = doc.usage.map(adaptSnippet)
   for (const section of doc.sections) section.code = section.code.map(adaptSnippet)
 }
@@ -290,6 +315,8 @@ fs.appendFileSync(path.join(output, "shared/link.tsx"), 'export default LocalLin
 fs.writeFileSync(path.join(output, "shared/image.tsx"), 'import * as React from "react"\ntype Props = React.ComponentProps<"img"> & { fill?: boolean; priority?: boolean; unoptimized?: boolean }\nexport default function Image({ fill, priority, unoptimized: _u, style, ...props }: Props) { return <img {...props} loading={priority ? "eager" : props.loading ?? "lazy"} style={fill ? { position: "absolute", width: "100%", height: "100%", inset: 0, ...style } : style} /> }\n')
 fs.writeFileSync(path.join(output, "shared/lucide-icons.tsx"), 'export { IconChevronDown as ChevronDownIcon } from "@tabler/icons-react"\n')
 fs.writeFileSync(path.join(output, "docs.json"), JSON.stringify(docs, null, 2) + "\n")
+fs.writeFileSync(path.join(output, "ai-docs.json"), JSON.stringify(aiDocs, null, 2) + "\n")
+writeDocPages(root, docs, aiDocs)
 fs.writeFileSync(path.join(output, "components.json"), JSON.stringify(components) + "\n")
 fs.writeFileSync(path.join(output, "style-rhea.css"), `/* shadcn/ui MIT, snapshot ${snapshot}. */\n` + fs.readFileSync(path.join(vendor, "registry/styles/style-rhea.css"), "utf8"))
 // Add only the new component selectors, leaving existing styles at their pin.
@@ -302,5 +329,5 @@ for (const style of ["nova", "rhea"]) {
 }
 additionStyles += `@media (prefers-reduced-motion: reduce) {\n:where(.style-nova, .style-rhea) [data-slot="trace-title"] { animation: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; }\n:where(.style-nova, .style-rhea) [data-slot="trace-icon"] .animate-spin { animation: none !important; }\n}\n`
 fs.writeFileSync(path.join(output, "style-additions.css"), additionStyles)
-fs.writeFileSync(path.join(root, "registry/official-sources.json"), JSON.stringify({ snapshot, additions: { snapshot: additionManifest.snapshot, components: additionManifest.components }, components, files: [...records.keys()], items: sourceCatalog }, null, 2) + "\n")
+fs.writeFileSync(path.join(root, "registry/official-sources.json"), JSON.stringify({ snapshot, additions: { snapshot: additionManifest.snapshot, components: additionManifest.components, patterns: additionManifest.patterns ?? [] }, components, files: [...records.keys()], items: sourceCatalog }, null, 2) + "\n")
 console.log(`Adapted ${records.size} files, ${components.length} component names across Base UI, React Aria and Radix, ${Object.values(docs).flatMap((base) => Object.values(base).flatMap((doc) => doc.examples)).length} example references.`)

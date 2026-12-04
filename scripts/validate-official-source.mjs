@@ -5,6 +5,7 @@ import postcss from "postcss"
 import tailwind from "@tailwindcss/postcss"
 
 const root = process.cwd()
+const aiDocs = JSON.parse(fs.readFileSync(path.join(root, "src/official/ai-docs.json"), "utf8"))
 const fixtures = []
 function run(args, success = true) {
   const result = spawnSync(process.execPath, ["scripts/hdesign-ui.mjs", ...args], { cwd: root, encoding: "utf8" })
@@ -22,6 +23,8 @@ for (const base of ["base", "radix", "aria"]) {
   run(["source", "add", "all", "--base", base, "--cwd", fixture])
   run(["source", "add", "all", "--base", base, "--cwd", fixture])
   run(["source", "add", "date-picker-demo", "date-picker-natural-language", "drawer-demo", "input-group-custom", "avatar-dropdown", "breadcrumb-link", "item-image", "combobox-demo", "command-basic", "data-table-demo", "message-scroller-demo", "bubble-variants", "questionnaire-validation", "typography-demo", "sidebar-demo", "code-block-demo", "code-block-markdown", "code-block-streaming", "trace-demo", "trace-dialog", "trace-commit", "trace-tool-calls", "--base", base, "--cwd", fixture])
+  const aiExamples = [...new Set(Object.values(aiDocs[base]).flatMap(doc => doc.examples.map(example => example.name)))]
+  run(["source", "add", ...aiExamples, "--base", base, "--cwd", fixture])
   const installed = JSON.parse(fs.readFileSync(path.join(fixture, "package.json"), "utf8"))
   const expected = base === "base" ? "@base-ui/react" : base === "aria" ? "react-aria-components" : "radix-ui"
   for (const dependency of [expected, "@tabler/icons-react", "tailwindcss", "@tailwindcss/postcss", ...(base === "aria" ? ["@internationalized/date"] : ["react-day-picker", "date-fns"]), "input-otp", "chrono-node", "react-textarea-autosize", "@tanstack/react-table", "@shadcn/helpers", "ai", "@ai-sdk/react", "streamdown", "motion", "zod", "shiki"]) if (!installed.dependencies[dependency]) throw new Error(`Dependency missing: ${base}/${dependency}`)

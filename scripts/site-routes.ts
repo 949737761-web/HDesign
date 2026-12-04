@@ -1,6 +1,7 @@
 import blocks from "../src/blocks/catalog.json"
 import charts from "../src/charts/catalog.json"
 import docs from "../src/official/docs.json"
+import aiDocs from "../src/official/ai-docs.json"
 import { componentSources } from "../src/component-source"
 
 const extensionDocs = [
@@ -30,6 +31,8 @@ export const staticAppRoutes = [
   "docs/helpers/ai-sdk", "docs/helpers/tanstack-ai", "docs/forms/react-hook-form",
   "docs/forms/tanstack-form", "docs/forms/formisch", "docs/utils/scroll-fade",
   "docs/utils/shimmer",
+  "docs/ai-elements",
+  ...Object.keys(aiDocs.base).flatMap(name => [`docs/ai-elements/${name}`, ...componentSources.map(source => `docs/ai-elements/${source}/${name}`)]),
   ...[...componentNames].flatMap(name => [
     `docs/components/${name}`,
     ...componentSources.map(source => `docs/components/${source}/${name}`),

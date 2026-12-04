@@ -1,5 +1,71 @@
 // Local demo state only. Library primitives retain their official contracts.
 export function enhanceOfficialDoc(file, source) {
+  if (file.includes('/examples/')) {
+    source = source.replaceAll('event.key === "Enter" && !event.shiftKey', 'event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing')
+  }
+  if (file.endsWith('/examples/checkpoint-demo.tsx')) source = source.replaceAll('`Restore to ${', '`恢复到${')
+  if (file.endsWith('/examples/model-selector-demo.tsx') || file.endsWith('/examples/prompt-input-demo.tsx')) {
+    source = source.replaceAll('`Model: ${', '`模型：${').replaceAll('`Effort: ${', '`推理强度：${')
+      .replace('{ id: "medium", name: "中号" }', '{ id: "medium", name: "中" }')
+      .replace('className="ml-auto"', 'className="ml-auto min-w-0 max-sm:shrink"')
+      .replace('{currentModel.name}\n', '<span className="truncate">{currentModel.name}</span>\n')
+      .replace('<span className="text-muted-foreground">推理强度</span>', '<span className="text-muted-foreground max-sm:sr-only">推理强度</span>')
+  }
+  if (file.endsWith('/examples/model-selector-demo.tsx')) {
+    // This pattern demonstrates the two menus. Its plus control does not have
+    // an attachment handler; make the display-only affordance explicitly inert.
+    source = source.replace('disabled={canSend}', 'disabled').replace('isDisabled={canSend}', 'isDisabled')
+      .replace('type="submit"', 'type="button"').replace('aria-label="Attach"', 'aria-label="此示例仅展示模型选择"')
+  }
+  if (file.endsWith('/examples/prompt-input-demo.tsx')) {
+    // FileList is live: snapshot it before clearing the native input. A React
+    // updater may execute after the change handler has returned.
+    source = source.replace('const selected = event.target.files', 'const selected = Array.from(event.target.files ?? [])')
+      .replace('if (!selected)', 'if (!selected.length)')
+      .replace('<AttachmentAction\n', '<AttachmentAction\n                      type="button"\n')
+      .replace('`Remove ${file.name}`', '`移除 ${file.name}`')
+      .replace('type="file"\n', 'type="file"\n          aria-label="选择附件"\n')
+  }
+  if (/\/examples\/(?:plan-demo|plan-description)\.tsx$/.test(file)) {
+    source = source.replace('{done} of {plan.steps.length} done', '已完成 {done} / {plan.steps.length}')
+      .replace('1 of {steps.length} done', '已完成 1 / {steps.length}')
+  }
+  if (/\/examples\/queue-(?:demo|descriptions)\.tsx$/.test(file)) {
+    source = source.replace('{pending.length} to do', '{pending.length} 项待完成')
+      .replace('{completed.length} completed', '{completed.length} 项已完成')
+  }
+  if (/\/examples\/test-results-(?:demo|suites)\.tsx$/.test(file)) {
+    source = source.replace('`${total} tests`', '`${total} 项测试`')
+      .replace('`${failed} failed`', '`${failed} 项失败`')
+      .replace('`${skipped} skipped`', '`${skipped} 项跳过`')
+      .replace('`Skipped ${test.name}`', '`已跳过 ${test.name}`')
+  }
+  if (file.endsWith('/examples/terminal-demo.tsx')) {
+    source = source.replace('`Ran ${command}`', '`已执行 ${command}`')
+      .replace('`${command} exited with code ${part.output.exitCode}`', '`${command} 已退出，退出码 ${part.output.exitCode}`')
+      .replace('`Running ${command}`', '`正在运行 ${command}`')
+      .replace('`Failed to run ${command}`', '`执行失败 ${command}`')
+  }
+  if (file.endsWith('/examples/chain-of-thought-demo.tsx')) {
+    source = source.replace('"Researching"', '"正在研究"')
+      .replaceAll('verb("Searching", "Searched", "搜索失败")', 'verb("正在搜索", "已搜索", "搜索失败")')
+      .replace('verb("Reading", "已读取", "读取失败")', 'verb("正在读取", "已读取", "读取失败")')
+      .replace(' the web for ${', ' 网页：${').replace(' the code for ${', ' 代码：${')
+      .replace(' the build log for ${', ' 构建日志：${')
+      .replace('`Researched in ${steps.length} steps${failed > 0 ? `, ${failed} failed` : ""}`', '`已完成 ${steps.length} 个研究步骤${failed > 0 ? `，${failed} 项失败` : ""}`')
+  }
+  if (file.endsWith('/examples/context-demo.tsx')) {
+    source = source.replace('% context', '% 上下文').replace('label: "输入框"', 'label: "输入"').replace('label: "Output"', 'label: "输出"')
+  }
+  if (file.endsWith('/examples/subagent-demo.tsx')) {
+    // @shadcn/helpers 0.2 has repeatable tool output, but does not yet accept
+    // the upstream preliminary option. Preserve the running/final distinction
+    // in the nested message metadata instead of dropping progressive output.
+    source = source.replace('type SubagentMessage = UIMessage<\n  unknown,', 'type SubagentMessage = UIMessage<\n  { complete: boolean },')
+      .replace('.output(getSubagentMessage(index), { preliminary: true })', '.output(getSubagentMessage(index))')
+      .replace('return { id: "research-agent", role: "assistant", parts }', 'return { id: "research-agent", role: "assistant", parts, metadata: { complete: Boolean(report) } }')
+      .replace('part.state === "output-available" && !part.preliminary', 'part.state === "output-available" && part.output.metadata?.complete === true')
+  }
   if (file.endsWith('/examples/message-scroller-visibility.tsx')) {
     source = source
       .replace('className="absolute top-1/2 -right-12 -translate-y-1/2"', 'className="absolute end-2 top-2 sm:top-1/2 sm:-end-12 sm:-translate-y-1/2"')

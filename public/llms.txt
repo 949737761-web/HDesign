@@ -20,6 +20,8 @@
 ## 组件和区块
 
 - [组件目录](https://949737761-web.github.io/HDesign/docs/components/)：预览、变体、代码和 API。
+- [AI Elements](https://949737761-web.github.io/HDesign/docs/ai-elements/)：21 类代理界面组合，包含三套源码实现与本地交互演示。
+- [AI 组合文档清单](https://949737761-web.github.io/HDesign/registry/ai-docs.json)：模式、示例、依赖与安装元数据。
 - [三套实现的文档清单](https://949737761-web.github.io/HDesign/registry/official-docs.json)：可机读的组件元数据和示例。
 - [源码注册表](https://949737761-web.github.io/HDesign/docs/registry/)：查找组件、区块及其依赖。
 - [区块](https://949737761-web.github.io/HDesign/blocks/)：仪表盘、侧栏与登录注册示例。

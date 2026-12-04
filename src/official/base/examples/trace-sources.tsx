@@ -53,7 +53,7 @@ export function TraceSources() {
                   </TraceIcon>
                   <TraceTitle>
                     {source.title}
-                    <span className="sr-only"> （在新标签页打开）</span>
+                    <span className="sr-only"> （在新标签页中打开）</span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightIcon />

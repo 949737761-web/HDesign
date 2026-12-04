@@ -94,7 +94,7 @@ function ThinkingRow({ text, running }: { text: string; running: boolean }) {
           <CircleCheckIcon />
         )}
       </TraceIcon>
-      <TraceTitle>{running ? "正在思考" : "思考用时 5 秒"}</TraceTitle>
+      <TraceTitle>{running ? "正在思考" : "思考耗时 5 秒"}</TraceTitle>
     </TraceLine>
   )
 
@@ -134,7 +134,7 @@ function ToolRow({
               {failed ? <CircleAlertIcon /> : <CircleCheckIcon />}
             </TraceIcon>
             <TraceTitle>
-              {failed ? "运行失败：" : "已运行"} {command}
+              {failed ? "执行失败" : "已执行"} {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -167,7 +167,7 @@ function ToolRow({
         )}
       </TraceIcon>
       <TraceTitle>
-        {streaming ? "正在运行" : "运行失败："} {command}
+        {streaming ? "正在运行" : "执行失败"} {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -211,7 +211,7 @@ function SourcesRow({
                 </TraceIcon>
                 <TraceTitle>
                   {source.title ?? new URL(source.url).hostname}
-                  <span className="sr-only"> （在新标签页打开）</span>
+                  <span className="sr-only"> （在新标签页中打开）</span>
                 </TraceTitle>
                 <TraceIcon>
                   <ArrowUpRightIcon />

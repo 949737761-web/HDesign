@@ -8,6 +8,7 @@ import { promisify } from "node:util"
 
 const snapshot = "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7"
 const components = ["code-block", "trace"]
+const patterns = ["chain-of-thought", "chat", "checkpoint", "confirmation", "context", "file-tree", "inline-citation", "message", "model-selector", "plan", "prompt-input", "queue", "reasoning", "sources", "stack-trace", "subagent", "suggestion", "task", "terminal", "test-results", "tool"]
 const original = path.resolve("vendor/shadcn-ui/apps/v4")
 const output = path.resolve("vendor/shadcn-additions/apps/v4")
 const manifestPath = path.resolve("vendor/shadcn-additions/manifest.json")
@@ -72,8 +73,19 @@ await Promise.all(["base", "radix", "aria"].flatMap(base => components.map(async
   if (component === "code-block") await collect(`registry/bases/${base}/hooks/use-highlighted-code.ts`)
   for (const [, name] of mdx.matchAll(/<ComponentPreview\b[\s\S]*?name="([^"]+)"[\s\S]*?\/>/g)) await collect(`examples/${base}/${name}.tsx`)
 })))
+// Agent interface patterns are compositions of the pinned primitives. Keep
+// their namespace separate from same-named core docs such as Message.
+await download("content/docs/ai-elements/index.mdx")
+await download("content/docs/ai-elements/meta.json")
+for (const base of ["base", "radix", "aria"]) {
+  await download(`content/docs/ai-elements/${base}/meta.json`)
+  for (const pattern of patterns) {
+    const mdx = await download(`content/docs/ai-elements/${base}/${pattern}.mdx`)
+    for (const [, name] of mdx.matchAll(/<ComponentPreview\b[\s\S]*?name="([^"]+)"[\s\S]*?\/>/g)) await collect(`examples/${base}/${name}.tsx`)
+  }
+}
 for (const style of ["nova", "rhea"]) await download(`registry/styles/style-${style}.css`)
-const manifest = { repository: "https://github.com/shadcn-ui/ui", snapshot, components, files: [] }
+const manifest = { repository: "https://github.com/shadcn-ui/ui", snapshot, components, patterns, files: [] }
 for (const [file, promise] of files) manifest.files.push({ file, sha256: crypto.createHash("sha256").update(await promise).digest("hex") })
 manifest.files.sort((a, b) => a.file.localeCompare(b.file))
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n")

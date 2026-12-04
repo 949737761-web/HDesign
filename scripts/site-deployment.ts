@@ -78,6 +78,7 @@ export function siteDeployment(): Plugin {
           })
         }
         this.emitFile({ type: "asset", fileName: "registry/official-docs.json", source: fs.readFileSync(new URL("../src/official/docs.json", import.meta.url), "utf8") })
+        this.emitFile({ type: "asset", fileName: "registry/ai-docs.json", source: fs.readFileSync(new URL("../src/official/ai-docs.json", import.meta.url), "utf8") })
         this.emitFile({ type: "asset", fileName: "404.html", source: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>HDesign · 正在打开页面</title><script>const base=${JSON.stringify(base)};const path=location.pathname.slice(base.length-1)+location.search+location.hash;if(location.pathname.startsWith(base))location.replace(base+"?__hdesign_route="+encodeURIComponent(path));</script></head><body><p>正在打开 HDesign… <a href="${base}">返回首页</a></p></body></html>` })
         // Serve direct links on static hosts, including GitHub Pages.
         const index = bundle["index.html"]

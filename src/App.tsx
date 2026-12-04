@@ -17,6 +17,7 @@ import { CreateOfficialPreview } from "./CreateOfficialPreview"
 import { InstallationPage, FrameworkGuide, InstallCommand, installationFrameworks } from "./InstallationPage"
 import { BlocksGallery } from "./BlocksGallery"
 import officialComponentNames from "./official/components.json"
+import aiCatalog from "./official/ai-catalog.json"
 import blockCatalog from "./blocks/catalog.json"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion"
 import { Badge } from "./components/badge"
@@ -95,6 +96,7 @@ const GuideExample = React.lazy(() => import("./OfficialComponentDoc").then((mod
 const ChartGallery = React.lazy(() => import("./ChartGallery"))
 const TypesetWorkbench = React.lazy(() => import("./typeset/Workbench"))
 const TypesetGuide = React.lazy(() => import("./typeset/Guide"))
+const AiElements = React.lazy(() => import("./AiElements"))
 
 const pageLinks: Array<{ id: Page; label: string }> = [
   { id: "home", label: "首页" }, { id: "docs", label: "文档" }, { id: "components", label: "组件" }, { id: "blocks", label: "区块" },
@@ -1172,16 +1174,26 @@ function CommandPalette({ open, onClose, navigate }: { open: boolean; onClose: (
     setQuery("")
   }, [open])
   const matches = componentEntries.filter((item) => `${item.title} ${item.name}`.toLowerCase().includes(query.toLowerCase())).slice(0, 8)
-  return <Dialog open={open} onOpenChange={(value) => { if (!value) onClose() }}><DialogContent className="hd-site-command" showClose={false}><DialogHeader className="abc-visually-hidden"><DialogTitle>搜索 HDesign</DialogTitle><DialogDescription>搜索组件和文档，用上下方向键选择并按回车打开。</DialogDescription></DialogHeader><Command shouldFilter={false}><CommandInput value={query} onValueChange={setQuery} placeholder="搜索组件和文档" aria-label="搜索组件和文档" /><CommandList><CommandEmpty>没有匹配的组件。</CommandEmpty><CommandGroup heading="导航">{[{ title: "安装", path: "/docs/installation", icon: "file-copy" as const }, { title: "字样", path: "/typeset", icon: "activity" as const }].filter((item) => !query || item.title.includes(query)).map((item) => <CommandItem key={item.path} value={item.path} onSelect={() => { navigate(item.path); onClose() }}><HDesignIcon name={item.icon} size={16} />{item.title}</CommandItem>)}</CommandGroup><CommandGroup heading="组件">{matches.map((item) => <CommandItem key={item.name} value={item.name} onSelect={() => { navigate(`/docs/components/base/${item.name}`); onClose() }}><HDesignIcon name={iconFor(item.name)} size={16} /><span>{item.title}</span><code>{item.name}</code></CommandItem>)}</CommandGroup></CommandList></Command><div className="hd-search-keyboard-hints"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></div></DialogContent></Dialog>
+  const aiMatches = Object.entries(aiCatalog).filter(([name, item]) => `${name} ${item.title} AI Elements`.toLowerCase().includes(query.toLowerCase())).slice(0, 6)
+  return <Dialog open={open} onOpenChange={(value) => { if (!value) onClose() }}><DialogContent className="hd-site-command" showClose={false}>
+    <DialogHeader className="abc-visually-hidden"><DialogTitle>搜索 HDesign</DialogTitle><DialogDescription>搜索组件和文档，用上下方向键选择并按回车打开。</DialogDescription></DialogHeader>
+    <Command shouldFilter={false}><CommandInput value={query} onValueChange={setQuery} placeholder="搜索组件和文档" aria-label="搜索组件和文档" /><CommandList>
+      <CommandEmpty>没有匹配的组件。</CommandEmpty>
+      <CommandGroup heading="导航">{[{ title: "安装", path: "/docs/installation", icon: "file-copy" as const }, { title: "字样", path: "/typeset", icon: "activity" as const }, { title: "AI Elements", path: "/docs/ai-elements", icon: "activity" as const }].filter((item) => !query || item.title.toLowerCase().includes(query.toLowerCase())).map((item) => <CommandItem key={item.path} value={item.path} onSelect={() => { navigate(item.path); onClose() }}><HDesignIcon name={item.icon} size={16} />{item.title}</CommandItem>)}</CommandGroup>
+      <CommandGroup heading="组件">{matches.map((item) => <CommandItem key={item.name} value={item.name} onSelect={() => { navigate(`/docs/components/base/${item.name}`); onClose() }}><HDesignIcon name={iconFor(item.name)} size={16} /><span>{item.title}</span><code>{item.name}</code></CommandItem>)}</CommandGroup>
+      <CommandGroup heading="AI Elements">{aiMatches.map(([name, item]) => <CommandItem key={name} value={`ai-${name}`} onSelect={() => { navigate(`/docs/ai-elements/base/${name}`); onClose() }}><HDesignIcon name="activity" size={16} /><span>{item.title}</span><code>{name}</code></CommandItem>)}</CommandGroup>
+    </CommandList></Command><div className="hd-search-keyboard-hints"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></div>
+  </DialogContent></Dialog>
 }
 
 function DocsSidebar({ navigate, page }: { navigate: (next: string) => void; page: Page }) {
   const componentNames = upstreamComponentOrder
   const getTitle = (name: string) => pendingUpstreamComponents.find((item) => item.name === name)?.title ?? componentAliases[name]?.title ?? localTitles[name] ?? name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ")
   const sections = [
-    { title: "章节", links: [{ label: "介绍", path: "/docs" }, { label: "组件", path: "/docs/components" }, { label: "安装", path: "/docs/installation" }, { label: "主题", path: "/docs/theming" }, { label: "CLI", path: "/docs/cli" }, { label: "字样", path: "/docs/typeset" }, { label: "技能", path: "/docs/skills" }, { label: "注册表", path: "/docs/registry" }, { label: "更新日志", path: "/docs/changelog" }] },
+    { title: "章节", links: [{ label: "介绍", path: "/docs" }, { label: "组件", path: "/docs/components" }, { label: "AI Elements", path: "/docs/ai-elements" }, { label: "安装", path: "/docs/installation" }, { label: "主题", path: "/docs/theming" }, { label: "CLI", path: "/docs/cli" }, { label: "字样", path: "/docs/typeset" }, { label: "技能", path: "/docs/skills" }, { label: "注册表", path: "/docs/registry" }, { label: "更新日志", path: "/docs/changelog" }] },
     { title: "组件", links: componentNames.map((name) => ({ label: getTitle(name), path: `${pendingUpstreamComponents.some((item) => item.name === name) ? "https://ui.shadcn.com" : ""}/docs/components/${componentSourceFromPath(window.location.pathname)}/${name}` })) },
     { title: "HDesign 扩展", links: hdesignExtensionOrder.map((name) => ({ label: getTitle(name), path: `/docs/components/base/${name}` })) },
+    { title: "AI Elements", links: Object.entries(aiCatalog).map(([name, item]) => ({ label: item.title, path: `/docs/ai-elements/${componentSourceFromPath(window.location.pathname)}/${name}` })) },
     { title: "开始使用", links: [{ label: "安装", path: "/docs/installation" }, { label: "components.json", path: "/docs/components-json" }, { label: "包导入", path: "/docs/package-imports" }, { label: "主题", path: "/docs/theming" }, { label: "字样", path: "/docs/typeset" }, { label: "深色模式", path: "/docs/dark-mode" }, { label: "CLI", path: "/docs/cli" }, { label: "单体仓库", path: "/docs/monorepo" }, { label: "技能", path: "/docs/skills" }, { label: "JavaScript", path: "/docs/javascript" }, { label: "Figma", path: "/docs/figma" }, { label: "llms.txt", path: "/docs/llms-txt" }, { label: "旧版文档", path: "/docs/legacy" }] },
     { title: "@shadcn/react", links: [{ label: "消息滚动器", path: "/docs/components/message-scroller" }, { label: "问卷", path: "/docs/components/questionnaire" }] },
     { title: "@shadcn/helpers", links: [{ label: "AI SDK", path: "/docs/helpers/ai-sdk" }, { label: "TanStack AI", path: "/docs/helpers/tanstack-ai" }] },
@@ -1265,6 +1277,7 @@ const docsTopicConfigs: Record<string, GuideTopic> = {
 }
 
 function DocsTopic({ path, navigate }: { path: string; navigate: (next: string) => void }) {
+  if (path === "/docs/ai-elements" || path.startsWith("/docs/ai-elements/")) return <React.Suspense fallback={<main className="hd-docs-page" role="status">正在加载 AI 组合…</main>}><AiElements navigate={navigate} /></React.Suspense>
   if (path === "/docs/typeset") return <React.Suspense fallback={<main className="hd-docs-page" role="status">正在加载字样文档…</main>}><TypesetGuide navigate={navigate} /></React.Suspense>
   const framework = installationFrameworks.find((item) => path === `/docs/installation/${item.id}`)
   if (framework) return <FrameworkGuide framework={framework} navigate={navigate} />

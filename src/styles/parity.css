@@ -160,6 +160,12 @@
 .hd-guide-callout { margin: 24px 0; padding: 16px; border-radius: 20px; background: var(--hd-color-background-container); }
 .hd-guide-callout p { margin: 0; font-size: 14px; line-height: 24px; }
 .hd-guide-callout a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hd-ai-pattern-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.hd-ai-pattern-grid > a { display: flex; flex-direction: column; gap: 4px; padding: 24px; color: inherit; text-decoration: none; border: 1px solid var(--hd-color-border-subtle); border-radius: 16px; }
+.hd-ai-pattern-grid > a:hover { background: var(--hd-color-background-container); }
+.hd-ai-pattern-grid strong { font-size: 14px; font-weight: 500; }
+.hd-ai-pattern-grid span, .hd-ai-demo-note { color: var(--hd-color-text-secondary); font-size: 14px; line-height: 24px; }
+@media (max-width: 639px) { .hd-ai-pattern-grid { grid-template-columns: minmax(0, 1fr); } }
 .hd-doc-topic .hd-api-table-scroll { border-radius: 0; }
 .hd-doc-topic .hd-api-table { display: table; min-width: 560px; table-layout: auto; border-radius: 0; font-size: 14px; line-height: 24px; background: transparent; }
 .hd-doc-topic .hd-api-table th, .hd-doc-topic .hd-api-table td { width: auto; min-width: 0; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--hd-color-border-subtle); white-space: normal; background: transparent; }

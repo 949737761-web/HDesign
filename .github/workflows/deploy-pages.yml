@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run validate:registry
+      - run: npm run test:doc-pages
       - run: npm run test:create
       - run: npm run test:official-source
       - run: npm run test:javascript-source

@@ -5,7 +5,302 @@
     "code-block",
     "trace"
   ],
+  "patterns": [
+    "chain-of-thought",
+    "chat",
+    "checkpoint",
+    "confirmation",
+    "context",
+    "file-tree",
+    "inline-citation",
+    "message",
+    "model-selector",
+    "plan",
+    "prompt-input",
+    "queue",
+    "reasoning",
+    "sources",
+    "stack-trace",
+    "subagent",
+    "suggestion",
+    "task",
+    "terminal",
+    "test-results",
+    "tool"
+  ],
   "files": [
+    {
+      "file": "content/docs/ai-elements/aria/chain-of-thought.mdx",
+      "sha256": "092e7bf652f68e1d5dec7328513205b2c0bc869474becfa77c6fa9eeb8e6a36e"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/chat.mdx",
+      "sha256": "d92d2ac0a381ec38e7b3a594bc85393c544c93b1d8c650c1b50bcacf1e718753"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/checkpoint.mdx",
+      "sha256": "c94c928b3774cb9a137ea8b67191cd5a9f57247ff2d807ec9e24d0fbd5038924"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/confirmation.mdx",
+      "sha256": "8f8a7a53c66ad13d498b22bbbb329c96f29719f8f79c6bd787f42a84d021714c"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/context.mdx",
+      "sha256": "139d6896fad70fa45f448952c6355b90b2720b6338f052f619b6c4fdbb405f11"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/file-tree.mdx",
+      "sha256": "874163f6f311b6a71b49ea170cc03b18b5abf3fb3ee64b3dda3fa72c8a1f285a"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/inline-citation.mdx",
+      "sha256": "a926be923d306e24ff454c99897d6a84c8c4db3ccbd503f015ab0f8a31f2d785"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/message.mdx",
+      "sha256": "9915ca43b99cc52047f1348644ffe1ba4d08a170f2add56770364b96645cf857"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/meta.json",
+      "sha256": "5fcc00d264651e43bbef22776a027c3a8c5d660e73cf635ef40c50884ffa69c9"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/model-selector.mdx",
+      "sha256": "03a608ffc7cc632f6090fe9de5f25dbea7b475ecb6f9b1c554537f083dd98344"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/plan.mdx",
+      "sha256": "b510d92ec99fde6b9c78e0429784ea6d07f703606717888d13f25ad1770c81ae"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/prompt-input.mdx",
+      "sha256": "d06faed9b69f3750e5c6401d58f9af15369559d997afb7aa533be301e2086105"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/queue.mdx",
+      "sha256": "41f03027e94d5960c731a2c72f28047fdd21066a14ae2cfb6bd10713544e29ad"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/reasoning.mdx",
+      "sha256": "01334a3eae5d50a22d61cfb1ab381f55fe5bced5ac751336198139c25867228c"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/sources.mdx",
+      "sha256": "b0f506b4432578db8b89e09f578711748beb580425890fcfad86c5482f864d2a"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/stack-trace.mdx",
+      "sha256": "1f86e40e52a89bcef04983a52ed93ebbc0c557ddb1e58d66431ac5b22b87af93"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/subagent.mdx",
+      "sha256": "2e76197e36e2a39d9e23d39a5f08691995924ded26b35bc4ecd4a67d1e6c819b"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/suggestion.mdx",
+      "sha256": "658b85dffdc2acc583f17a1a95c539d2e354276b788f9ecdcc3c4e3d590509b3"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/task.mdx",
+      "sha256": "898178b597add3277b9c1889cd76cb14a535573356cf6e661cabbd5d015b24be"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/terminal.mdx",
+      "sha256": "26896430f530f47cff0fa758691fd3c657abf2a491118865f951a2eaabe962a9"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/test-results.mdx",
+      "sha256": "91947e0f1efd18b9d6cd8b8567bc7b0478bf7101777f2e6cf68530d16b2a8b56"
+    },
+    {
+      "file": "content/docs/ai-elements/aria/tool.mdx",
+      "sha256": "004c5c6029f5ee9015fa4dcefa696b2fa72a1703dd024bf33723048a6c378e10"
+    },
+    {
+      "file": "content/docs/ai-elements/base/chain-of-thought.mdx",
+      "sha256": "7d12dc4254fc128e1d6985669762774eca12c71385589d2ae0e4da79dca2351b"
+    },
+    {
+      "file": "content/docs/ai-elements/base/chat.mdx",
+      "sha256": "f8d269aa517a371542a3eef548996afaff32119a079b479678b59ff21820e883"
+    },
+    {
+      "file": "content/docs/ai-elements/base/checkpoint.mdx",
+      "sha256": "af920fb079a91ef9f4fc38248e7b6b2642ac129461e9f4a99e8d4a3798b86795"
+    },
+    {
+      "file": "content/docs/ai-elements/base/confirmation.mdx",
+      "sha256": "68310977a46f72d0425e6527f97da9c464a2b1a2c2f586ab213b7029a50d6e64"
+    },
+    {
+      "file": "content/docs/ai-elements/base/context.mdx",
+      "sha256": "c73b155e6e96453ff1ad20252cf93900940033ed3601a0b4cbf3e36e7a0f64e1"
+    },
+    {
+      "file": "content/docs/ai-elements/base/file-tree.mdx",
+      "sha256": "4a9ec2d525a2b48101e89ee007d3b918cf26d94e087def6d2a80d2e34ff7ed4f"
+    },
+    {
+      "file": "content/docs/ai-elements/base/inline-citation.mdx",
+      "sha256": "a18cb2354e664ee3db4656cb18db5f96de5497c32ef14f381b2db1a50d35e727"
+    },
+    {
+      "file": "content/docs/ai-elements/base/message.mdx",
+      "sha256": "61a6446d885b8c8c57fd41093d494d49953b8f31aac962fe12a4eaa7f669f122"
+    },
+    {
+      "file": "content/docs/ai-elements/base/meta.json",
+      "sha256": "6c42f87a7d61e5329c848633fc8dbe26c4f0cd9090662076ba3f2b1d475edf04"
+    },
+    {
+      "file": "content/docs/ai-elements/base/model-selector.mdx",
+      "sha256": "a4a6556f5898f959b9420f88d4c13a8e8814577abd6188010cf9d51e37e3b3ce"
+    },
+    {
+      "file": "content/docs/ai-elements/base/plan.mdx",
+      "sha256": "29d2e7c47207e2226d154c2b137c1b6f0995701678675f516f29f85823beb0e1"
+    },
+    {
+      "file": "content/docs/ai-elements/base/prompt-input.mdx",
+      "sha256": "6caf404a77c85ac79691fea03d70f2483a3b24542ca334f3cebef75cc66ed25a"
+    },
+    {
+      "file": "content/docs/ai-elements/base/queue.mdx",
+      "sha256": "16610c75e8bf3cd3bc551b8e2e4214314beff80d28db0629954222ec1327f862"
+    },
+    {
+      "file": "content/docs/ai-elements/base/reasoning.mdx",
+      "sha256": "7acdcb5b83f54d2bd88d58c52037780c17acc8ca9c06f7830b8fea358e306189"
+    },
+    {
+      "file": "content/docs/ai-elements/base/sources.mdx",
+      "sha256": "ae83309912014e2eeb9e20cbd4dea9b300f722fd3297ce4018e4f5745ddf371a"
+    },
+    {
+      "file": "content/docs/ai-elements/base/stack-trace.mdx",
+      "sha256": "cf0b1277c4d99edd99e2b768fc6e6d804eadfd078163164c3a8c29901d95f9e8"
+    },
+    {
+      "file": "content/docs/ai-elements/base/subagent.mdx",
+      "sha256": "b258213075f62b57b8b4b064f7fae2f7b60ca5eb7d6852dfd3af9c4dc1ff2498"
+    },
+    {
+      "file": "content/docs/ai-elements/base/suggestion.mdx",
+      "sha256": "465014eb73b9bd711bd12b3dcbb3ee44f65e4f65fa939a006a2a432ec11ef9c2"
+    },
+    {
+      "file": "content/docs/ai-elements/base/task.mdx",
+      "sha256": "6f53e3a48b67712e25a888fbb5b0bb1f8e29904359e793a48e47835de8353ed2"
+    },
+    {
+      "file": "content/docs/ai-elements/base/terminal.mdx",
+      "sha256": "ec4ac58bf5577747b199c410eefa265dccac4bc265e13b8055791439dd608bb7"
+    },
+    {
+      "file": "content/docs/ai-elements/base/test-results.mdx",
+      "sha256": "506886c8fff7248f54391bd6175bf3fcd21a0f504c925a40ddf3755831cd4479"
+    },
+    {
+      "file": "content/docs/ai-elements/base/tool.mdx",
+      "sha256": "82e4948073047b0325d3712ff195358f05ddbf313dc769be57b1a7329420dac6"
+    },
+    {
+      "file": "content/docs/ai-elements/index.mdx",
+      "sha256": "60009628e9a7764130da203aa8443df8dc31bd7f73b5268669891dae919a5484"
+    },
+    {
+      "file": "content/docs/ai-elements/meta.json",
+      "sha256": "241afab4142665bdfab94f560d68ea20d384a8f104f00c52d423a8b3e1bf80bf"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/chain-of-thought.mdx",
+      "sha256": "b8e3d4add99b993818b9970e8179688907599e97efe6017ea3baf769b5c19ec9"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/chat.mdx",
+      "sha256": "5c7ac2595dafe4468989360670ba5cc64208d6275c1e4e05a5bdd5ac19dc0b0c"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/checkpoint.mdx",
+      "sha256": "e511bcf7a3922a65e80725cd7e94341278e98417fd89d441635174d5ac90ff94"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/confirmation.mdx",
+      "sha256": "b9eac5b3eb92461a5c80aeb2f31db3c7bb38cc755562147d7de9fa5969ca9c36"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/context.mdx",
+      "sha256": "009ef5274ae70d4abe141baf2bda670a10b12012519eb2ee85749f7aecb5e869"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/file-tree.mdx",
+      "sha256": "7dd09ec116b8d54843186cfd1d19e75e62973d1ad6afab43fa140af1260881b4"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/inline-citation.mdx",
+      "sha256": "fd5c50a0f3baaeab953c75e550701f856f2d803294525ea296bc056bbb19330a"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/message.mdx",
+      "sha256": "a2dfff39c9410f8ea3cb01b377d3af3024ce2dee98392c9f5a293e4bd978a0d8"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/meta.json",
+      "sha256": "ea0836640a8246166a5a45e20aac894510c4677c99b39ef47a2564f2f224878a"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/model-selector.mdx",
+      "sha256": "6d7ffe6e52f387e47b84527bc864210fd0c691b0ee680f0b0db3d601371ab6b9"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/plan.mdx",
+      "sha256": "29bbcd6136e806e332ab6cdccbb16a99d8bf5aedcd08b7476918dd40a1fce88c"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/prompt-input.mdx",
+      "sha256": "92a88897f7aa98d43889141656c67873939c66a7751ab1193af3a65b96b4dd5f"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/queue.mdx",
+      "sha256": "e08cf7d4e84ab74e1dc6f4dc9eeb4d9cf089b33b60d0dbe7984fa0cc6d98750f"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/reasoning.mdx",
+      "sha256": "d92ef5f7e9895242976c7dc1b3f74e3a696e2f58b5b99f51fd251e7444148650"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/sources.mdx",
+      "sha256": "59a79a40a7775c34e3a6aaf9608b45cdd9a5dc6e1f48ce8a23a3de423d2469ef"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/stack-trace.mdx",
+      "sha256": "cc7996fb4ec1d004833545bf33ddacbb8308a5383693d4c1f6237bf066bcced9"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/subagent.mdx",
+      "sha256": "89df6cfc3c34b750667a9463a1ec176954d6509ed2fbaaef0ffab6d485f0358d"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/suggestion.mdx",
+      "sha256": "a282228d91c1a744df387c28eddf7ea2f89ae2b0c06e1613bba5a40ee9a626d1"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/task.mdx",
+      "sha256": "f2cbec92ae4c7a4d81cb5ccf2e6cec7d51532e9beb3b084dad7771fa155ff03c"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/terminal.mdx",
+      "sha256": "5345330a0e0e5d8cb406668b944e3abe81c4cdd6a3bd5ab863bfd4c0c5bc096a"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/test-results.mdx",
+      "sha256": "3a8f405b488ddb1cdb7e3c5b24745c66e26a727a317c694b95e634fa24aec8ab"
+    },
+    {
+      "file": "content/docs/ai-elements/radix/tool.mdx",
+      "sha256": "961dc96dca719483e00fd42611d1f33e5671b8192dabf27bd37589569a1b55ef"
+    },
     {
       "file": "content/docs/components/aria/code-block.mdx",
       "sha256": "4a0040eb90715d1b40fd179b6ca6974fd5eb22c9c76aee84f26907c011186193"
@@ -29,6 +324,18 @@
     {
       "file": "content/docs/components/radix/trace.mdx",
       "sha256": "8978f0ecf65cae1a15a0e82a0509c9467baf323533a917e5c16a50e72da85a19"
+    },
+    {
+      "file": "examples/aria/chain-of-thought-demo.tsx",
+      "sha256": "041d0bc46a6139de46bd45aeae99bacb3b327e3a304b07450ccb2630104b0f69"
+    },
+    {
+      "file": "examples/aria/chat-demo.tsx",
+      "sha256": "057ac087d17f765f420691500e1f72e5d310f6ccf4aa9896b147c34df3e685e3"
+    },
+    {
+      "file": "examples/aria/checkpoint-demo.tsx",
+      "sha256": "78a01be6f74e1744abeae6d606eda9432693b07ae11b677c72fe840afa3066be"
     },
     {
       "file": "examples/aria/code-block-actions.tsx",
@@ -131,6 +438,122 @@
       "sha256": "d7b57993c80f50752977462c083793e1bedd66351a84aa304629d85dd98b4a0c"
     },
     {
+      "file": "examples/aria/confirmation-demo.tsx",
+      "sha256": "48d813db3afab4300d648faa7f097da865c857417aecdaa76c97fc2ba5246350"
+    },
+    {
+      "file": "examples/aria/context-demo.tsx",
+      "sha256": "b5a9a6b4181192eea6c4af5766eade451cffce0c39bd859e1d4fe6078c26f859"
+    },
+    {
+      "file": "examples/aria/file-tree-demo.tsx",
+      "sha256": "b6a24456ec8f66a6e32e952bef19ef5533fb7bec13b52ffa1b0e0f56207aeed5"
+    },
+    {
+      "file": "examples/aria/inline-citation-demo.tsx",
+      "sha256": "0108130408f183ebe0eecb2cbc58a75c063c6c309f70143b893b6a19109f3e3b"
+    },
+    {
+      "file": "examples/aria/message-pattern.tsx",
+      "sha256": "3466c7eaa067eaa344c5273a3d47a733ba91ed8942067208a6e389ea4b507205"
+    },
+    {
+      "file": "examples/aria/model-selector-demo.tsx",
+      "sha256": "22158703c140ce09bbb5d66fb647f496d46b0391da3a727005b62363b348abeb"
+    },
+    {
+      "file": "examples/aria/plan-demo.tsx",
+      "sha256": "fbf5f262349c5dae1953644801a1e1e8e5e9469ce92f58773c84367f5af6e974"
+    },
+    {
+      "file": "examples/aria/plan-description.tsx",
+      "sha256": "19eb62d819d710f4eabbbfba651c666def0724214bac04f1472cb2b2224f47de"
+    },
+    {
+      "file": "examples/aria/prompt-input-demo.tsx",
+      "sha256": "339720cff732bcdbfdff05a124a184bb3141f2dd1492b0e75b89a3c6ccf146a6"
+    },
+    {
+      "file": "examples/aria/queue-demo.tsx",
+      "sha256": "ff91b35490d2ddcdfd946950a0998844f42c6355d3abd8fa054edb8fdcb2aa06"
+    },
+    {
+      "file": "examples/aria/queue-descriptions.tsx",
+      "sha256": "341f21e684bb6f6ab01536ff6a5aa4da355705240e03123208f2b46836f35bec"
+    },
+    {
+      "file": "examples/aria/reasoning-demo.tsx",
+      "sha256": "678fcaafa4b889f74e47b726527b350d2993457d345bebb95bcb5ad9fea9928a"
+    },
+    {
+      "file": "examples/aria/reasoning-duration.tsx",
+      "sha256": "2ef7fb4094fb2f7c86ad0df0f2cff415cc48ab8dd429e69bce3a5747c8f18d75"
+    },
+    {
+      "file": "examples/aria/sources-demo.tsx",
+      "sha256": "6bea2df91d0e6b94c684c982ea18712fc4089d53b9a84d56f5b2e034099d7bb8"
+    },
+    {
+      "file": "examples/aria/stack-trace-demo.tsx",
+      "sha256": "30068a97147f9ce9d834e0d0099bb0e936306ad248b1fe81fc1681b8e00a6d83"
+    },
+    {
+      "file": "examples/aria/stack-trace-frames.tsx",
+      "sha256": "30a86b973809902f9664e3752b5fa853869429c6c7555e3324b1ecaec77e59f2"
+    },
+    {
+      "file": "examples/aria/subagent-demo.tsx",
+      "sha256": "de460a9b78330612e21a6b48a14078a4cc68eb947daf24bef6998e81b0ed04bd"
+    },
+    {
+      "file": "examples/aria/subagent-details.tsx",
+      "sha256": "5b3388d9dd50d5981fe28c101ee1f7203f22e0a8ab2ffee77d8a6398eafda4df"
+    },
+    {
+      "file": "examples/aria/subagent-running.tsx",
+      "sha256": "88ca17500688bda7ab200297b09a5354e554cd6513ca16df277413af745742e4"
+    },
+    {
+      "file": "examples/aria/suggestion-demo.tsx",
+      "sha256": "e7841d74b0b65c0fafda26176a706a6fa047522ba697531c78c9ac81ff3b856e"
+    },
+    {
+      "file": "examples/aria/task-demo.tsx",
+      "sha256": "7b9e75395b544426bb3c207fcbab16d800979d98f7c7ffe2c355119822fec348"
+    },
+    {
+      "file": "examples/aria/terminal-demo.tsx",
+      "sha256": "839c94c8a911377be749ce11bcaeb0efa0021a426cd3e9fcdc6d531c41b94fba"
+    },
+    {
+      "file": "examples/aria/terminal-error.tsx",
+      "sha256": "bd630364af937079bb0ebf83e514e4bd4770567b5af5559f0ebd5e2f9480c9ba"
+    },
+    {
+      "file": "examples/aria/test-results-demo.tsx",
+      "sha256": "9139a6d9539ae1ad6ca6b273ba7cdec0e690fb4c7c82beca56b0933b87e41dca"
+    },
+    {
+      "file": "examples/aria/test-results-suites.tsx",
+      "sha256": "6d6bc640df0309cc04b80a23529a4d798bc2ed2533d7895e0516810b14e6b829"
+    },
+    {
+      "file": "examples/aria/tool-approval.tsx",
+      "sha256": "7d88e6764334ae3ba5760788ab05df81b0cd6ec0c1228b4fb661e31e94c5e8ff"
+    },
+    {
+      "file": "examples/aria/tool-demo.tsx",
+      "sha256": "a4f868b8b52ae76f9b857b4876d43354a668baab74d2bdc7cb6e1064b113fb78"
+    },
+    {
+      "file": "examples/aria/tool-sheet.tsx",
+      "sha256": "6d2b9fa9e37ee86342f0efd28c067e72079507694a68ff1d40e30a17f18c44ed"
+    },
+    {
+      "file": "examples/aria/tool-states.tsx",
+      "sha256": "07603655c6b62944f856c25939259fe24786a290ae13504f95835a5963b71475"
+    },
+    {
       "file": "examples/aria/trace-collapsible.tsx",
       "sha256": "99960fb42ad77911b1547a9ea723d935da7bd543c715aed9ef40d79375eff3f6"
     },
@@ -193,6 +616,18 @@
     {
       "file": "examples/aria/trace-turn.tsx",
       "sha256": "2c5457c73022d679794fa2986a2489281e139a3520f41938c4e0a07d1f1e24e5"
+    },
+    {
+      "file": "examples/base/chain-of-thought-demo.tsx",
+      "sha256": "81d4126fafc5e7cf865e0960146b1b0e77f8005d132f9c73e8b05a63b2110efc"
+    },
+    {
+      "file": "examples/base/chat-demo.tsx",
+      "sha256": "bdc642bbfbd84931cfafad58cb89bdc52da2739fb052e3c7117a8314c6f3c531"
+    },
+    {
+      "file": "examples/base/checkpoint-demo.tsx",
+      "sha256": "452ae6c89492bcbebf8ab3d49722c02dbe48da954cbe34a737f14ae3bbfcc373"
     },
     {
       "file": "examples/base/code-block-actions.tsx",
@@ -295,6 +730,122 @@
       "sha256": "eea3f558425c349b6df94cfb0110617ccaaab4aadeec04fa2ef5d98f24fb6cc2"
     },
     {
+      "file": "examples/base/confirmation-demo.tsx",
+      "sha256": "b6fc3cf0273ee616e2b4a558791fd822de74181c533b52c1e463329571e79de1"
+    },
+    {
+      "file": "examples/base/context-demo.tsx",
+      "sha256": "022abbe8fe978b889e40d7ea507699fb91022d50037c5d5f8872a6e4bb3b33d0"
+    },
+    {
+      "file": "examples/base/file-tree-demo.tsx",
+      "sha256": "656b26d92710a34871b3cca90393031e3752e93f4f18e6bf31285956a1f362fd"
+    },
+    {
+      "file": "examples/base/inline-citation-demo.tsx",
+      "sha256": "ea8dffa65e7918b569b588bb970e9f06b3fe935b965cb30270837fc8a39e51b0"
+    },
+    {
+      "file": "examples/base/message-pattern.tsx",
+      "sha256": "ded1dfbd51ad78cacd2208bc55cfcc425b7eba638400d1cceb1b282a63117684"
+    },
+    {
+      "file": "examples/base/model-selector-demo.tsx",
+      "sha256": "182293e803449043b4d5a06701c3944b4f516ce716ac7a2b371e02deeeb97a11"
+    },
+    {
+      "file": "examples/base/plan-demo.tsx",
+      "sha256": "da47a6bd3fc99beedea3c4004c2f157dd74739f779e23c8548b7e336084d20ef"
+    },
+    {
+      "file": "examples/base/plan-description.tsx",
+      "sha256": "1d76412c3e275d29b2382626a7d40cb91d2410b2320ca027ccf0048bd3e85523"
+    },
+    {
+      "file": "examples/base/prompt-input-demo.tsx",
+      "sha256": "278e0ced381b4241370c14d08ee467c893f64fccfcb82b31f3abe1865519b88e"
+    },
+    {
+      "file": "examples/base/queue-demo.tsx",
+      "sha256": "d7f5952577d4e58b4e2f3f457d7cc0460feca80087e997994cdb41a36b1a707e"
+    },
+    {
+      "file": "examples/base/queue-descriptions.tsx",
+      "sha256": "6c171c5e0eceee3f0836ab64ac22833b8fceea1412fb6273b9dbd891a444c25f"
+    },
+    {
+      "file": "examples/base/reasoning-demo.tsx",
+      "sha256": "c68b73410708076ac4fbf1d9388dda3801b7b696cf266c835156a54e69c10a48"
+    },
+    {
+      "file": "examples/base/reasoning-duration.tsx",
+      "sha256": "101e28a8f0542b8eecd0d240ac6aff84e649564838b85bd20c9fb0c94718c7bb"
+    },
+    {
+      "file": "examples/base/sources-demo.tsx",
+      "sha256": "976e1a3e65d32aed23502fbdbb3c103b5e55cd9eb73e91471d859dd9e18d9154"
+    },
+    {
+      "file": "examples/base/stack-trace-demo.tsx",
+      "sha256": "5c4effa1374ac4c48059d861b79229b1a7556f1ef2563a75bb824766b1cf4b76"
+    },
+    {
+      "file": "examples/base/stack-trace-frames.tsx",
+      "sha256": "967f3c442354d918cee369b614d3327ae86a95ca92de7a9b12566b659b34bccd"
+    },
+    {
+      "file": "examples/base/subagent-demo.tsx",
+      "sha256": "254032fdf2275317727fe53c5ee1ded4a9eaf50a8e6219b7cf2a647b64a03bdb"
+    },
+    {
+      "file": "examples/base/subagent-details.tsx",
+      "sha256": "2b4ea8840668470d7f0d643a01cb8c920612f3107f1f1fd517c90fda40e0cc03"
+    },
+    {
+      "file": "examples/base/subagent-running.tsx",
+      "sha256": "92b3888f74bb92ccb1c70e3c30775e2bce94b9525c0e4ce71452f02400ceef43"
+    },
+    {
+      "file": "examples/base/suggestion-demo.tsx",
+      "sha256": "fbcbed9df2c714aa223df69b89bba6300c8b46b975a1401a6aac1db98e478bda"
+    },
+    {
+      "file": "examples/base/task-demo.tsx",
+      "sha256": "bfd23ab03f1bc8b9c808d86d228d64bf92eefc1aaf2ed100044df68df9ba40f3"
+    },
+    {
+      "file": "examples/base/terminal-demo.tsx",
+      "sha256": "0865c3c5ced6eec8e16fe9d10c57d51a6f8e2b5a409227b1385f8e7e9222c398"
+    },
+    {
+      "file": "examples/base/terminal-error.tsx",
+      "sha256": "53b052a75eb2d9f028c982ad237fc5002793e89c9d8e1a0221485d06e8948452"
+    },
+    {
+      "file": "examples/base/test-results-demo.tsx",
+      "sha256": "2b6b62bef2fbcf0b01af9b51268e7fd7cd6e09cf88d57f48f55a55ef13131939"
+    },
+    {
+      "file": "examples/base/test-results-suites.tsx",
+      "sha256": "e7f47bb3bb314ea96a6c5ed2b02f36fa9a6aac41c82a23b559cd620a43442c25"
+    },
+    {
+      "file": "examples/base/tool-approval.tsx",
+      "sha256": "09228a0ad9c4b9598567c960acc4c9ba8250108b1040da99122bb28cbd2e3e59"
+    },
+    {
+      "file": "examples/base/tool-demo.tsx",
+      "sha256": "1169fff21640353c688915416c8b7a52eddc536a249cf779dd8d896351c3f9bb"
+    },
+    {
+      "file": "examples/base/tool-sheet.tsx",
+      "sha256": "ef40f41c694c11f7a9a48dbc97ce77e21810e9a7421f42ab589907edf930ac5b"
+    },
+    {
+      "file": "examples/base/tool-states.tsx",
+      "sha256": "27902c85bd92175968f86653f4820ba25822fbb7f26a2812be7de0afac58d054"
+    },
+    {
       "file": "examples/base/trace-collapsible.tsx",
       "sha256": "4ae81af0b7ada1cf0bded62bcd5c62e54ce7541fae55750ae4829875bcd1a592"
     },
@@ -357,6 +908,18 @@
     {
       "file": "examples/base/trace-turn.tsx",
       "sha256": "73b666f8735d9d8787af734f9e8377f24ee6876af03ba577b29bc4ddc6e35c3d"
+    },
+    {
+      "file": "examples/radix/chain-of-thought-demo.tsx",
+      "sha256": "8399693087891b8a9a5b9c25144620ed10fe2a777e1f2e2cccbaac9b3d6f5382"
+    },
+    {
+      "file": "examples/radix/chat-demo.tsx",
+      "sha256": "1540814b716f671b4461c644911c3a8f8a78f10dd615b3fe4f717d0595fdecbf"
+    },
+    {
+      "file": "examples/radix/checkpoint-demo.tsx",
+      "sha256": "9f714464beea2ddb8837fec8fe96f1ab9e6ef3e655f533dbddcadcd73ec7cd78"
     },
     {
       "file": "examples/radix/code-block-actions.tsx",
@@ -457,6 +1020,122 @@
     {
       "file": "examples/radix/code-block-wrap.tsx",
       "sha256": "606c296fed97e0e67b1d4da355ddf86e88e258f875336f10858ee53e01f9afdc"
+    },
+    {
+      "file": "examples/radix/confirmation-demo.tsx",
+      "sha256": "b344b1f53718026f1a7d6e862efdf7ce3acf3f04076fb6d29e4d19833a1a07d9"
+    },
+    {
+      "file": "examples/radix/context-demo.tsx",
+      "sha256": "97437d5e7b781c37e9a09817cfc5ba40d2c4acfc3618a08e9ece60fe55004dea"
+    },
+    {
+      "file": "examples/radix/file-tree-demo.tsx",
+      "sha256": "00640e16fff6e33973ad2e07445c0d5808c184b747368a22b3d367343b348d48"
+    },
+    {
+      "file": "examples/radix/inline-citation-demo.tsx",
+      "sha256": "485faabf86b39cbed80590e2cfd4122163d319dc2ae8708059b6692cdc02e3a2"
+    },
+    {
+      "file": "examples/radix/message-pattern.tsx",
+      "sha256": "79d8776c5dc2746cef42bed40238d6270c128347d1f895f6e5381b7a2eaba4a2"
+    },
+    {
+      "file": "examples/radix/model-selector-demo.tsx",
+      "sha256": "a45bd6eb76289a69de0fd484ae17d9ff65736be2f3b882f6e90072da2d93deda"
+    },
+    {
+      "file": "examples/radix/plan-demo.tsx",
+      "sha256": "5cf96c3aa345c3baaa753aab8c9c1f14ccdeda4fbd1fcfd1acf73f8745b37127"
+    },
+    {
+      "file": "examples/radix/plan-description.tsx",
+      "sha256": "3d173f47b67859accf3af2c6d8e9e4fd2f0c066928e9f38f8e7d259fc0db844f"
+    },
+    {
+      "file": "examples/radix/prompt-input-demo.tsx",
+      "sha256": "1f25463f2c02c875726210392d0e534c4c8362dc57cdc9b55375f016f7bc9278"
+    },
+    {
+      "file": "examples/radix/queue-demo.tsx",
+      "sha256": "8ed7ce3c526e94cb65a92265c429f08a3c32526bfe6d9586122b21ed348b71d8"
+    },
+    {
+      "file": "examples/radix/queue-descriptions.tsx",
+      "sha256": "bc038ba1ab658663e85b8c7997f9a2563f59859023caae603dce47991573a965"
+    },
+    {
+      "file": "examples/radix/reasoning-demo.tsx",
+      "sha256": "c82ba10e8abed2c9d346d4aca03f94f0e9cc0aa1f9add0f2c6ea086a5b601574"
+    },
+    {
+      "file": "examples/radix/reasoning-duration.tsx",
+      "sha256": "0426428a9801284aa6bdc419559c45a3506a8ed184da7f69d0e22a334c79051b"
+    },
+    {
+      "file": "examples/radix/sources-demo.tsx",
+      "sha256": "f45ddc383bae143293399d21d8124a869436f00f69b29877678b8f032df2f522"
+    },
+    {
+      "file": "examples/radix/stack-trace-demo.tsx",
+      "sha256": "2d6a33204ee8d163acc6a546531e9ba3ed3f1a257ccec5228f01467edbd10f57"
+    },
+    {
+      "file": "examples/radix/stack-trace-frames.tsx",
+      "sha256": "042fedac26665127e764c0548d5cd1f3f7b588f91eb81eb22119f6c53a4439d5"
+    },
+    {
+      "file": "examples/radix/subagent-demo.tsx",
+      "sha256": "0d8b27209bc78cb787efd1e86b7af96baa6741c09a2ff364741743f275c1b459"
+    },
+    {
+      "file": "examples/radix/subagent-details.tsx",
+      "sha256": "8b4090afe6af1aa959b85df8a4075c7c498f8ddf4f699586a232ab1fa31d672e"
+    },
+    {
+      "file": "examples/radix/subagent-running.tsx",
+      "sha256": "43952c9bf4a70e5c70e970c4f9d50bf65b854b12cb9321ab18406858ad15f625"
+    },
+    {
+      "file": "examples/radix/suggestion-demo.tsx",
+      "sha256": "3215e7e7f585baf0314540677aeacd883b156c1515b491d8d6e09f1f908fc03a"
+    },
+    {
+      "file": "examples/radix/task-demo.tsx",
+      "sha256": "3d1c2238fdffec0b551c5d60249cd8f5cc7ed7716a8874cf49bbef0c34957a0c"
+    },
+    {
+      "file": "examples/radix/terminal-demo.tsx",
+      "sha256": "b65ae2fbac52234d7672205b704822041bbbb59f2aa56d040545c82caf46faff"
+    },
+    {
+      "file": "examples/radix/terminal-error.tsx",
+      "sha256": "1f49e2cd5a55db5b5f9d6aa1bd90bb57dcd68ee22d3042ea90fdf3c17d666316"
+    },
+    {
+      "file": "examples/radix/test-results-demo.tsx",
+      "sha256": "72f060d92d9ee8e2c5fc9b8dde4eec766fe7c9b1b7a9061ee391a6209ebfb8bc"
+    },
+    {
+      "file": "examples/radix/test-results-suites.tsx",
+      "sha256": "daea0ff0f14694b5cecf00708989175130cfb83d377aac34e4241472595030ec"
+    },
+    {
+      "file": "examples/radix/tool-approval.tsx",
+      "sha256": "468c9d7fac4d570adc191a642b8c1e8e16084f001a9420f3162956f4dc6cb398"
+    },
+    {
+      "file": "examples/radix/tool-demo.tsx",
+      "sha256": "a4b962e71feba8c771a0cfa5fbc50b71d9b12838e3b77dc518b0c9bdbd4689ce"
+    },
+    {
+      "file": "examples/radix/tool-sheet.tsx",
+      "sha256": "e66eb4b28d995af98ee9e041d7867bc095f701155f53f0fd28c9ee501cac39c3"
+    },
+    {
+      "file": "examples/radix/tool-states.tsx",
+      "sha256": "76f4d6a64ed8a7916294f44d566249770b2d6cbcdfd3ba372e666b491ef18c8a"
     },
     {
       "file": "examples/radix/trace-collapsible.tsx",

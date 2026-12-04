@@ -79,7 +79,7 @@ function App() {
   const Provider = source === "base" ? BaseTooltipProvider : source === "radix" ? RadixTooltipProvider : React.Fragment
   const ToastProvider = source === "base" ? BaseToaster : React.Fragment
   return <Provider><ReadingDirectionProvider><ToastProvider>
-    <main className={`hd-live-example ${params.get("class") ?? ""}`} data-align={params.get("align") ?? "center"} data-block={params.get("block")} data-example={name} dir={direction} style={anchor ? { left: anchor.x, top: anchor.y, width: anchor.width } : undefined}>
+    <main className={`hd-live-example ${params.get("class") ?? ""}`} data-align={params.get("align") ?? "center"} data-block={params.get("block")} data-example={name} dir={direction} style={{ ...(params.get("minHeight") === "240" ? { minHeight: 240 } : {}), ...(anchor ? { left: anchor.x, top: anchor.y, width: anchor.width } : {}) }}>
       <React.Suspense fallback={<span className="text-sm text-muted-foreground">加载示例…</span>}><Example /></React.Suspense>
     </main>
     <Toaster theme={dark ? "dark" : "light"} position="bottom-right" />

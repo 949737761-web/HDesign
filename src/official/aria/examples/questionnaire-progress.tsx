@@ -60,7 +60,7 @@ export function QuestionnaireProgressExample() {
               ))}
             </div>
             <span>
-              Checkpoint {state.current} of {state.total}
+              检查点 {state.current} of {state.total}
             </span>
           </div>
         )}

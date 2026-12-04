@@ -95,7 +95,26 @@ import { Button } from "@/components/ui/button"
 
 三套实现使用各自的官方 API：Base UI 通常使用 `render`，Radix 通常使用 `asChild`；React Aria 使用 `onPress`、`isDisabled`、`isOpen`、`selectedKey` 等对应属性，日期值使用 `@internationalized/date`。不要在同一组件目录混装不同实现。已有不同内容时安装器会停止，保留用户修改；检查后再决定是否使用 `--overwrite`。React Aria 消费应用请在根部使用 `I18nProvider locale="zh-CN"`，需要 RTL 时使用对应语言环境。
 
-`npm run sync:component-docs` 从固定上游快照生成这些文件，行为修正在 `scripts/official-doc-enhancements.mjs`，中文内容位于 `scripts/component-doc-*.json`。`npm run test:official-source` 验证消费端的三套实现、React Router 别名、依赖、TypeScript、Tailwind 与覆盖保护。它是本地验证，不代表公共 npm 发布。
+`npm run sync:component-docs` 从固定上游快照生成这些文件，行为修正在 `scripts/official-doc-enhancements.mjs`，中文内容位于 `scripts/component-doc-*.json` 与 `scripts/ai-element-*.json`。`npm run test:official-source` 验证消费端的三套实现、React Router 别名、依赖、TypeScript、Tailwind 与覆盖保护。它是本地验证，不代表公共 npm 发布。
+
+## AI Elements 组合源码
+
+`/docs/ai-elements/` 提供 21 类官方组合模式，包含对话、消息、提示输入、模型选择、计划、任务队列、工具调用、确认、检查点与子代理等。三套实现共 63 个文档页、96 个独立示例，使用同一份源码安装器递归安装依赖。
+
+```bash
+node scripts/hdesign-ui.mjs source add prompt-input-demo tool-demo queue-demo --base base --cwd ../your-app
+```
+
+```tsx
+import "@/styles/hdesign-official.css"
+import { PromptInputDemo } from "@/components/examples/prompt-input-demo"
+
+export function Example() {
+  return <div className="style-rhea"><PromptInputDemo /></div>
+}
+```
+
+这些组合使用本地预设数据。输入、附件、检查点、状态流与确认可在浏览器体验；模型服务、工具执行、文件上传存储与鉴权由消费项目接入。文档逐页加载，`npm run test:doc-pages` 校验 259 个组件与 AI 文档的数据、源码入口及索引一致。
 
 以下为既有 HDesign 封装及旧上游源码的安装入口，API 与上述官方 Nova 入口分别维护。
 

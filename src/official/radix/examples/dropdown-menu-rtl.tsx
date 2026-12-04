@@ -43,7 +43,7 @@ const translations: Translations = {
       message: "消息组合",
       more: "更多",
       calendar: "日历",
-      chat: "Chat",
+      chat: "对话",
       webhook: "Webhook",
       advanced: "Advanced...",
       newTeam: "新建团队",

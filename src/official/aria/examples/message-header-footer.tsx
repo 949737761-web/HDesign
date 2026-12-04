@@ -27,7 +27,7 @@ export function MessageHeaderFooterDemo() {
           </Bubble>
           <MessageFooter>
             <div>
-              Read <span className="font-normal">昨天</span>
+              已读取 <span className="font-normal">昨天</span>
             </div>
           </MessageFooter>
         </MessageContent>
