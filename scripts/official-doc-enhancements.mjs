@@ -1,8 +1,11 @@
+import { enhanceMessageExamples } from "./official-message-enhancements.mjs"
+
 // Local demo state only. Library primitives retain their official contracts.
 export function enhanceOfficialDoc(file, source) {
   if (file.includes('/examples/')) {
     source = source.replaceAll('event.key === "Enter" && !event.shiftKey', 'event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing')
   }
+  source = enhanceMessageExamples(file, source)
   if (file.endsWith('/examples/checkpoint-demo.tsx')) source = source.replaceAll('`Restore to ${', '`恢复到${')
   if (file.endsWith('/examples/model-selector-demo.tsx') || file.endsWith('/examples/prompt-input-demo.tsx')) {
     source = source.replaceAll('`Model: ${', '`模型：${').replaceAll('`Effort: ${', '`推理强度：${')

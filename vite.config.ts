@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/postcss"
 import officialSources from "./registry/official-sources.json"
 import fs from "node:fs"
+import { fileURLToPath } from "node:url"
 import { siteDeployment } from "./scripts/site-deployment"
 
 function officialDocsManifest() {
@@ -18,6 +19,7 @@ function officialDocsManifest() {
 }
 
 export default defineConfig({
+  root: fileURLToPath(new URL(".", import.meta.url)),
   base: process.env.HDESIGN_BASE_PATH || "/",
   plugins: [siteDeployment(), react(), officialDocsManifest()],
   resolve: { dedupe: ["react", "react-dom"] },

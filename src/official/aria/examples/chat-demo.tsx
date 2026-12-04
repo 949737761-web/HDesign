@@ -1,6 +1,8 @@
 // Adapted from shadcn/ui MIT, snapshot c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7.
 "use client"
 
+import { IconX, IconPlayerStopFilled } from "@tabler/icons-react"
+import { Attachment, AttachmentContent, AttachmentTitle, AttachmentActions, AttachmentAction } from "../ui/attachment"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -53,7 +55,7 @@ import {
 } from "../ui/trace"
 
 type ChatMessage = UIMessage<
-  unknown,
+  { localContext?: { mode: string; attachments: string[] } },
   UIDataTypes,
   {
     runCommand: {
@@ -80,17 +82,7 @@ const chat = createChat<ChatMessage>()
       .sleep(800)
       .output({ stdout: "app/layout.tsx" })
     writer.sleep(500)
-    writer.text(`next-themes is already set up in \`app/layout.tsx\`, so the toggle only has to call \`setTheme\`.
-
-**Changes**
-
-- Added \`components/mode-toggle.tsx\` with a Light and Dark option.
-- Put \`<ModeToggle />\` next to the Appearance heading in \`app/settings/page.tsx\`.
-
-\`\`\`tsx
-const { setTheme } = useTheme()
-\`\`\`
-`)
+    writer.text("已在 `app/layout.tsx` 中配置 next-themes，开关只需调用 `setTheme`。\n\n**演示变更**\n\n- 在 `components/mode-toggle.tsx` 中提供浅色和深色选项。\n- 在 `app/settings/page.tsx` 的外观标题旁放置 `<ModeToggle />`。\n\n```tsx\nconst { setTheme } = useTheme()\n```\n")
   })
   .user("默认跟随系统主题。")
   .sleep(600)
@@ -108,14 +100,7 @@ const { setTheme } = useTheme()
         stdout: '12:  <ThemeProvider attribute="class" defaultTheme="light">',
       })
     writer.sleep(500)
-    writer.text(`It was set to \`light\`. I updated the \`ThemeProvider\` in \`app/layout.tsx\`:
-
-\`\`\`tsx
-<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-\`\`\`
-
-New visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.
-`)
+    writer.text("原配置为 `light`，演示中将 `app/layout.tsx` 的 `ThemeProvider` 改为：\n\n```tsx\n<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>\n```\n\n新用户默认跟随系统主题，开关增加**跟随系统**选项，允许手动选择过浅色或深色的用户恢复系统设置。\n")
   })
   .user("交付前运行一次构建。")
   .sleep(600)
@@ -128,12 +113,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
           "▲ Next.js 16.0.0\n\n✓ Compiled successfully in 4.2s\n✓ Linting and checking validity of types\n✓ Generating static pages (12/12)",
       })
     writer.sleep(500)
-    writer.text(`The build passes, so it is ready to ship.
-
-- Compiled in **4.2s**.
-- No lint or type errors.
-- Generated all **12** static pages.
-`)
+    writer.text("预设构建结果通过。以下为本地演示输出：\n\n- 编译耗时 **4.2 秒**。\n- 无代码检查或类型错误。\n- 已生成全部 **12** 个静态页面。\n")
   })
 
 const initialMessages = chat.get(0)
@@ -146,12 +126,23 @@ const transport = chat.transport({
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 export function ChatDemo() {
-  const { messages, sendMessage, setMessages, status } = useChat({
+  const { messages, sendMessage, setMessages, status, stop } = useChat({
     messages: initialMessages,
     transport,
   })
   const [draft, setDraft] = React.useState<string | null>(null)
+  const [stopped, setStopped] = React.useState(false)
+  const [stoppedTurns, setStoppedTurns] = React.useState<string[]>([])
+  const [files, setFiles] = React.useState<{ id: string; name: string }[]>([])
+  const [mode, setMode] = React.useState<"standard" | "research" | "search">("standard")
+  const fileRef = React.useRef<HTMLInputElement>(null)
   const formRef = React.useRef<HTMLFormElement>(null)
+  const modeName = mode === "research" ? "深度研究" : mode === "search" ? "网页搜索" : "标准"
+  function attach(event: React.ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(event.currentTarget.files ?? [], file => ({ id: crypto.randomUUID(), name: file.name }))
+    setFiles(current => [...current, ...selected])
+    event.currentTarget.value = ""
+  }
   const shouldReduceMotion = useReducedMotion()
   const nextMessage = chat.next(messages)
   const busy = status === "submitted" || status === "streaming"
@@ -164,12 +155,15 @@ export function ChatDemo() {
       return
     }
 
+    setStopped(false)
+    const metadata = { localContext: { mode: modeName, attachments: files.map(file => file.name) } }
     if (draft === null && nextMessage) {
-      void sendMessage(nextMessage)
+      void sendMessage({ ...nextMessage, metadata })
     } else {
-      void sendMessage({ text: text.trim() })
+      void sendMessage({ text: text.trim(), metadata })
     }
     setDraft(null)
+    setFiles([])
   }
 
   return (
@@ -190,7 +184,11 @@ export function ChatDemo() {
                 aria-label="重置对话"
                 onPress={() => {
                   setMessages(initialMessages)
-                  setDraft(null)
+                      setDraft(null)
+                      setFiles([])
+                      setStopped(false)
+                      setStoppedTurns([])
+                      setMode("standard")
                 }}
                 isDisabled={busy}
               >
@@ -237,6 +235,10 @@ export function ChatDemo() {
                                 <Bubble align="end" variant="muted">
                                   <BubbleContent>
                                     {getMessageText(message)}
+                                    {message.metadata?.localContext && (message.metadata.localContext.mode !== "标准" || message.metadata.localContext.attachments.length > 0) && <span data-slot="message-context" className="mt-2 block max-w-full break-words text-xs text-muted-foreground">
+                                      {message.metadata.localContext.mode !== "标准" && <span className="block">{message.metadata.localContext.mode} · 本地演示</span>}
+                                      {message.metadata.localContext.attachments.map((file, index) => <span key={index} className="block truncate" title={file}>附件：{file}</span>)}
+                                    </span>}
                                   </BubbleContent>
                                 </Bubble>
                               </MessageContent>
@@ -246,6 +248,7 @@ export function ChatDemo() {
                       }
 
                       const streaming = busy && message === messages.at(-1)
+                      const cancelled = stoppedTurns.includes(message.id)
                       const steps = message.parts.filter(
                         (part) =>
                           part.type === "reasoning" ||
@@ -267,6 +270,7 @@ export function ChatDemo() {
                                       key={index}
                                       part={part}
                                       streaming={streaming}
+                                      stopped={cancelled}
                                     />
                                   ))}
                                 </Trace>
@@ -285,7 +289,14 @@ export function ChatDemo() {
           </div>
           <div className="p-8 pt-0">
             <form ref={formRef} onSubmit={onSubmit} className="w-full">
+              <input ref={fileRef} type="file" multiple className="sr-only" tabIndex={-1} aria-label="选择对话附件" onChange={attach} />
               <InputGroup>
+                {files.length > 0 && <InputGroupAddon align="block-start" className="flex-wrap">
+                  {files.map(file => <Attachment key={file.id} size="sm">
+                    <AttachmentContent><AttachmentTitle>{file.name}</AttachmentTitle></AttachmentContent>
+                    <AttachmentActions><AttachmentAction type="button" aria-label={"移除 " + file.name} onPress={() => setFiles(current => current.filter(item => item.id !== file.id))}><IconX /></AttachmentAction></AttachmentActions>
+                  </Attachment>)}
+                </InputGroupAddon>}
                 <InputGroupTextarea
                   value={text}
                   onChange={(event) => {
@@ -296,7 +307,7 @@ export function ChatDemo() {
                     )
                   }}
                   placeholder="向代理提问…"
-                  aria-label="消息组合"
+                  aria-label="消息"
                   className="min-h-14"
                   onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -316,33 +327,38 @@ export function ChatDemo() {
                       <PlusIcon />
                     </InputGroupButton>
                     <DropdownMenu placement="top start" className="w-44">
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onAction={() => fileRef.current?.click()} textValue="添加图片和文件">
                         <PaperclipIcon />
                         添加图片和文件
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onAction={() => setMode("research")} textValue="深度研究">
                         <TelescopeIcon />
                         深度研究
                       </DropdownMenuItem>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onAction={() => setMode("search")} textValue="网页搜索">
                         <GlobeIcon />
                         网页搜索
                       </DropdownMenuItem>
                     </DropdownMenu>
                   </DropdownMenuTrigger>
+                  {mode !== "standard" && <InputGroupButton type="button" size="sm" variant="secondary" aria-label={"取消" + modeName} onPress={() => setMode("standard")}><span>{modeName}</span><IconX /></InputGroupButton>}
                   <InputGroupButton
-                    type="submit"
+                    type="button"
+                    onPress={() => { if (busy) { const last = messages.at(-1); if (last?.role === "assistant") setStoppedTurns(current => [...current, last.id]); setStopped(true); void stop() } else formRef.current?.requestSubmit() }}
+                    aria-label={busy ? "停止生成" : "发送"}
                     variant="default"
                     size="icon-sm"
-                    isDisabled={!canSend}
+                    isDisabled={!busy && !canSend}
                     className="ml-auto"
                   >
-                    <ArrowUpIcon />
-                    <span className="sr-only">发送</span>
+                    {busy ? <IconPlayerStopFilled /> : <ArrowUpIcon />}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
+              {stopped && !busy && <p role="status" className="mt-2 text-xs text-muted-foreground">已停止生成，可继续发送消息或重置对话。</p>}
+              {mode !== "standard" && <p role="status" className="mt-2 text-xs text-muted-foreground">{modeName}使用本地预设数据，不会连接外部服务。</p>}
+              {files.length > 0 && <p className="mt-2 text-xs text-muted-foreground">附件仅显示文件名，不会上传内容。</p>}
             </form>
           </div>
         </div>
@@ -351,21 +367,21 @@ export function ChatDemo() {
   )
 }
 
-function StepRow({ part, streaming }: { part: ChatPart; streaming: boolean }) {
+function StepRow({ part, streaming, stopped }: { part: ChatPart; streaming: boolean; stopped: boolean }) {
   if (part.type === "reasoning") {
     return (
-      <ReasoningRow text={part.text} running={part.state === "streaming"} />
+      <ReasoningRow text={part.text} running={part.state === "streaming" && !stopped} stopped={stopped && part.state === "streaming"} />
     )
   }
 
   if (part.type === "tool-runCommand") {
-    return <ToolRow part={part} streaming={streaming} />
+    return <ToolRow part={part} streaming={streaming} stopped={stopped} />
   }
 
   return null
 }
 
-function ReasoningRow({ text, running }: { text: string; running: boolean }) {
+function ReasoningRow({ text, running, stopped }: { text: string; running: boolean; stopped: boolean }) {
   const [open, setOpen] = React.useState<boolean>()
 
   return (
@@ -379,7 +395,7 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? "正在思考" : "思考完成"}</TraceTitle>
+          <TraceTitle>{stopped ? "已停止思考" : running ? "正在思考" : "思考完成"}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -389,7 +405,7 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
   )
 }
 
-function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
+function ToolRow({ part, streaming, stopped }: { part: ToolPart; streaming: boolean; stopped: boolean }) {
   const command = part.input?.command
 
   if (part.state === "output-available" || part.state === "output-error") {
@@ -419,12 +435,12 @@ function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
   }
 
   return (
-    <TraceLine status={streaming ? "running" : "error"}>
+    <TraceLine status={stopped ? undefined : streaming ? "running" : "error"}>
       <TraceIcon>
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? "正在运行" : "执行失败"} {command}
+        {stopped ? "已停止" : streaming ? "正在运行" : "执行失败"} {command}
       </TraceTitle>
     </TraceLine>
   )

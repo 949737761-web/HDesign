@@ -20,6 +20,12 @@ for (const base of ["base", "radix", "aria"]) {
   fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({ name: "official-source-fixture", private: true, type: "module", dependencies: {} }))
   if (base === "base") fs.writeFileSync(path.join(fixture, "react-router.config.ts"), "export default {}\n")
   fs.writeFileSync(path.join(fixture, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2022", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", strict: true, skipLibCheck: true, noEmit: true, esModuleInterop: true, baseUrl: ".", paths: { [`${alias}/*`]: [`./${directory}/*`] } }, include: [directory] }))
+  // Install these compositions in an empty consumer first. Installing all UI
+  // before examples can hide missing dependency edges introduced by adapters.
+  run(["source", "add", "message-pattern", "chat-demo", "--base", base, "--cwd", fixture])
+  for (const component of ["textarea", "attachment", "message", "tooltip"]) {
+    if (!fs.existsSync(path.join(fixture, directory, `components/ui/${component}.tsx`))) throw new Error(`Missing standalone message dependency: ${base}/${component}`)
+  }
   run(["source", "add", "all", "--base", base, "--cwd", fixture])
   run(["source", "add", "all", "--base", base, "--cwd", fixture])
   run(["source", "add", "date-picker-demo", "date-picker-natural-language", "drawer-demo", "input-group-custom", "avatar-dropdown", "breadcrumb-link", "item-image", "combobox-demo", "command-basic", "data-table-demo", "message-scroller-demo", "bubble-variants", "questionnaire-validation", "typography-demo", "sidebar-demo", "code-block-demo", "code-block-markdown", "code-block-streaming", "trace-demo", "trace-dialog", "trace-commit", "trace-tool-calls", "--base", base, "--cwd", fixture])

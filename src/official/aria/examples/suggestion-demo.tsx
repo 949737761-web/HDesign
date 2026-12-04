@@ -120,7 +120,7 @@ export function SuggestionDemo() {
                 size="icon-sm"
                 variant="outline"
                 className="rounded-full"
-                aria-label="添加附件"
+                isDisabled aria-label="此示例仅展示建议操作"
               >
                 <PlusIcon />
               </InputGroupButton>
