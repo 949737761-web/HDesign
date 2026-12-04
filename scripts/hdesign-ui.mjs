@@ -207,12 +207,15 @@ function initProject(targetRoot, preset, options, overwrite) {
     if (fs.existsSync(path.join(targetRoot, file)) && !overwrite) throw new Error(`target exists: ${file} (use --overwrite)`)
   }
   const packageConfig = JSON.parse(fs.readFileSync(path.join(packageRoot, "components.json"), "utf8"))
+  const isRouter = ["react-router.config.ts", "react-router.config.js"].some(file => fs.existsSync(path.join(targetRoot, file)))
+  const tsConfig = path.join(targetRoot, "tsconfig.json")
+  const sourceAlias = isRouter && fs.existsSync(tsConfig) && /"~\/\*"\s*:/.test(fs.readFileSync(tsConfig, "utf8")) ? "~" : "@"
+  const sourceDirectory = fs.existsSync(path.join(targetRoot, "composer.json")) && fs.existsSync(path.join(targetRoot, "resources/js")) ? "resources/js" : isRouter ? "app" : "src"
   packageConfig.preset = preset
-  packageConfig.hdesign = theme
-  if (fs.existsSync(path.join(targetRoot, "composer.json")) && fs.existsSync(path.join(targetRoot, "resources/js"))) {
-    packageConfig.hdesign = { ...theme, sourceDirectory: "resources/js", sourceAlias: "@" }
-    packageConfig.tailwind.css = "resources/js/styles/hdesign-official.css"
-  }
+  packageConfig.style = `${theme.library}-${theme.style}`
+  packageConfig.hdesign = { ...theme, sourceDirectory, sourceAlias }
+  packageConfig.tailwind = { config: "", css: `${sourceDirectory}/styles/hdesign-official.css`, baseColor: theme.base, cssVariables: true, prefix: "" }
+  packageConfig.aliases = { components: `${sourceAlias}/components`, ui: `${sourceAlias}/components/ui`, lib: `${sourceAlias}/lib`, hooks: `${sourceAlias}/hooks`, utils: `${sourceAlias}/lib/hdesign-utils` }
   writeText(targetRoot, "components.json", `${JSON.stringify(packageConfig, null, 2)}\n`, overwrite)
   ensureFoundation(targetRoot, overwrite)
   fs.appendFileSync(path.join(targetRoot, "src/styles/tokens.css"), themeOverrides(theme))

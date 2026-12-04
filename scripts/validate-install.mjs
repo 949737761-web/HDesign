@@ -58,6 +58,7 @@ try {
     fs.writeFileSync(path.join(themedFixture, "package.json"), JSON.stringify({ name: "hdesign-themed-fixture", private: true, type: "module", dependencies: {} }))
     run(["init", "--cwd", themedFixture, "--preset", "b2", "--library", "aria", "--theme", "blue", "--chart", "orange", "--font", "inter", "--radius", "rounded"])
     const themedConfig = JSON.parse(fs.readFileSync(path.join(themedFixture, "components.json"), "utf8"))
+    if (themedConfig.style !== `${themedConfig.hdesign.library}-${themedConfig.hdesign.style}` || themedConfig.tailwind.css !== "src/styles/hdesign-official.css" || themedConfig.tailwind.config !== "" || themedConfig.aliases.utils !== "@/lib/hdesign-utils") throw new Error("Initialized config does not describe the installed source and CSS contract")
     const themedCss = fs.readFileSync(path.join(themedFixture, "src/styles/tokens.css"), "utf8")
     if (themedConfig.hdesign.theme !== "blue" || themedConfig.hdesign.chart !== "orange") throw new Error("Create options were not stored")
     const expectedTokens = createVariables(themedConfig.hdesign)

@@ -28,6 +28,8 @@ jobs:
       - run: npm run validate:registry
       - run: npm run test:create
       - run: npm run test:official-source
+      - run: npm run test:javascript-source
+      - run: npm run test:package-imports
       - run: npm run build
         env:
           HDESIGN_BASE_PATH: /HDesign/

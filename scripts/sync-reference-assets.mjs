@@ -10,6 +10,11 @@ for (const match of reference.matchAll(/<LinkedCard href="\/docs\/installation\/
   const svg = match[2].replace(/className="[^"]*"/g, "").replace(/fill="currentColor"/g, 'fill="#171717"')
   fs.writeFileSync(path.join(output, `${match[1]}.svg`), svg)
 }
+const darkMode = fs.readFileSync(path.join(root, "vendor/shadcn-ui/apps/v4/content/docs/dark-mode/index.mdx"), "utf8")
+for (const match of darkMode.matchAll(/<LinkedCard href="\/docs\/dark-mode\/([a-z-]+)">\s*(<svg[\s\S]*?<\/svg>)/g)) {
+  if (fs.existsSync(path.join(output, `${match[1]}.svg`))) continue
+  fs.writeFileSync(path.join(output, `${match[1]}.svg`), match[2].replace(/className="[^"]*"/g, "").replace(/fill="currentColor"/g, 'fill="#171717"').replace(/[ \t]+$/gm, ""))
+}
 for (const theme of ["light", "dark"]) {
   fs.copyFileSync(path.join(root, `vendor/shadcn-ui/apps/v4/public/images/full-${theme}.png`), path.join(root, `public/assets/shadcn-home-${theme}.png`))
 }

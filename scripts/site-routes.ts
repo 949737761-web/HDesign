@@ -19,11 +19,12 @@ export const staticAppRoutes = [
   "create", "typeset", "medical", "directory",
   "blocks", ...[...new Set(blocks.map(block => block.category))].map(category => `blocks/${category}`),
   "charts", ...Object.keys(charts).map(category => `charts/${category}`),
-  "docs", "docs/components", "docs/installation", "docs/directory", "docs/typeset",
+  "docs", "docs/components", "docs/installation", "docs/directory", "docs/typeset", "docs/llms-txt",
   ...["next", "vite", "tanstack", "laravel", "react-router", "astro", "manual"]
     .map(framework => `docs/installation/${framework}`),
   ...["components-json", "package-imports", "theming", "dark-mode", "cli", "monorepo", "skills", "javascript", "figma", "legacy", "changelog", "registry"]
     .map(topic => `docs/${topic}`),
+  ...["next", "vite", "astro", "remix", "tanstack-start", "react-router"].map(framework => `docs/dark-mode/${framework}`),
   ...["getting-started", "github", "registry-index", "health", "examples", "namespace", "authentication", "dynamic-search", "mcp", "open-in-v0", "api-reference", "registry-json", "registry-item-json"]
     .map(topic => `docs/registry/${topic}`),
   "docs/helpers/ai-sdk", "docs/helpers/tanstack-ai", "docs/forms/react-hook-form",

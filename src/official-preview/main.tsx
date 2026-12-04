@@ -36,7 +36,7 @@ function report() {
   if (!main) return
   const modal = [...document.querySelectorAll<HTMLElement>('[data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"], [data-slot="drawer-overlay"]')].some((node) => node.dataset.state !== "closed" && !node.hasAttribute("data-ending-style") && node.getBoundingClientRect().width > 0)
   const floating = [...document.querySelectorAll<HTMLElement>('[data-slot="popover-content"], [data-slot="dropdown-menu-content"], [data-slot="context-menu-content"], [data-slot="hover-card-content"], [data-slot="select-content"], [data-slot="tooltip-content"], [data-slot="combobox-content"], [data-slot="navigation-menu-content"], [data-slot="menubar-content"], [data-slot="menubar-sub-content"], [data-slot="toast"], [data-sonner-toast]')].filter((node) => node.dataset.state !== "closed" && !node.hasAttribute("data-ending-style") && node.getBoundingClientRect().width > 0)
-  window.parent.postMessage({ type: "hdesign:example-state", height: Math.ceil(main.scrollHeight), modal, floating: floating.length > 0 && (!pointerPressed || document.documentElement.dataset.expanded === "true") }, window.location.origin)
+  window.parent.postMessage({ type: "hdesign:example-state", height: Math.ceil(main.scrollHeight), modal, floating: floating.length > 0 && (!pointerPressed || document.documentElement.dataset.expanded === "true"), floatingBounds: floating.map(node => { const box = node.getBoundingClientRect(); return { x: box.x - 16, y: box.y - 16, width: box.width + 32, height: box.height + 32 } }) }, window.location.origin)
 }
 function ReadingDirectionProvider({ children }: { children: React.ReactNode }) {
   if (source === "aria") return <I18nProvider locale={direction === "rtl" ? "ar-AE" : "zh-CN"}>{children}</I18nProvider>
@@ -47,8 +47,16 @@ function App() {
   const [anchor, setAnchor] = React.useState<{ x: number; y: number; width: number; height: number } | null>(null)
   React.useEffect(() => {
     const receive = (event: MessageEvent) => {
-      if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.type !== "hdesign:example-theme") return
-      document.documentElement.classList.toggle("dark", !!event.data.dark)
+      if (event.origin !== window.location.origin || event.source !== window.parent) return
+      if (event.data?.type === "hdesign:example-dismiss") {
+        const target = document.activeElement ?? document.body
+        target.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true }))
+        return
+      }
+      if (event.data?.type !== "hdesign:example-theme") return
+      // This guide demonstrates an independent theme provider. Viewport/portal
+      // messages still apply, but must not overwrite the user's demo selection.
+      if (!(source === "guide" && name === "mode-toggle-demo")) document.documentElement.classList.toggle("dark", !!event.data.dark)
       setDark(!!event.data.dark)
       document.documentElement.dataset.expanded = event.data.expanded ? "true" : "false"
       document.documentElement.dataset.modal = event.data.modal ? "true" : "false"

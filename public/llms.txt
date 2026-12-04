@@ -1,0 +1,31 @@
+# HDesign
+
+> 基于 shadcn/ui 的中文 React 组件与源码注册表。默认使用 HDesign 主色 #1c8da0、Noto Sans SC 和 Tabler 图标。基础组件可选 Base UI、React Aria 或 Radix。
+
+组件源码归消费项目所有。同一项目应选用一套原语，按对应文档查看 API。公共 npm 发布仍暂停，当前从 Git 仓库使用源码 CLI。
+
+## 开始使用
+
+- [介绍](https://949737761-web.github.io/HDesign/docs/)：组件组合、主题和分发方式。
+- [安装](https://949737761-web.github.io/HDesign/docs/installation/)：支持的框架及现有项目的接入方法。
+- [CLI](https://949737761-web.github.io/HDesign/docs/cli/)：创建项目、初始化、添加组件和应用预设。
+- [配置](https://949737761-web.github.io/HDesign/docs/components-json/)：components.json、原语、源码路径与语言。
+- [主题](https://949737761-web.github.io/HDesign/docs/theming/)：语义变量、品牌色、文字反白和圆角。
+- [深色模式](https://949737761-web.github.io/HDesign/docs/dark-mode/)：框架主题接入、系统偏好与真实演示。
+- [JavaScript](https://949737761-web.github.io/HDesign/docs/javascript/)：JSX / JS 源码安装。
+- [包导入](https://949737761-web.github.io/HDesign/docs/package-imports/)：package.json 的 # 导入映射。
+- [Create](https://949737761-web.github.io/HDesign/create/)：预览配置并获取可执行的源码命令。
+- [源码仓库](https://github.com/949737761-web/HDesign/)：源文件、许可证和安装入口。
+
+## 组件和区块
+
+- [组件目录](https://949737761-web.github.io/HDesign/docs/components/)：预览、变体、代码和 API。
+- [三套实现的文档清单](https://949737761-web.github.io/HDesign/registry/official-docs.json)：可机读的组件元数据和示例。
+- [源码注册表](https://949737761-web.github.io/HDesign/docs/registry/)：查找组件、区块及其依赖。
+- [区块](https://949737761-web.github.io/HDesign/blocks/)：仪表盘、侧栏与登录注册示例。
+- [图表](https://949737761-web.github.io/HDesign/charts/)：分类、预览、交互和源码。
+- [字样](https://949737761-web.github.io/HDesign/docs/typeset/)：字体、样例与主题 CSS 导出。
+
+## Optional
+
+- [医疗组件和模板](https://949737761-web.github.io/HDesign/medical/)：场景示例及当前支持范围。

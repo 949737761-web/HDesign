@@ -125,7 +125,7 @@ export function applyProject({ cwd, theme, only = "full" }) {
   const matcher = /\/\* HDesign applied preset: start \*\/[\s\S]*?\/\* HDesign applied preset: end \*\//
   const css = matcher.test(previousCss) ? previousCss.replace(matcher, applied) : previousCss + "\n" + applied + "\n"
   config.hdesign = next
-  if (only === "full" && current.template) config.style = `${next.library}-${next.style}`
+  if (only === "full") config.style = `${next.library}-${next.style}`
   if (only !== "font" && config.tailwind) config.tailwind.baseColor = next.base
   if (only === "full" && current.template && current.style !== next.style) {
     const appRoot = current.monorepo ? path.resolve(cwd, "../../apps/web") : cwd

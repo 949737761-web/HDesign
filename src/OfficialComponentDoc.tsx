@@ -75,6 +75,8 @@ function LivePreview({ source, example }: { source: Source | "guide"; example: E
   const [expanded, setExpanded] = React.useState(false)
   const [modal, setModal] = React.useState(false)
   const [clip, setClip] = React.useState<string>()
+  const [previewBounds, setPreviewBounds] = React.useState<{ x: number; y: number; width: number; height: number }>()
+  const [floatingBounds, setFloatingBounds] = React.useState<Array<{ x: number; y: number; width: number; height: number }>>([])
   const [visible, setVisible] = React.useState(false)
   const [loaded, setLoaded] = React.useState(false)
   React.useEffect(() => {
@@ -97,6 +99,7 @@ function LivePreview({ source, example }: { source: Source | "guide"; example: E
         const full = event.data.modal || event.data.floating === true
         setModal(event.data.modal)
         setExpanded(full)
+        setFloatingBounds(Array.isArray(event.data.floatingBounds) ? event.data.floatingBounds.filter((box: Record<string, unknown>) => [box?.x, box?.y, box?.width, box?.height].every(value => typeof value === "number" && Number.isFinite(value))) : [])
         if (!full && typeof event.data.height === "number") setHeight(Math.min(1200, Math.max(288, event.data.height)))
       }
     }
@@ -105,7 +108,7 @@ function LivePreview({ source, example }: { source: Source | "guide"; example: E
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
     const reposition = () => {
       const bounds = space.current?.getBoundingClientRect()
-      if (bounds) { setClip(`inset(${bounds.top}px ${window.innerWidth - bounds.right}px ${window.innerHeight - bounds.bottom}px ${bounds.left}px)`); setVisible(bounds.bottom > 0 && bounds.top < window.innerHeight) }
+      if (bounds) { setClip(`inset(${bounds.top}px ${window.innerWidth - bounds.right}px ${window.innerHeight - bounds.bottom}px ${bounds.left}px)`); setPreviewBounds({ x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }); setVisible(bounds.bottom > 0 && bounds.top < window.innerHeight) }
       send()
     }
     window.addEventListener("resize", reposition)
@@ -115,7 +118,7 @@ function LivePreview({ source, example }: { source: Source | "guide"; example: E
   }, [send])
   React.useLayoutEffect(() => {
     const bounds = space.current?.getBoundingClientRect()
-    if (bounds) { setClip(`inset(${bounds.top}px ${window.innerWidth - bounds.right}px ${window.innerHeight - bounds.bottom}px ${bounds.left}px)`); setVisible(bounds.bottom > 0 && bounds.top < window.innerHeight) }
+    if (bounds) { setClip(`inset(${bounds.top}px ${window.innerWidth - bounds.right}px ${window.innerHeight - bounds.bottom}px ${bounds.left}px)`); setPreviewBounds({ x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }); setVisible(bounds.bottom > 0 && bounds.top < window.innerHeight) }
     send(expanded)
   }, [expanded, height, send])
   React.useEffect(() => {
@@ -124,7 +127,16 @@ function LivePreview({ source, example }: { source: Source | "guide"; example: E
     document.body.style.overflow = "hidden"
     return () => { document.body.style.overflow = previous }
   }, [modal])
-  return <div ref={space} className="hd-official-frame-space" style={{ height }}><iframe ref={frame} title={`${example.title} · ${example.name}`} className={`hd-official-example-frame${expanded ? " is-expanded" : ""}`} src={loaded ? siteUrl(`/doc-example.html?source=${source}&name=${example.name}&dir=${example.direction}&align=${example.align}&style=${example.style}&block=${example.block}&class=${encodeURIComponent(example.previewClassName)}`) : undefined} style={{ clipPath: expanded ? undefined : clip, visibility: loaded && clip && (visible || expanded) ? undefined : "hidden" }} onLoad={() => send()} loading="lazy" /></div>
+  React.useEffect(() => {
+    if (!expanded || modal) return
+    const dismiss = () => frame.current?.contentWindow?.postMessage({ type: "hdesign:example-dismiss" }, window.location.origin)
+    document.addEventListener("pointerdown", dismiss, true)
+    return () => document.removeEventListener("pointerdown", dismiss, true)
+  }, [expanded, modal])
+  // The iframe may span the viewport for portals, but non-modal content must
+  // only intercept pointers within its preview and the visible floating boxes.
+  const floatingClip = previewBounds ? `path("${[previewBounds, ...floatingBounds].map(box => `M${box.x} ${box.y}h${box.width}v${box.height}h${-box.width}Z`).join(" ")}")` : clip
+  return <div ref={space} className="hd-official-frame-space" style={{ height }}><iframe ref={frame} title={`${example.title} · ${example.name}`} className={`hd-official-example-frame${expanded ? " is-expanded" : ""}`} src={loaded ? siteUrl(`/doc-example.html?source=${source}&name=${example.name}&dir=${example.direction}&align=${example.align}&style=${example.style}&block=${example.block}&class=${encodeURIComponent(example.previewClassName)}`) : undefined} style={{ clipPath: expanded ? modal ? undefined : floatingClip : clip, visibility: loaded && clip && (visible || expanded) ? undefined : "hidden" }} onLoad={() => send()} loading="lazy" /></div>
 }
 
 export function GuideExample({ name, title }: { name: string; title: string }) {
@@ -135,7 +147,7 @@ export function GuideExample({ name, title }: { name: string; title: string }) {
     let active = true
     const files = import.meta.glob<string>("./guide-examples/*.tsx", { query: "?raw", import: "default" })
     files[`./guide-examples/${name}.tsx`]?.().then(source => {
-      if (active) setCode(source.replaceAll("../official/base/ui/", "@/components/ui/"))
+      if (active) setCode(source.replaceAll("../official/base/ui/", "@/components/ui/").replaceAll("../foundation/", "@/components/").replaceAll('storageKey="hdesign-guide-theme"', 'storageKey="hdesign-theme"'))
     })
     return () => { active = false }
   }, [name, show])

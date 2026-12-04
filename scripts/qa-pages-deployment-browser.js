@@ -6,12 +6,14 @@ page.on('pageerror', error => errors.push(String(error)))
 page.on('response', response => { if (response.status() >= 400 && !response.request().isNavigationRequest()) failed.push(response.url()) })
 await page.setViewportSize({ width: 1440, height: 1080 })
 await page.goto(base + '/')
+await page.evaluate(() => localStorage.setItem('hdesign-theme', 'light'))
+await page.reload()
 await page.getByRole('link', { name: '返回 HDesign 首页' }).waitFor()
 await page.locator('.hd-logo-image').evaluate(img => img.decode())
 assert(await page.locator('.hd-logo-image').evaluate(img => img.naturalWidth > 0), 'Logo failed to load')
 const unbased = await page.locator('[href], [src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src')).filter(url => url?.startsWith('/') && !url.startsWith('/HDesign/') && !url.startsWith('//')))
 assert(!unbased.length, 'Root URLs escaped deployment prefix: ' + unbased.join(', '))
-for (const path of ['docs/components/', 'docs/installation/vite/', 'docs/components/base/dialog/', 'docs/components/aria/select/', 'create/', 'blocks/', 'blocks/login/', 'charts/area/', 'docs/typeset/', 'preview/typeset/chat/']) {
+for (const path of ['docs/components/', 'docs/installation/vite/', 'docs/components/base/dialog/', 'docs/components/aria/select/', 'create/', 'blocks/', 'blocks/login/', 'charts/area/', 'docs/typeset/', 'preview/typeset/chat/', 'docs/llms-txt/']) {
   const response = await page.request.get(base + '/' + path, { maxRedirects: 0 })
   assert(response.ok() && response.headers()['content-type']?.includes('text/html'), 'Static entry failed: ' + path + ' (' + response.status() + ')')
 }
@@ -49,6 +51,14 @@ await page.waitForURL('**/HDesign/block-preview.html?name=signup-02*')
 await page.getByRole('textbox').first().waitFor()
 const manifest = await page.request.get(base + '/registry/official-docs.json')
 assert(manifest.ok() && (await manifest.json()).base, 'Static docs manifest missing')
+const agentIndex = await page.request.get(base + '/llms.txt', { maxRedirects: 0 })
+assert(agentIndex.ok() && agentIndex.headers()['content-type']?.startsWith('text/plain'), 'Documentation index is not plain text')
+const indexText = (await agentIndex.text()).replaceAll('\r\n', '\n')
+assert(indexText.startsWith('# HDesign\n'), 'Documentation index content missing')
+for (const match of indexText.matchAll(/\]\(https:\/\/949737761-web\.github\.io\/HDesign\/([^)]*)\)/g)) {
+  const target = await page.request.get(base + '/' + match[1], { maxRedirects: 0 })
+  assert(target.ok(), 'Documentation index has an unreachable link: ' + match[1])
+}
 assert(!errors.length, 'Page exceptions: ' + errors.join('\n'))
 assert(!failed.length, 'Failed assets: ' + [...new Set(failed)].join('\n'))
-return { result: 'passed', checks: ['root', 'logo', 'all-root-links', 'deep-link-refresh-query-hash', 'dialog-interaction', 'radix-switch', 'create-preset', 'create-dark', 'block-category', 'block-iframe', 'block-image', 'auth-template-navigation', 'static-manifest'], errors, failed }
+return { result: 'passed', checks: ['root', 'logo', 'all-root-links', 'deep-link-refresh-query-hash', 'dialog-interaction', 'radix-switch', 'create-preset', 'create-dark', 'block-category', 'block-iframe', 'block-image', 'auth-template-navigation', 'static-manifest', 'agent-index-and-links'], errors, failed }

@@ -2,7 +2,18 @@ export type GuideTopic = {
   eyebrow: string
   title: string
   description: string
-  sections: Array<{ title: string; body: string; code?: string; example?: string; link?: { label: string; href: string } }>
+  callout?: { body: string; link?: { label: string; href: string } }
+  sections: Array<{
+    title: string
+    hideHeading?: boolean
+    body: string
+    code?: string
+    example?: string
+    link?: { label: string; href: string }
+    links?: Array<{ label: string; href: string; icon?: string }>
+    linkLayout?: "cards" | "list"
+    table?: { columns: string[]; rows: string[][] }
+  }>
 }
 
 const cli = "node scripts/hdesign-ui.mjs"

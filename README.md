@@ -118,6 +118,10 @@ node scripts/hdesign-ui.mjs init --preset b1 --library aria --style sera --base 
 
 `init` 同时生成官方组件样式和当前主题，在使用源码组件的应用入口导入 `@/styles/hdesign-official.css`，根元素使用命令指定的 `style-*` 类。菜单外观可在应用根组件的 effect 中调用安装生成的 `observeMenuAppearance(document, "inverted")`，并返回清理函数；实际参数使用 `components.json` 的 `hdesign.menu`。浅深色 Token、菜单强调和 CLI 输出共用 `registry/create-theme.mjs`。字体仍由消费项目加载，公共 npm 发布尚未恢复。
 
+官方源码的深色主题使用根元素 `.dark`，旧 HDesign 扩展使用 `data-theme="dark"`。可通过 `source add theme-provider` 安装支持系统主题、持久化与跨标签页同步的源码 Provider；六种框架的接入说明位于站内 `/docs/dark-mode/`。
+
+在 `components.json` 设置 `tsx: false` 后，`source add` 会输出保留 JSX 的 `.jsx` / `.js` 文件，并阻止与已有同名 TypeScript 源码并存。`create` 的框架模板仍使用 TypeScript。源码安装也支持 `package.json#imports` 的本地 `#` 字符串映射；`aliases` 的五个根需与映射一致，组件文件和内部导入会按映射生成。详见 `/docs/javascript/` 和 `/docs/package-imports/`。
+
 本地仓库调试也可以直接运行：
 
 ```bash
