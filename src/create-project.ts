@@ -12,11 +12,38 @@ export function projectOptionsFromQuery(query: string): ProjectOptions {
 export function projectOptionsQuery(options: ProjectOptions) {
   return new URLSearchParams({ template: options.template, monorepo: String(options.monorepo), pointer: String(options.pointer), rtl: String(options.rtl) }).toString()
 }
-export function buildProjectCommand(options: CreateOptions, project: ProjectOptions, mode: ProjectMode, apply: ApplyMode, manager: PackageManager, local = false) {
-  const prefix = local ? 'node "<HDesign 源码目录>/scripts/hdesign-ui.mjs"' : { pnpm: "pnpm dlx hdesign-medical-ui", npm: "npx hdesign-medical-ui", yarn: "yarn dlx hdesign-medical-ui", bun: "bunx hdesign-medical-ui" }[manager]
+export function buildProjectCommand(options: CreateOptions, project: ProjectOptions, mode: ProjectMode, apply: ApplyMode, manager: PackageManager, local = true) {
+  const packageCommand = { pnpm: "pnpm dlx hdesign-medical-ui", npm: "npx hdesign-medical-ui", yarn: "yarn dlx hdesign-medical-ui", bun: "bunx hdesign-medical-ui" }[manager]
+  const sourceFromParent = "node ./HDesign/scripts/hdesign-ui.mjs"
+  const sourceFromProject = "node ../HDesign/scripts/hdesign-ui.mjs"
+  const checkout = "git clone https://github.com/949737761-web/HDesign.git"
   const flags = buildCreateCommand(options).replace(/^npx hdesign-medical-ui init /, "")
-  if (mode === "existing-project") return `${prefix} apply ${flags}${apply === "full" ? "" : ` --only ${apply}`}`
-  if (project.template === "laravel") return `laravel new my-app\ncd my-app\n${prefix} init ${flags}\n${prefix} source add button --base ${createConfig(options).library}\n${manager === "yarn" ? "yarn" : `${manager} install`}`
+  if (mode === "existing-project") {
+    return `${local ? sourceFromProject : packageCommand} apply ${flags}${apply === "full" ? "" : ` --only ${apply}`}`
+  }
+  const install = project.monorepo && project.template !== "laravel" ? "pnpm install" : `${manager} install`
+  if (project.template === "laravel") {
+    const prefix = local ? sourceFromProject : packageCommand
+    return [
+      ...(local ? [checkout] : []),
+      "laravel new my-app",
+      "cd my-app",
+      `${prefix} init ${flags}`,
+      `${prefix} source add button --base ${createConfig(options).library}`,
+      install,
+    ].join("\n")
+  }
   const normalized = normalizeProjectOptions(project)
-  return `${prefix} create my-app --template ${normalized.template}${normalized.monorepo ? " --monorepo" : ""}${normalized.pointer ? " --pointer" : ""}${normalized.rtl ? " --rtl" : ""} ${flags}`
+  const projectFlags = [
+    `--template ${normalized.template}`,
+    normalized.monorepo && "--monorepo",
+    normalized.pointer && "--pointer",
+    normalized.rtl && "--rtl",
+  ].filter(Boolean).join(" ")
+  return [
+    ...(local ? [checkout] : []),
+    `${local ? sourceFromParent : packageCommand} create my-app ${projectFlags} ${flags}`,
+    "cd my-app",
+    install,
+  ].join("\n")
 }
