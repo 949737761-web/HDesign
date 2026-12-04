@@ -104,7 +104,7 @@ node scripts/hdesign-ui.mjs init --preset b0 --cwd ../my-app
 node scripts/hdesign-ui.mjs add button input select --cwd ../my-app
 ```
 
-`init` 会生成可编辑的 `components.json` 和 `src/styles/tokens.css`。Create 页选择的颜色、圆角、字体等配置会成为 CLI 参数，写入语义变量；已有同名文件时默认停止，只有明确传入 `--overwrite` 才会覆盖。字体选项使用系统字体回退，若选择 Inter 或 Geist，消费项目需自行加载对应字体文件。
+`init` 会生成可编辑的 `components.json` 和 `src/styles/tokens.css`。Create 页选择的颜色、圆角、字体等配置会成为 CLI 参数，写入语义变量；已有同名文件时默认停止，只有明确传入 `--overwrite` 才会覆盖。字体文件由消费项目加载。默认 Noto Sans SC 如需与 HDesign 站点同样自托管，可执行 `npm install @fontsource-variable/noto-sans-sc`，并在应用全局入口引入 `import "@fontsource-variable/noto-sans-sc"`。未加载时会回退到系统字体。
 
 Create 支持 Base UI / React Aria / Radix 三套官方画布，每套包含 01 / 02 两组完整组合。组件库选项与颜色配置分别保存，分享、锁定随机及浏览器历史均保留当前实现。旧分享链接继续使用原 Radix 画布。初始化后，`source add` 默认跟随保存的实现；显式 `--base base|aria|radix` 仍可选择源码版本。
 

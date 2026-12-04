@@ -15,6 +15,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { DirectionProvider as RadixDirectionProvider } from "../official/radix/ui/direction"
 import { projectOptionsFromQuery } from "../create-project"
 import { projectBehaviorCss } from "../../registry/project-options.mjs"
+import "@fontsource-variable/noto-sans-sc"
 import "./preview.css"
 
 const previews = {

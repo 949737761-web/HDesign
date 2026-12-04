@@ -1,7 +1,7 @@
 :root {
   /* HDesign aliases mirror the HIS Figma variable library. */
-  --hd-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --hd-font-heading: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --hd-font-family: "Noto Sans SC Variable", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --hd-font-heading: var(--hd-font-family);
   --hd-color-background-page: #ffffff;
   --hd-color-background-surface: #ffffff;
   --hd-color-background-container: #fafafa;
@@ -84,7 +84,7 @@
   --hd-space-lg: 24px;
   --hd-space-xl: 32px;
   --hd-space-xxl: 40px;
-  --abc-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --abc-font-family-base: var(--hd-font-family);
   --abc-font-weight-thin: 100;
   --abc-font-weight-light: 300;
   --abc-font-weight-regular: 400;

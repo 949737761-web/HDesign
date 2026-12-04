@@ -46,7 +46,7 @@ await page.screenshot({path:'output/playwright/hdesign-get-code-existing-1920-12
 await dialog.getByRole('tab',{name:'主题',exact:true}).click()
 await dialog.getByRole('button',{name:'复制主题',exact:true}).last().click()
 const theme=await page.evaluate(()=>navigator.clipboard.readText())
-assert(theme.includes(':root {')&&theme.includes('.dark {')&&theme.includes('--primary: #1c8da0')&&theme.includes('--font-sans: "Noto Sans SC"'),'Copied theme differs from preview')
+assert(theme.includes(':root {')&&theme.includes('.dark {')&&theme.includes('--primary: #1c8da0')&&theme.includes('--font-sans: "Noto Sans SC Variable"')&&theme.includes('--font-heading: "Noto Sans SC Variable"'),'Copied theme differs from preview')
 await page.screenshot({path:'output/playwright/hdesign-get-code-theme-1920-1201.png'})
 await page.keyboard.press('Escape')
 await dialog.waitFor({state:'hidden'})

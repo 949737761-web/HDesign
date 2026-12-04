@@ -7,6 +7,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { DirectionProvider as RadixDirectionProvider } from "../official/radix/ui/direction"
 import { Toaster } from "sonner"
 import { I18nProvider } from "react-aria-components"
+import "@fontsource-variable/noto-sans-sc"
 import "./style.css"
 
 const modules = import.meta.glob<Record<string, React.ComponentType>>("../official/*/examples/*.tsx")

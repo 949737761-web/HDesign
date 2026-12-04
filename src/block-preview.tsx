@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client"
 import catalog from "./blocks/catalog.json"
 import chartCatalog from "./charts/catalog.json"
 import { Toaster } from "./blocks/ui/sonner"
+import "@fontsource-variable/noto-sans-sc"
 import "./styles/tokens.css"
 import "./styles/upstream.css"
 

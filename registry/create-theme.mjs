@@ -1,6 +1,7 @@
 import catalog from "./create-catalog.json" with { type: "json" }
 export { catalog }
-export const fonts = { "noto-sans-sc": '"Noto Sans SC", "PingFang SC", sans-serif', inter: 'Inter, "Noto Sans SC", sans-serif', geist: 'Geist, "Noto Sans SC", sans-serif' }
+const chineseSans = '"Noto Sans SC Variable", "Noto Sans SC", "PingFang SC", sans-serif'
+export const fonts = { "noto-sans-sc": chineseSans, inter: `Inter, ${chineseSans}`, geist: `Geist, ${chineseSans}` }
 const aliases = { base: { gray: "mist" }, radius: { compact: "small", rounded: "large" }, menu: { solid: "default", soft: "default-translucent", "compact-solid": "inverted" }, accent: { solid: "bold", muted: "subtle" } }
 export function normalizeCreateConfig(config) {
   const next = { ...config }
