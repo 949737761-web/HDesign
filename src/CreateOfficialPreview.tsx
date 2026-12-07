@@ -8,7 +8,15 @@ export function CreateOfficialPreview({ query, mode }: { query: string; mode: "0
     send()
     const observer = new MutationObserver(send)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
-    const ready = (event: MessageEvent) => { if (event.origin === window.location.origin && event.source === frame.current?.contentWindow && event.data?.type === "hdesign:create-preview-ready") send() }
+    const ready = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
+      if (event.data?.type === "hdesign:create-preview-ready") send()
+      if (event.data?.type === "hdesign:create-preview-dialog-open") {
+        // The phone configuration panel sits above the iframe. A modal must bring
+        // its canvas into the real browser viewport, not just the iframe viewport.
+        frame.current?.scrollIntoView({ block: "start", behavior: "instant" })
+      }
+    }
     window.addEventListener("message", ready)
     return () => { observer.disconnect(); window.removeEventListener("message", ready) }
   }, [send])

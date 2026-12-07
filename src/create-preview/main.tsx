@@ -43,6 +43,17 @@ function Preview() {
   const Provider = library === "base" ? BaseTooltipProvider : library === "radix" ? TooltipProvider : React.Fragment
   const [notice, setNotice] = React.useState<{ title: string; description: string } | null>(null)
   React.useEffect(() => {
+    let wasOpen = false
+    const observe = () => {
+      const open = Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"]')).some(element => element.getClientRects().length > 0 && !element.closest('[aria-hidden="true"]'))
+      if (open && !wasOpen) window.parent.postMessage({ type: "hdesign:create-preview-dialog-open" }, window.location.origin)
+      wasOpen = open
+    }
+    const observer = new MutationObserver(observe)
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state", "aria-hidden"] })
+    return () => observer.disconnect()
+  }, [])
+  React.useEffect(() => {
     const show = (event: Event) => setNotice((event as CustomEvent<{ title: string; description: string }>).detail)
     window.addEventListener("hdesign:preview-notice", show)
     return () => window.removeEventListener("hdesign:preview-notice", show)
