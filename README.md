@@ -5,6 +5,7 @@
 ## 当前实现
 
 - React 19 + TypeScript + Vite
+- Create 的里程碑、社交链接、通知偏好和转账卡片在 Base UI / Radix / React Aria 三套实现中支持校验、保存 / 取消及可核对的本地状态；转账仅更新样例余额。
 - Noto Sans SC 字体和 Figma-derived HDesign Token
 - Tabler Icons 官方图标适配层
 - HDesign 官方 Logo 素材（`public/assets/hdesign-logo.png`）

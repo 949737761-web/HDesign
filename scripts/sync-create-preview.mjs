@@ -81,6 +81,11 @@ for (const file of files) {
     return `from "${relative}"`
   })
   source = enhanceCreatePreview(file, localize(source), implementation)
+  // Added imports must not turn an upstream React client directive into a
+  // regular expression statement when the source is reused by an RSC app.
+  const module = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const client = module.statements.find((statement) => ts.isExpressionStatement(statement) && ts.isStringLiteral(statement.expression) && statement.expression.text === "use client")
+  if (client && module.statements[0] !== client) source = '"use client"\n\n' + source.slice(0, client.getStart(module)) + source.slice(client.end)
   // Offscreen content-visibility gives Recharts zero-size parents in an iframe.
   // Keep the official grid dimensions, but allow charts to measure their cells.
   if (file.endsWith("/index.tsx")) source = source.replaceAll(" [content-visibility:auto]", "")

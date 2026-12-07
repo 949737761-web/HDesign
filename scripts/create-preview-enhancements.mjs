@@ -1,3 +1,5 @@
+import { enhanceCreateForms } from "./create-form-enhancements.mjs"
+
 // Local interactions added without changing the upstream card composition.
 export function enhanceCreatePreview(file, source, implementation = "radix") {
   const shared = implementation === "radix" ? "../../../" : "../../../../"
@@ -83,5 +85,5 @@ export function enhanceCreatePreview(file, source, implementation = "radix") {
   }
   if (implementation !== "radix") source = source.replaceAll('from "../../../notice"', `from "${shared}notice"`)
   if (file.endsWith('/savings-targets.tsx')) source = source.replace('from "../../../ui/dialog"', `from "${shared}demo-dialog-${implementation}"`)
-  return source
+  return enhanceCreateForms(file, source, implementation)
 }

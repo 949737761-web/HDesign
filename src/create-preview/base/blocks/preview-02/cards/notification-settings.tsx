@@ -24,26 +24,26 @@ import {
 const NOTIFICATIONS = [
   {
     id: "transactions",
-    label: "Transaction alerts",
-    description: "Deposits, withdrawals, and transfers.",
+    label: "交易提醒",
+    description: "存款、取款和转账动态。",
     defaultChecked: true,
   },
   {
     id: "security",
-    label: "Security alerts",
-    description: "Login attempts and account changes.",
+    label: "安全提醒",
+    description: "登录尝试和账户变更。",
     defaultChecked: true,
   },
   {
     id: "goals",
-    label: "Goal milestones",
-    description: "Updates at 25%, 50%, 75%, and 100%.",
+    label: "目标里程碑",
+    description: "进度达到 25%、50%、75% 和 100% 时通知。",
     defaultChecked: false,
   },
   {
     id: "market",
-    label: "Market updates",
-    description: "Daily portfolio summary and price alerts.",
+    label: "市场动态",
+    description: "每日投资组合摘要和价格提醒。",
     defaultChecked: false,
   },
 ]
@@ -53,14 +53,18 @@ export function NotificationSettings() {
     Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, n.defaultChecked]))
   )
 
+  const [saved, setSaved] = React.useState<string[] | null>(null)
+
   const allChecked = NOTIFICATIONS.every((n) => checked[n.id])
   const someChecked = NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked
 
   const handleSelectAll = (value: boolean) => {
+    setSaved(null)
     setChecked(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, value])))
   }
 
   const handleToggle = (id: string, value: boolean) => {
+    setSaved(null)
     setChecked((prev) => ({ ...prev, [id]: value }))
   }
 
@@ -82,7 +86,7 @@ export function NotificationSettings() {
               onCheckedChange={(v) => handleSelectAll(!!v)}
             />
             <FieldContent>
-              <FieldLabel htmlFor="notify-all">Select all</FieldLabel>
+              <FieldLabel htmlFor="notify-all">全选</FieldLabel>
             </FieldContent>
           </Field>
           {NOTIFICATIONS.map((n) => (
@@ -99,9 +103,9 @@ export function NotificationSettings() {
             </Field>
           ))}
         </FieldGroup>
-      </CardContent>
+      {saved && <p role="status" className="mt-3 text-sm text-muted-foreground break-words">已保存到当前演示：{saved.length ? saved.join("、") : "关闭全部通知"}。刷新页面后恢复默认。</p>}</CardContent>
       <CardFooter>
-        <Button className="w-full">保存偏好</Button>
+        <Button type="button" className="w-full" onClick={() => setSaved(NOTIFICATIONS.filter((item) => checked[item.id]).map((item) => item.label))}>保存偏好</Button>
       </CardFooter>
     </Card>
   )

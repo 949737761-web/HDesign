@@ -5,6 +5,7 @@ const errors=[],interactions=[],matrix=[],layouts=[]
 page.on('pageerror',error=>errors.push(String(error)))
 await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:url.origin})
 await page.setViewportSize({width:1920,height:1080})
+await page.evaluate(()=>localStorage.setItem('hdesign-theme','light'))
 async function open(library,style='nova',mode='01'){
   await page.goto(`${origin}/create?preset=b0&library=${library}&style=${style}`)
   const frame=page.locator('.hd-create-official-preview').contentFrame()

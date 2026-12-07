@@ -74,5 +74,5 @@
 .cn-font-heading { font-family: var(--font-heading); }
 /* The official seven-column specimen is intentionally horizontally scrollable,
    including on phones. This viewport, not the parent document, owns scrolling. */
-.hd-create-canvas > div { min-height: 100vh; background: var(--canvas); overflow: visible; }
+.hd-create-canvas > div { min-height: 100vh; background: var(--canvas); overflow-x: auto; overflow-y: hidden; }
 .hd-create-canvas [data-slot="capture-target"] { background: transparent; }

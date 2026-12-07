@@ -1,6 +1,8 @@
 // shadcn/ui MIT; pinned snapshot b4a618b97e35f5dadf3a00d51f410c84a2567d4d. Adapted imports, Chinese copy, Tabler-only icons.
-import { previewNotice } from "../../../notice"
 "use client"
+
+import { previewNotice } from "../../../notice"
+
 
 import { Bar, BarChart, XAxis } from "recharts"
 
