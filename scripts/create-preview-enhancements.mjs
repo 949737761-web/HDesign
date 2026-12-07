@@ -1,4 +1,5 @@
 import { enhanceCreateForms } from "./create-form-enhancements.mjs"
+import { enhanceCreateWorkflows } from "./create-workflow-enhancements.mjs"
 
 // Local interactions added without changing the upstream card composition.
 export function enhanceCreatePreview(file, source, implementation = "radix") {
@@ -91,5 +92,5 @@ export function enhanceCreatePreview(file, source, implementation = "radix") {
     replace('role: "查看者"', 'role: "viewer"')
     replace('defaultValue={invite.role.toLowerCase()}', 'defaultValue={invite.role}')
   }
-  return enhanceCreateForms(file, source, implementation)
+  return enhanceCreateWorkflows(file, enhanceCreateForms(file, source, implementation), implementation)
 }
