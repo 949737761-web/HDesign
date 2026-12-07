@@ -39,12 +39,12 @@ export function InviteTeam() {
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           {[
-            { email: "alex@example.com", role: "编辑者" },
-            { email: "sam@example.com", role: "查看者" },
+            { email: "alex@example.com", role: "editor" },
+            { email: "sam@example.com", role: "viewer" },
           ].map((invite) => (
             <div key={invite.email} className="flex items-center gap-2">
               <Input defaultValue={invite.email} className="flex-1" />
-              <Select defaultValue={invite.role.toLowerCase()}>
+              <Select defaultValue={invite.role}>
                 <SelectTrigger className="w-24">
                   <SelectValue />
                 </SelectTrigger>

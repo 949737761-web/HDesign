@@ -85,5 +85,11 @@ export function enhanceCreatePreview(file, source, implementation = "radix") {
   }
   if (implementation !== "radix") source = source.replaceAll('from "../../../notice"', `from "${shared}notice"`)
   if (file.endsWith('/savings-targets.tsx')) source = source.replace('from "../../../ui/dialog"', `from "${shared}demo-dialog-${implementation}"`)
+  if (file.endsWith('/invite-team.tsx')) {
+    // Labels are translated; stable option IDs must remain language-neutral.
+    replace('role: "编辑者"', 'role: "editor"')
+    replace('role: "查看者"', 'role: "viewer"')
+    replace('defaultValue={invite.role.toLowerCase()}', 'defaultValue={invite.role}')
+  }
   return enhanceCreateForms(file, source, implementation)
 }
