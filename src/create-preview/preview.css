@@ -72,6 +72,11 @@
 .dark { color-scheme: dark; --background: #0a0a0a; --foreground: #fafafa; --card: #171717; --popover: #262626; --muted: #262626; --muted-foreground: #a3a3a3; --accent: #262626; --border: #ffffff1a; --input: #ffffff26; }
 @layer base { * { border-color: var(--border); } body { margin: 0; background: var(--canvas, var(--muted)); color: var(--foreground); font-family: var(--font-sans); } button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; } }
 .cn-font-heading { font-family: var(--font-heading); }
+/* React Aria exposes Select validation on its root rather than forwarding
+   aria-invalid to the trigger button. Match the official invalid treatment. */
+.hd-create-canvas [data-slot="select"][data-invalid] > [data-slot="select-trigger"] {
+  @apply border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40;
+}
 /* The official seven-column specimen is intentionally horizontally scrollable,
    including on phones. This viewport, not the parent document, owns scrolling. */
 .hd-create-canvas > div { min-height: 100vh; background: var(--canvas); overflow-x: auto; overflow-y: hidden; }
