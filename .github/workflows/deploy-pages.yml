@@ -34,6 +34,23 @@ jobs:
       - run: npm run build
         env:
           HDESIGN_BASE_PATH: /HDesign/
+      - name: Install browser
+        run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify production pages and interactions
+        run: npm run test:browser
+        timeout-minutes: 10
+        env:
+          HDESIGN_BASE_PATH: /HDesign/
+      - name: Save browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hdesign-browser-evidence
+          path: |
+            output/playwright/
+            .playwright-cli/
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

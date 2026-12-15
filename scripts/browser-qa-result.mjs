@@ -12,6 +12,8 @@ export function readBrowserQaResult(output, processStatus, processError = false)
   } else diagnostic = 'Browser QA did not return a structured result.'
   if (/^### Error\s*$/m.test(output)) diagnostic = 'Playwright CLI reported an error.'
   if (processError || processStatus !== 0) diagnostic = 'Playwright CLI did not finish successfully.'
-  const failed = !!diagnostic || report?.result === 'failed'
+  const failureFields = ['failures', 'failed', 'errors', 'pageErrors', 'runtime', 'geometry', 'overflow']
+  const hasFailures = failureFields.some(field => Array.isArray(report?.[field]) && report[field].length > 0)
+  const failed = !!diagnostic || report?.result === 'failed' || hasFailures
   return { report, diagnostic, exitCode: failed ? 1 : 0 }
 }

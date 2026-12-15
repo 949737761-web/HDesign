@@ -1,4 +1,6 @@
-const base = new URL('/HDesign', page.url().startsWith('http') ? page.url() : 'http://127.0.0.1:5176').href
+const current = new URL(page.url())
+const prefix = current.pathname.startsWith('/HDesign/') ? '/HDesign/' : '/'
+const base = current.origin + prefix.replace(/\/$/, '')
 const assert = (value, message) => { if (!value) throw new Error(message) }
 const errors = []
 const failed = []
@@ -11,7 +13,7 @@ await page.reload()
 await page.getByRole('link', { name: '返回 HDesign 首页' }).waitFor()
 await page.locator('.hd-logo-image').evaluate(img => img.decode())
 assert(await page.locator('.hd-logo-image').evaluate(img => img.naturalWidth > 0), 'Logo failed to load')
-const unbased = await page.locator('[href], [src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src')).filter(url => url?.startsWith('/') && !url.startsWith('/HDesign/') && !url.startsWith('//')))
+const unbased = await page.locator('[href], [src]').evaluateAll((nodes, prefix) => nodes.map(node => node.getAttribute('href') || node.getAttribute('src')).filter(url => url?.startsWith('/') && !url.startsWith(prefix) && !url.startsWith('//')), prefix)
 assert(!unbased.length, 'Root URLs escaped deployment prefix: ' + unbased.join(', '))
 for (const path of ['docs/components/', 'docs/installation/vite/', 'docs/components/base/dialog/', 'docs/components/aria/select/', 'create/', 'blocks/', 'blocks/login/', 'charts/area/', 'docs/typeset/', 'preview/typeset/chat/', 'docs/llms-txt/']) {
   const response = await page.request.get(base + '/' + path, { maxRedirects: 0 })
@@ -30,12 +32,12 @@ await example.getByRole('button', { name: '打开对话框', exact: true }).clic
 await example.getByRole('dialog').waitFor()
 await page.keyboard.press('Escape')
 await page.getByRole('tab', { name: 'Radix UI', exact: true }).click()
-await page.waitForURL('**/HDesign/docs/components/radix/dialog')
+await page.waitForURL(url => url.pathname.replace(/\/$/, '') === prefix + 'docs/components/radix/dialog')
 await page.locator('.hd-official-example-frame').first().contentFrame().getByRole('button', { name: '打开对话框', exact: true }).waitFor()
 await page.goto(base + '/create?preset=b1')
 await page.locator('.hd-create-official-preview').contentFrame().getByText('贡献记录', { exact: true }).waitFor()
 const createUrl = new URL(page.url())
-assert(createUrl.pathname.replace(/\/$/, '') === '/HDesign/create' && createUrl.searchParams.get('preset') === 'b1', 'Create history lost its route or preset')
+assert(createUrl.pathname.replace(/\/$/, '') === prefix + 'create' && createUrl.searchParams.get('preset') === 'b1', 'Create history lost its route or preset')
 await page.getByRole('button', { name: '切换到深色主题', exact: true }).click()
 await page.locator('.hd-create-official-preview').contentFrame().locator('html.dark').waitFor({ state: 'attached' })
 await page.screenshot({ path: 'output/playwright/github-pages-create-dark.png' })
@@ -47,7 +49,7 @@ await page.goto(base + '/block-preview.html?name=login-02&theme=light')
 await page.getByRole('textbox').first().waitFor()
 await page.locator('img').first().evaluate(img => img.decode())
 await page.getByRole('link', { name: '注册', exact: true }).click()
-await page.waitForURL('**/HDesign/block-preview.html?name=signup-02*')
+await page.waitForURL(url => url.pathname === prefix + 'block-preview.html' && url.searchParams.get('name') === 'signup-02')
 await page.getByRole('textbox').first().waitFor()
 const manifest = await page.request.get(base + '/registry/official-docs.json')
 assert(manifest.ok() && (await manifest.json()).base, 'Static docs manifest missing')

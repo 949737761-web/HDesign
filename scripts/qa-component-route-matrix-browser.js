@@ -57,4 +57,4 @@ try {
 } finally {
   await Promise.all(pages.map(worker => worker.close()))
 }
-return { documents: docs.length, layouts: checked.length, failures }
+return { result: failures.length ? 'failed' : 'passed', documents: docs.length, layouts: checked.length, failures }

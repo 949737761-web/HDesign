@@ -1,14 +1,15 @@
-// Open the homepage of a deployed build. Optional scan=base|radix|aria, example=<name>.
+// Open the homepage of a deployed build. Optional scan=base|radix|aria, example=<name[,name]>.
 const start = new URL(page.url())
 const root = new URL(".", start)
 const sourceFilter = start.searchParams.get("scan")
 const nameFilter = start.searchParams.get("example")
+const selectedNames = nameFilter ? new Set(nameFilter.split(',')) : null
 const catalogFile = start.searchParams.get("catalog") === "ai" ? "ai-docs.json" : "official-docs.json"
 const catalog = await (await page.request.get(new URL("registry/" + catalogFile, root).href)).json()
 const matrix = [...new Map(Object.entries(catalog).filter(([source]) => !sourceFilter || source === sourceFilter)
   .flatMap(([source, docs]) => Object.values(docs).flatMap(doc =>
     doc.examples.map(example => [source + "/" + example.name, { ...example, source }])))).values()]
-  .filter(example => !nameFilter || example.name === nameFilter)
+  .filter(example => !selectedNames || selectedNames.has(example.name))
 if (!matrix.length) throw new Error("No examples in scope")
 const workers = await Promise.all(Array.from({ length: 5 }, () => page.context().newPage()))
 const runtime = [], geometry = []
@@ -54,4 +55,4 @@ try {
 } finally {
   await Promise.all(workers.map(worker => worker.close()))
 }
-return { examples: matrix.length, checks: count, runtime, geometry }
+return { result: runtime.length || geometry.length ? 'failed' : 'passed', examples: matrix.length, checks: count, runtime, geometry }

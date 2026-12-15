@@ -2,6 +2,14 @@
 
 更新日期：2026-12-15。npm 配置与发布按用户要求暂停。
 
+## 2026-12-15 第二十六批 · 全组件复核与部署前浏览器验收
+
+- 第二十五批提交 `49957bbe116e0fea842784ee52600fd12a8a80ef` 已部署，Pages 工作流 `49485066626` 的构建与部署成功。线上 14 类站点 / 路由 / 交互检查通过，三套表单 12 组流程、72 组视口与主题检查通过，无页面异常或 POST。
+- 线上扫描 196 个基础组件文档的 390 / 615 / 1920px 布局。首次扫描完成 585 组布局检查，Base Select 出现加载超时，React Aria Context Menu 出现一次模块下载失败；两页分别复测三档宽度均通过，模块资源返回 200。首次失败报告保留在 `output/playwright/qa-component-route-matrix-browser-hdesign-pages-final-result.json`。
+- 线上扫描 1,485 个组件示例的手机明暗状态，首次完成 2,960 组检查，无布局溢出记录。五个示例加载超时；对 Native Select Invalid / RTL、Navigation Menu Demo / RTL、Item Image 重新扫描 13 个匹配实现和 26 组主题检查全部通过。首次报告和定向复测报告分别保留，结果覆盖渲染与外部边界，逐状态交互与截图差异仍需继续。
+- 修复浏览器执行器对旧脚本非空失败数组的漏判，包括 `failures`、`runtime` 和 `geometry`；补充对应回归。组件文档与示例矩阵现在明确返回 passed / failed，并支持按多个示例名定向复测。
+- 增加 `npm run test:browser`，启动独立生产预览，依次验证首页五档响应式与交互、部署直达路由、三套 Create 表单。固定 `@playwright/cli` 版本，CI 安装对应 Chromium，测试成功后上传 Pages 包，保留七天浏览器证据。本地入口已用 Chrome 跑通，GitHub Actions 的 Chromium 运行结果待本批推送后确认。
+
 ## 2026-12-07 第二十五批 · 反馈、问题报告、地址与预约
 
 - 保留固定上游 Create 卡片组成，在 `scripts/create-static-form-enhancements.mjs` 中补齐 Base UI / Radix / React Aria 的本地表单行为；通过 `sync:create-preview` 重建，不修改 vendor 源码。

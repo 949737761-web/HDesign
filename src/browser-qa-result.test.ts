@@ -16,6 +16,12 @@ describe('Browser acceptance exit status', () => {
     expect(readBrowserQaResult('### Error\nTimeout waiting for button', 0).exitCode).toBe(1)
     expect(readBrowserQaResult('### Result\n{"result":"passed"}\n### Error\nTarget closed', 0).exitCode).toBe(1)
   })
+  it('rejects nonempty failure lists from older audit scripts', () => {
+    for (const field of ['failures', 'failed', 'errors', 'pageErrors', 'runtime', 'geometry', 'overflow']) {
+      expect(readBrowserQaResult('### Result\n' + JSON.stringify({ result: 'passed', [field]: ['regression'] }), 0).exitCode).toBe(1)
+      expect(readBrowserQaResult('### Result\n' + JSON.stringify({ [field]: [] }), 0).exitCode).toBe(0)
+    }
+  })
   it('rejects missing, malformed, truncated or crashed results', () => {
     for (const output of ['', '### Page\nUI loaded', '### Result\n{bad}', '### Result\n{"result":', '### Result\nnull', '### Result\ntrue']) expect(readBrowserQaResult(output, 0).exitCode).toBe(1)
     expect(readBrowserQaResult('### Result\n{"result":"passed"}', 1).exitCode).toBe(1)
